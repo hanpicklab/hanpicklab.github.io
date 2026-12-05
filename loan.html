@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 | 원리금균등 원금균등 월 상환액과 총 이자</title>
+<meta name="description" content="대출금액과 연이자율, 기간을 넣으면 원리금균등, 원금균등, 만기일시 방식의 월 납입금과 총 이자를 상환 스케줄까지 계산합니다. 거치기간도 반영되는 무료 대출 이자 계산기입니다.">
+<meta name="keywords" content="대출 이자 계산기, 원리금균등, 원금균등, 만기일시, 월 상환액, 총 이자, 주택담보대출 이자, 신용대출 이자">
+<meta name="author" content="한픽랩">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hanpicklab.github.io/loan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="일상 스마트 계산기">
+<meta property="og:title" content="대출 이자 계산기 | 원리금균등 원금균등 월 상환액">
+<meta property="og:description" content="대출금액, 금리, 기간을 넣고 세 가지 상환 방식의 월 납입금과 총 이자를 비교하세요. 상환 스케줄도 표로 확인할 수 있습니다.">
+<meta property="og:url" content="https://hanpicklab.github.io/loan.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1f57d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f57d6'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E한%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 이자 및 월 상환액 계산기",
+  "url": "https://hanpicklab.github.io/loan.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "모든 웹 브라우저",
+  "inLanguage": "ko-KR",
+  "description": "대출금액, 연이자율, 기간, 거치기간을 입력하면 원리금균등, 원금균등, 만기일시 방식의 월 납입금과 총 이자를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "한픽랩", "url": "https://hanpicklab.github.io/about.html" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">한</span>
+      <span>일상 스마트 계산기<span class="brand-sub">한픽랩</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/margin.html">판매 마진</a>
+      <a href="/loan.html" aria-current="page">대출 이자</a>
+      <a href="/severance.html">퇴직금</a>
+      <a href="/about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="/">홈</a> &nbsp;>&nbsp; 대출 이자 및 월 상환액</div>
+      <h1>대출 이자 및 월 상환액 계산기</h1>
+      <p class="lead">대출금액과 연이자율, 기간을 넣으면 상환 방식별 월 납입금과 총 이자가 바로 나옵니다. 거치기간이 있는 상품도 계산할 수 있고, 매달 원금과 이자가 어떻게 나뉘는지 스케줄로 확인할 수 있습니다.</p>
+    </div>
+
+    <div class="calc-grid">
+
+      <form class="card calc-form" id="loanForm" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="principal">대출금액</label>
+          <div class="input-wrap has-unit">
+            <input type="text" id="principal" inputmode="numeric" value="300,000,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rate">연이자율</label>
+            <div class="input-wrap has-unit">
+              <input type="text" id="rate" inputmode="decimal" value="4.5">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="years">대출기간</label>
+            <div class="input-wrap has-unit">
+              <input type="text" id="years" inputmode="decimal" value="30">
+              <span class="unit">년</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="grace">거치기간 <span class="hint">이자만 내는 기간, 없으면 0</span></label>
+          <div class="input-wrap has-unit">
+            <input type="text" id="grace" inputmode="numeric" value="0">
+            <span class="unit">개월</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">상환 방식</span>
+          <div class="segmented" role="radiogroup" aria-label="상환 방식">
+            <label><input type="radio" name="method" value="equal" checked><span>원리금균등</span></label>
+            <label><input type="radio" name="method" value="principal"><span>원금균등</span></label>
+            <label><input type="radio" name="method" value="bullet"><span>만기일시</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="feeAmount">취급 수수료 <span class="hint">인지세, 중도상환수수료 등 있으면 입력</span></label>
+          <div class="input-wrap has-unit">
+            <input type="text" id="feeAmount" inputmode="numeric" value="0">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="submit" class="btn btn-primary btn-block">계산하기</button>
+          <button type="button" class="btn" id="resetBtn">초기화</button>
+        </div>
+      </form>
+
+      <aside class="result-card" id="resultCard" aria-live="polite">
+        <h2>상환 계획</h2>
+
+        <div class="big-result">
+          <div class="big-label" id="bigLabel">매달 내는 돈</div>
+          <div class="big-value" id="monthlyPay">0원</div>
+          <div class="big-sub" id="monthlySub">원리금균등 기준</div>
+        </div>
+
+        <div class="res-list">
+          <div class="res-row"><span class="k">총 상환액</span><span class="v" id="totalPay">-</span></div>
+          <div class="res-row"><span class="k">총 이자</span><span class="v bad" id="totalInterest">-</span></div>
+          <div class="res-row"><span class="k">원금 대비 이자 비율</span><span class="v" id="interestRatio">-</span></div>
+          <div class="res-row"><span class="k">총 납입 횟수</span><span class="v" id="months">-</span></div>
+          <div class="res-row"><span class="k">첫 달 이자</span><span class="v" id="firstInterest">-</span></div>
+        </div>
+
+        <div class="note" id="methodNote" hidden></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary btn-block" id="shareBtn">결과 공유하기</button>
+          <button type="button" class="btn" id="copyBtn">복사</button>
+        </div>
+      </aside>
+
+    </div>
+
+    <div class="card mt-24">
+      <h2 class="mt-0">같은 조건, 상환 방식별 비교</h2>
+      <p class="small text-sub">위에 입력한 대출금액, 금리, 기간, 거치기간을 세 방식에 똑같이 적용한 결과입니다. 취급 수수료는 제외했습니다.</p>
+      <div class="table-scroll mt-16">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">상환 방식</th>
+              <th scope="col">첫 달 납입금</th>
+              <th scope="col">마지막 달 납입금</th>
+              <th scope="col">총 이자</th>
+              <th scope="col">총 상환액</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><td colspan="5" class="center text-sub">계산 중입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <h2 class="mt-0">상환 스케줄</h2>
+      <p class="small text-sub">선택한 방식의 매달 원금과 이자 배분입니다. 스크롤해서 전체 기간을 볼 수 있습니다.</p>
+      <div class="table-scroll tbl-scroll-y mt-16">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">회차</th>
+              <th scope="col">납입액</th>
+              <th scope="col">원금</th>
+              <th scope="col">이자</th>
+              <th scope="col">남은 원금</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <tr><td colspan="5" class="center text-sub">계산 중입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="content">
+
+        <h2>계산 결과를 읽는 법</h2>
+        <p>대출 이자는 원금에 금리를 곱해 계산하지만, 매달 갚는 돈 안에서 원금과 이자가 어떻게 섞이는지는 상환 방식에 따라 완전히 달라집니다. 같은 3억원, 같은 4.5%라도 30년 동안 내는 이자 총액이 수천만원 차이 나는 이유가 여기에 있습니다.</p>
+
+        <h3>원리금균등</h3>
+        <p>매달 내는 금액이 처음부터 끝까지 같은 방식입니다. 가장 널리 쓰이고 가계의 현금 흐름을 예측하기 쉽습니다. 다만 초반 납입액의 대부분이 이자로 나가기 때문에, 5년을 갚아도 남은 원금은 생각보다 많이 줄지 않습니다. 위 스케줄 표에서 첫 달과 60회차의 이자 금액을 비교해 보시면 차이를 바로 확인할 수 있습니다.</p>
+
+        <h3>원금균등</h3>
+        <p>매달 갚는 원금이 일정하고, 이자는 남은 원금에 붙습니다. 그래서 첫 달 납입금이 가장 많고 매달 조금씩 줄어듭니다. 총 이자는 세 방식 중 가장 적지만, 초반 부담이 크기 때문에 소득이 안정적이거나 여유 자금이 있을 때 유리합니다.</p>
+
+        <h3>만기일시</h3>
+        <p>기간 동안 이자만 내다가 만기에 원금을 한 번에 갚습니다. 월 납입금이 가장 낮아 보이지만, 만기에 큰 목돈이 필요하고 그동안 원금은 전혀 줄지 않습니다. 총 이자는 가장 많습니다. 주택담보대출의 일부 상품이나 전세자금대출에서 볼 수 있습니다.</p>
+
+        <h2>계산에 쓰인 공식</h2>
+        <p>월 이자율 r은 연이자율을 12로 나눈 값입니다. 대출금액을 P, 전체 개월 수를 n이라고 할 때 각 방식은 다음과 같습니다.</p>
+        <ul>
+          <li><strong>원리금균등</strong>: 월 납입금 = P × r ÷ (1 − (1 + r)<sup>-n</sup>)</li>
+          <li><strong>원금균등</strong>: 월 원금 = P ÷ n, 매달 이자 = 남은 원금 × r</li>
+          <li><strong>만기일시</strong>: 매달 이자 = P × r, 마지막 달에 P를 더해 상환</li>
+        </ul>
+        <p>거치기간을 넣으면 그 기간에는 이자만 내고 원금은 그대로 유지되며, 남은 기간 동안 원금을 나눠 갚습니다. 거치기간이 길수록 초반 부담은 줄지만 총 이자는 늘어납니다.</p>
+        <div class="callout">
+          <p>이 계산기는 원 단위로 반올림해 표시합니다. 실제 금융사는 회차별로 원 미만을 조정하기 때문에 마지막 회차 금액이 계산 결과와 몇백원에서 몇천원 정도 다를 수 있습니다.</p>
+        </div>
+
+        <h2>계산에 포함되지 않는 것</h2>
+        <ul>
+          <li><strong>중도상환수수료</strong>: 대출을 중간에 갚을 때 부과됩니다. 보통 3년 이내 상환 시 잔액의 1% 안팎이며, 금융사마다 다릅니다.</li>
+          <li><strong>인지세</strong>: 5천만원 초과 대출에 부과되며 대출자와 금융사가 절반씩 부담합니다.</li>
+          <li><strong>변동금리</strong>: 금리가 오르면 월 납입금이 다시 계산됩니다. 여기서는 입력한 금리가 만기까지 유지된다고 가정합니다.</li>
+          <li><strong>보험과 부대비용</strong>: 담보대출의 화재보험, 근저당 설정 비용 등은 별도입니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+
+        <div class="faq">
+          <details open>
+            <summary>원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+            <div class="faq-body">
+              <p>총 이자만 보면 원금균등이 유리합니다. 원금이 빨리 줄어 이자가 붙는 대상이 작아지기 때문입니다. 반대로 매달 나가는 돈이 일정한 편안함과 초반 부담을 낮추는 쪽은 원리금균등입니다. 같은 기간이라면 두 방식의 월 납입금 차이를 비교해 보고, 그 차액을 다른 곳에 쓸 수 있는지로 판단하시면 됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>거치기간이 있으면 이자가 얼마나 늘어나나요?</summary>
+            <div class="faq-body">
+              <p>거치기간에는 원금이 줄지 않으므로 그 기간의 이자가 그대로 비용으로 남고, 남은 기간에 원금을 더 빨리 갚아야 해서 월 납입금도 올라갑니다. 계산기에서 거치기간을 0과 24로 바꿔 총 이자를 비교해 보시면 차이를 바로 확인할 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>금리를 연이자율로 넣어야 하나요, 월이자율로 넣어야 하나요?</summary>
+            <div class="faq-body">
+              <p>연이자율을 넣으세요. 은행이 안내하는 4.5% 같은 숫자가 연이자율입니다. 계산기가 내부에서 12로 나눠 월 이자율로 바꿉니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>중도상환을 하면 결과가 어떻게 달라지나요?</summary>
+            <div class="faq-body">
+              <p>중도상환하면 남은 원금이 줄어 이후 이자가 줄어듭니다. 이 계산기는 중도상환을 반영하지 않으므로, 일부를 갚는 시점까지의 이자와 남은 기간의 이자를 나눠 생각해야 합니다. 중도상환수수료와 절감되는 이자를 비교해 보세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>주택담보대출과 신용대출에 같은 계산기를 써도 되나요?</summary>
+            <div class="faq-body">
+              <p>네. 상환 방식과 금리만 맞으면 상품 종류와 상관없이 계산할 수 있습니다. 다만 신용대출은 만기가 1년에서 5년으로 짧고 일시상환이 많은 편이라, 만기일시나 원금균등으로 넣어 결과를 비교해 보시는 것이 좋습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>계산 결과가 은행 안내와 조금 다른 이유는 무엇인가요?</summary>
+            <div class="faq-body">
+              <p>은행은 회차별 원 단위 처리, 휴일 이자 계산, 인지세와 수수료를 함께 반영합니다. 또 실제 적용 금리는 기준금리와 가산금리를 합친 값이라 영업점 안내와 소수점에서 차이가 납니다. 큰 금액에서 몇천원 수준의 차이는 정상이며, 정확한 금액은 금융사의 상환계획표를 기준으로 확인하세요.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2>같이 보면 좋은 계산기</h2>
+        <div class="related">
+          <a href="/margin.html">판매 마진 및 부가세 계산기 <span class="arrow">→</span></a>
+          <a href="/severance.html">퇴직금 및 실업급여 계산기 <span class="arrow">→</span></a>
+        </div>
+
+        <p class="small text-sub mt-24">기준일 2026년 12월 5일. 금융위원회와 은행연합회의 대출 상환 방식 안내를 참고해 표준 공식을 구현했습니다. 실제 금리는 금융사와 상품, 신용도에 따라 달라집니다.</p>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">일상 스마트 계산기</div>
+        <div class="small mt-8">생활 속 숫자를 정리해 주는 무료 계산기 모음. 운영: 한픽랩</div>
+      </div>
+      <div class="footer-links">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="https://github.com/hanpicklab/hanpicklab.github.io/issues/new" target="_blank" rel="noopener noreferrer">문의하기</a>
+      </div>
+    </div>
+    <p class="disclaimer">본 사이트의 계산 결과는 입력한 값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적 효력이나 금융사의 지급을 보장하지 않습니다. 세금 신고, 대출 계약, 퇴직금 청구 전에는 국세청, 금융사, 고용노동부 등 해당 기관의 안내를 확인하시기 바랍니다.</p>
+    <p class="small" style="margin-top:14px">© 2026 한픽랩. 모든 계산기는 무료로 제공됩니다.</p>
+  </div>
+</footer>
+
+<script src="/assets/common.js"></script>
+<script src="/assets/loan.js"></script>
+</body>
+</html>
