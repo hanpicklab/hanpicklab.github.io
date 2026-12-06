@@ -6,6 +6,8 @@
 - 판매 마진 및 부가세 계산기: https://hanpicklab.github.io/margin.html
 - 대출 이자 및 월 상환액 계산기: https://hanpicklab.github.io/loan.html
 - 퇴직금 및 실업급여 계산기: https://hanpicklab.github.io/severance.html
+- 2026 연봉 실수령액 계산기: https://hanpicklab.github.io/salary.html
+- 2026 연말정산 환급액 계산기: https://hanpicklab.github.io/yearend.html
 
 ## 구성
 
@@ -15,12 +17,14 @@
 | `margin.html` | 판매 마진 및 부가세 계산기 |
 | `loan.html` | 대출 이자 및 월 상환액 계산기 |
 | `severance.html` | 퇴직금 및 실업급여 계산기 |
+| `salary.html` | 2026 연봉 실수령액 계산기 |
+| `yearend.html` | 2026 연말정산 환급액 계산기 |
 | `about.html` | 사이트 소개 |
 | `privacy.html` | 개인정보처리방침 |
 | `terms.html` | 이용약관 |
 | `assets/style.css` | 공통 스타일 |
 | `assets/common.js` | 공통 스크립트 (숫자 서식, 입력 처리) |
-| `assets/margin.js`, `assets/loan.js`, `assets/severance.js` | 계산기 로직 |
+| `assets/margin.js`, `assets/loan.js`, `assets/severance.js`, `assets/salary.js`, `assets/yearend.js` | 계산기 로직 |
 | `sitemap.xml`, `robots.txt` | 검색엔진 안내 |
 
 ## 원칙
