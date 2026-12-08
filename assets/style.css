@@ -710,3 +710,78 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   body { background: #fff; }
   .card, .result-card { box-shadow: none; border-color: #ccc; }
 }
+
+/* ---------- 계산 결과 직후 CTA (2026-12-08) ---------- */
+
+/* 모바일 결과 자동 스크롤 시 sticky 헤더에 가리지 않도록 */
+.result-card { scroll-margin-top: 76px; }
+
+.cta-zone { padding: 2px 0 6px; }
+
+.cta-primary {
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #f2f6ff 0%, #ffffff 74%);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.cta-primary .cta-label {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.cta-primary h2 {
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+.cta-primary p { margin: 0; }
+.cta-primary p.text-sub { font-size: .93rem; }
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cta-note {
+  margin: 12px 0 0;
+  font-size: .78rem;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+.cta-news {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.cta-news > div { flex: 1 1 320px; min-width: 0; }
+.cta-news h2,
+.cta-news h3 { font-size: 1rem; margin: 0 0 4px; }
+.cta-news p { margin: 0; }
+
+@media (max-width: 640px) {
+  .cta-primary { padding: 20px 18px; border-radius: 16px; }
+  .cta-primary h2 { font-size: 1.05rem; }
+  .cta-primary p.text-sub { font-size: .9rem; }
+  .cta-actions .btn { width: 100%; }
+  .cta-news { padding: 18px; }
+  .cta-news .btn { width: 100%; }
+  .result-card { scroll-margin-top: 66px; }
+}

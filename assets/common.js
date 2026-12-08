@@ -95,12 +95,42 @@
     tbody.innerHTML = html;
   };
 
-  /* 스크롤 이동 (결과 카드로) */
+  /* 스크롤 이동 (결과 카드로)
+     모바일(폭 900px 이하)에서 계산을 누른 직후 결과 카드가 화면 밖에 있으면
+     부드럽게 끌어올린다. 이미 보이면 건드리지 않는다. */
   H.scrollToResult = function (el) {
     if (!el) return;
-    if (window.innerWidth < 900) {
-      var top = el.getBoundingClientRect().top + window.pageYOffset - 70;
-      window.scrollTo({ top: top, behavior: "smooth" });
+    var isMobile = window.matchMedia
+      ? window.matchMedia("(max-width: 900px)").matches
+      : window.innerWidth <= 900;
+    if (!isMobile) return;
+
+    /* 모바일 키보드가 올라와 있으면 내려서 화면 높이를 확보 */
+    var active = document.activeElement;
+    if (active && active !== document.body && active.tagName !== "BUTTON" &&
+        typeof active.blur === "function") {
+      active.blur();
+    }
+
+    var move = function () {
+      window.setTimeout(function () {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        var top = el.getBoundingClientRect().top;
+        /* 카드 첫 부분이 헤더 아래 적당한 자리에 이미 있으면 그대로 둔다 */
+        if (top >= 56 && top <= vh * 0.45) return;
+        if (top < 56) {
+          el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          /* 화면 아래나 절반보다 낮게 걸쳐 있으면 카드 머리부터 보여 준다 */
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 90);
+    };
+
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(move);
+    } else {
+      move();
     }
   };
 
