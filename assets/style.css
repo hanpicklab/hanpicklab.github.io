@@ -796,6 +796,10 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   .card, .result-card { box-shadow: none; border-color: #ccc; }
   body.print-sheet-open > *:not(#printSheet) { display: none !important; }
   body.print-sheet-open #printSheet { display: block !important; }
+  #printSheet {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
   #printSheet .result-card {
     display: block;
     position: static;
@@ -803,9 +807,13 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
     border: 0;
     background: #fff;
   }
-  #printSheet .big-value { color: #000; }
-  #printSheet .res-row { break-inside: avoid; }
-  @page { margin: 14mm; }
+  #printSheet h2 { margin-bottom: 8px; }
+  #printSheet .big-value { color: #000; font-size: 1.7rem; }
+  #printSheet .big-result { padding-bottom: 10px; margin-bottom: 10px; }
+  #printSheet .res-row { break-inside: avoid; padding: 6px 0; }
+  #printSheet .check-list li { padding: 7px 9px; }
+  #printSheet .print-foot { margin-top: 10px; padding-top: 8px; }
+  @page { margin: 10mm; }
 }
 
 /* ---------- 계산 결과 직후 CTA (2026-12-08) ---------- */
