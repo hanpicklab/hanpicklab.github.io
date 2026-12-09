@@ -307,7 +307,7 @@
 
     var foot = document.createElement("p");
     foot.className = "print-foot";
-    foot.textContent = "입력한 값으로 계산한 참고용 결과입니다. 실제 금액은 계약 조건과 기관 심사에 따라 달라질 수 있습니다.";
+    foot.textContent = "입력한 값으로 계산한 참고용 결과입니다. 실제 금액은 개인 상황과 해당 기관의 기준에 따라 달라질 수 있습니다.";
 
     sheet.appendChild(head);
     sheet.appendChild(clone);
