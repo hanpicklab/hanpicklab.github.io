@@ -705,10 +705,107 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   * { transition: none !important; }
 }
 
+/* ---------- 전월세 안전점검 게이지·체크리스트 (2026-12-09) ---------- */
+
+.safe-gauge {
+  height: 10px;
+  border-radius: 999px;
+  background: #e9edf4;
+  overflow: hidden;
+  margin: 4px 0 2px;
+}
+.safe-gauge span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width .35s ease, background .2s ease;
+}
+.safe-gauge span.ok { background: var(--ok); }
+.safe-gauge span.warn { background: #e08a12; }
+.safe-gauge span.bad { background: var(--bad); }
+
+.check-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.check-list li {
+  font-size: .88rem;
+  line-height: 1.6;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fafbfd;
+  color: var(--ink-soft);
+}
+.check-list li.ok { background: var(--ok-soft); border-color: #c6e9d9; }
+.check-list li.warn { background: var(--warn-soft); border-color: #f3dcb8; }
+.check-list li.bad { background: var(--bad-soft); border-color: #f6cdca; }
+
+/* ---------- 결과지 인쇄·PDF 저장 / 이모지 카드 (2026-12-09) ---------- */
+
+.result-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.result-tools .btn { flex: 1 1 142px; }
+.btn-sm {
+  padding: 9px 12px;
+  font-size: .84rem;
+  border-radius: 10px;
+}
+
+.print-sheet { display: none; }
+.print-sheet .print-head {
+  border-bottom: 2px solid #15181c;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.print-sheet .print-brand {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #444;
+}
+.print-sheet .print-head h1 {
+  font-size: 1.35rem;
+  margin: 6px 0 4px;
+}
+.print-sheet .print-meta {
+  font-size: .74rem;
+  color: #555;
+  margin: 0;
+}
+.print-sheet .print-foot {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+  font-size: .74rem;
+  color: #555;
+}
+
 @media print {
-  .site-header, .site-footer, .result-actions, .nav { display: none; }
+  .site-header, .site-footer, .result-actions, .result-tools, .nav { display: none; }
   body { background: #fff; }
   .card, .result-card { box-shadow: none; border-color: #ccc; }
+  body.print-sheet-open > *:not(#printSheet) { display: none !important; }
+  body.print-sheet-open #printSheet { display: block !important; }
+  #printSheet .result-card {
+    display: block;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: #fff;
+  }
+  #printSheet .big-value { color: #000; }
+  #printSheet .res-row { break-inside: avoid; }
+  @page { margin: 14mm; }
 }
 
 /* ---------- 계산 결과 직후 CTA (2026-12-08) ---------- */

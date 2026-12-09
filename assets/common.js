@@ -220,5 +220,167 @@
     handler();
   };
 
+  /* =========================================================
+     결과지 인쇄·PDF 저장 / 이모지 결과 카드 (2026-12-09)
+     모든 계산기 결과 카드에 공통으로 붙는다.
+     ========================================================= */
+
+  function elText(el) {
+    return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
+  }
+
+  H.cardTitle = function (card) {
+    var own = card && card.getAttribute ? String(card.getAttribute("data-title") || "").trim() : "";
+    if (own) return own;
+    var h1 = document.querySelector("main h1") || document.querySelector("h1");
+    var t = elText(h1) || document.title || "계산 결과";
+    return t.split("|")[0].trim();
+  };
+
+  H.cardReady = function (card) {
+    var v = elText(card.querySelector(".big-value"));
+    return !!v && v !== "-";
+  };
+
+  /* 카톡·스레드·인스타 스토리에 붙여넣는 이모지 결과 카드 */
+  H.buildEmojiCard = function (card) {
+    var label = elText(card.querySelector(".big-label"));
+    var value = elText(card.querySelector(".big-value"));
+    var sub = elText(card.querySelector(".big-sub"));
+    var rows = [];
+    var list = H.$$(".res-row", card);
+    for (var i = 0; i < list.length && rows.length < 5; i++) {
+      var k = elText(list[i].querySelector(".k, dt"));
+      var v = elText(list[i].querySelector(".v, dd"));
+      if (!k || !v || v === "-") continue;
+      rows.push(k + " : " + v);
+    }
+
+    var lines = ["🧮 " + H.cardTitle(card)];
+    lines.push("━━━━━━━━━━━━");
+    if (label) lines.push("💡 " + label);
+    lines.push("👉 " + value);
+    if (sub) lines.push("   " + sub);
+    if (rows.length) {
+      lines.push("");
+      rows.forEach(function (r) { lines.push("• " + r); });
+    }
+    lines.push("");
+    lines.push("🔗 " + window.location.origin + window.location.pathname);
+    return lines.join("\n");
+  };
+
+  /* 결과 카드만 골라 인쇄·PDF 저장 */
+  H.printCard = function (card) {
+    if (!card) return;
+    var old = document.getElementById("printSheet");
+    if (old) old.parentNode.removeChild(old);
+
+    var sheet = document.createElement("div");
+    sheet.id = "printSheet";
+    sheet.className = "print-sheet";
+
+    var head = document.createElement("div");
+    head.className = "print-head";
+    var brand = document.createElement("div");
+    brand.className = "print-brand";
+    brand.textContent = "일상 스마트 계산기 · 한픽랩";
+    var h = document.createElement("h1");
+    h.textContent = H.cardTitle(card);
+    var meta = document.createElement("p");
+    meta.className = "print-meta";
+    var d = new Date();
+    meta.textContent = "출력일 " + d.getFullYear() + ". " +
+      String(d.getMonth() + 1).padStart(2, "0") + ". " +
+      String(d.getDate()).padStart(2, "0") + ".  |  " +
+      window.location.origin + window.location.pathname;
+    head.appendChild(brand);
+    head.appendChild(h);
+    head.appendChild(meta);
+
+    var clone = card.cloneNode(true);
+    H.$$(".result-actions, .result-tools, button, .no-print", clone).forEach(function (n) {
+      n.parentNode.removeChild(n);
+    });
+    H.$$("[id]", clone).forEach(function (n) { n.removeAttribute("id"); });
+    clone.className = "result-card print-card";
+
+    var foot = document.createElement("p");
+    foot.className = "print-foot";
+    foot.textContent = "입력한 값으로 계산한 참고용 결과입니다. 실제 금액은 계약 조건과 기관 심사에 따라 달라질 수 있습니다.";
+
+    sheet.appendChild(head);
+    sheet.appendChild(clone);
+    sheet.appendChild(foot);
+    document.body.appendChild(sheet);
+    document.body.classList.add("print-sheet-open");
+
+    var finished = false;
+    var cleanup = function () {
+      if (finished) return;
+      finished = true;
+      document.body.classList.remove("print-sheet-open");
+      window.removeEventListener("afterprint", cleanup);
+      if (sheet.parentNode) sheet.parentNode.removeChild(sheet);
+    };
+    window.addEventListener("afterprint", cleanup);
+
+    window.setTimeout(function () {
+      try { window.print(); } catch (e) {}
+    }, 60);
+    /* 인쇄 창을 닫지 않고 돌아온 브라우저를 위한 안전 정리 */
+    window.setTimeout(function () {
+      if (document.body.classList.contains("print-sheet-open")) cleanup();
+    }, 60000);
+  };
+
+  /* 결과 카드에 인쇄·복사 도구를 붙인다 */
+  H.attachResultTools = function (card) {
+    if (!card || card.querySelector(".result-tools")) return;
+    var tools = document.createElement("div");
+    tools.className = "result-tools";
+
+    var printBtn = document.createElement("button");
+    printBtn.type = "button";
+    printBtn.className = "btn btn-sm";
+    printBtn.textContent = "결과지 인쇄·PDF 저장";
+    printBtn.addEventListener("click", function () { H.printCard(card); });
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "btn btn-sm";
+    copyBtn.textContent = "이모지 카드 복사";
+    copyBtn.title = "카톡·스레드에 붙여넣기 좋은 결과 카드";
+    copyBtn.addEventListener("click", function () {
+      if (!H.cardReady(card)) {
+        var was = copyBtn.textContent;
+        copyBtn.textContent = "먼저 계산해 주세요";
+        window.setTimeout(function () { copyBtn.textContent = was; }, 1600);
+        return;
+      }
+      H.copy(H.buildEmojiCard(card), copyBtn, "이모지 카드 복사");
+    });
+
+    tools.appendChild(printBtn);
+    tools.appendChild(copyBtn);
+
+    var actions = card.querySelector(".result-actions");
+    if (actions && actions.parentNode === card) {
+      card.insertBefore(tools, actions.nextSibling);
+    } else {
+      card.appendChild(tools);
+    }
+  };
+
+  function attachAll() {
+    H.$$(".result-card").forEach(H.attachResultTools);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAll);
+  } else {
+    attachAll();
+  }
+
   window.Calc = H;
 })();
