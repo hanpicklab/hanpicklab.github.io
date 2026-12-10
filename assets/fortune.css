@@ -164,7 +164,6 @@ body.play {
   min-height: calc(100dvh - 58px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 .quiz-top {
