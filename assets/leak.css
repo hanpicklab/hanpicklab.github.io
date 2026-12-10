@@ -94,7 +94,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: rgba(255, 255, 255, .86);
-  margin-right: 4px;
+  margin-right: 8px;
 }
 .leak-amount .la-tier {
   display: inline-block;
@@ -159,10 +159,6 @@
 .leak-row.is-clean .lr-track span { background: #cfe0d5; }
 
 .leak-sum {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 14px;

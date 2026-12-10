@@ -473,8 +473,8 @@
     /* 등급 */
     var grade, tier;
     if (total < 200000) { grade = "A"; tier = "새는 곳이 거의 없어요"; }
-    else if (total < 600000) { grade = "B"; tier = "한 군데만 막으면 돼요"; }
-    else if (total < 1200000) { grade = "C"; tier = "두세 군데가 새고 있어요"; }
+    else if (total < 600000) { grade = "B"; tier = "조금씩 새고 있어요"; }
+    else if (total < 1200000) { grade = "C"; tier = "한 해면 목돈이 되는 금액이에요"; }
     else { grade = "D"; tier = "새는 곳이 여러 군데예요"; }
 
     state.result = {
@@ -528,7 +528,7 @@
       window.setTimeout(function () { bar.style.width = (v / max * 100) + "%"; }, 80);
     });
 
-    $("leakSum").innerHTML = "이 중 절반만 막아도 1년에 <b>" + wonText(Math.round(r.total * 0.6 / 10000) * 10000) + "</b>이 남아요";
+    $("leakSum").innerHTML = "이 중 절반만 막아도 <b>" + wonText(Math.round(r.total * 0.6 / 10000) * 10000) + "</b>이 남습니다";
     $("leakSum").hidden = r.total === 0;
 
     /* 처방전 */
@@ -764,6 +764,13 @@
       ctx.textAlign = "left";
       ry += 44;
     });
+
+    /* 절반만 막아도 */
+    if (r.total > 0 && ry <= H - 340) {
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      ctx.font = "600 30px " + FONT;
+      ctx.fillText("이 중 절반만 막으면 연 " + wonText(Math.round(r.total * 0.6 / 10000) * 10000), pad, ry + 18);
+    }
 
     /* 처방템 */
     ctx.fillStyle = "rgba(255,255,255,.72)";
