@@ -512,7 +512,7 @@ body.play {
   border-radius: 6px;
   padding: 3px 8px;
 }
-.rx-no { font-size: .72rem; font-weight: 600; color: #a29aa0; }
+.rx-no { flex: 1 1 auto; min-width: 0; font-size: .72rem; font-weight: 600; line-height: 1.4; color: #a29aa0; }
 
 .sec > h2.rx-title {
   display: block;
