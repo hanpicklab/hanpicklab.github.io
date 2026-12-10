@@ -1,0 +1,92 @@
+<style>
+@font-face{font-family:'MaruBuri';src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'MaruBuri';src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+</style>
+<div style="font-family:'MaruBuri','Maru Buri','MaruBuriOTF',serif;font-size:17px;line-height:2.0;letter-spacing:-0.2px;color:#222;">
+<p style="margin:0 0 22px;">오늘 새벽 4시 38분에 뜬 연합뉴스 기사를 보고 커피를 두 번 마셨다. 미국 연준이 기준금리를 0.25%p 올려 <span style="background-color:#fff3bf;">4.00~4.25%</span>로 만들었다는 소식이었다. 변동금리로 3억을 갚고 있는 처지라, 이번 달부터 통장에서 빠져나가는 돈이 늘어나는 건 아닌지부터 계산기를 두드렸다.<br>
+답부터 적으면 오늘 당장은 아니다. 미국 금리가 코픽스와 은행채 금리를 거쳐 내 대출로 넘어오는 데는 시차가 있고, 이미 받은 대출은 약정한 금리 재산정일에만 바뀐다. 다음 코픽스는 <span style="background-color:#fff3bf;">12월 15일</span>에 발표된다.</p>
+
+<blockquote style="border-left:4px solid #2f6b4f;background:#f2f7f3;padding:12px 18px;margin:30px 0 20px;font-family:'MaruBuri',serif;font-size:19px;font-weight:700;line-height:1.6;color:#1d3b2a;text-align:left;">미국 금리가 올랐는데 왜 내 이자는 오늘 안 오를까</blockquote>
+
+<p style="margin:0 0 22px;">연준은 12월 9일(현지시간) FOMC에서 기준금리를 3.75~4.00%에서 <span style="background-color:#fff3bf;">4.00~4.25%</span>로 올렸다. 위원 12명 만장일치였고, 지난 9월 인상 뒤 10월에 한 번 쉬었다가 석 달 만에 다시 올린 것이다. 점도표를 낸 18명 가운데 17명이 내년에 두 차례 이상 더 올린다고 봤다. 한국(3.25%)과의 금리차는 상단 기준으로 0.75%p에서 <span style="background-color:#fff3bf;">1.00%p</span>로 벌어졌다.</p>
+
+<p style="margin:0 0 22px;">그렇다고 우리 기준금리가 자동으로 따라가는 건 아니다. 한국은행은 지난 11월 26일 기준금리를 3.25%로 올렸고, 다음 결정 회의는 <span style="background-color:#fff3bf;">2027년 1월 14일</span>이다. 미국이 올렸다고 우리가 같은 달에 움직이는 구조가 아니다.</p>
+
+<p style="margin:0 0 22px;">두 번째 관문이 코픽스다. 은행연합회가 매달 15일 오후에 전달 기준 코픽스를 내놓는데, 10월 신규취급액 기준은 <span style="background-color:#fff3bf;">3.62%</span>로 9월보다 0.19%p 올랐다. 2024년 2월 이후 2년 8개월 만에 가장 높은 숫자다. 잔액 기준은 3.26%다. 은행들은 이 숫자가 나오면 다음 날부터 신규 대출 금리에 반영한다. 11월 16일 발표 뒤 KB국민은행과 우리은행이 다음 날부터 6개월 변동형 금리를 0.19%p 올렸다.</p>
+
+<p style="margin:0 0 22px;">마지막 관문이 내 대출의 재산정일이다. 이미 받은 대출은 코픽스가 올랐다고 바로 바뀌지 않고, 약정에서 정한 주기가 돌아올 때만 새 금리가 붙는다. 6개월 주기면 최대 반년이다.</p>
+
+<p style="margin:0 0 22px;text-align:center;"><img src="https://hanpicklab.github.io/assets/img/tistory3-1-rate-path.png" alt="미국 기준금리 인상이 한국은행 금리와 코픽스를 거쳐 내 대출 금리로 넘어오는 네 단계" style="max-width:100%;height:auto;border:0;"></p>
+
+<blockquote style="border-left:4px solid #2f6b4f;background:#f2f7f3;padding:12px 18px;margin:30px 0 20px;font-family:'MaruBuri',serif;font-size:19px;font-weight:700;line-height:1.6;color:#1d3b2a;text-align:left;">0.25%p 오르면 월 상환액은 얼마나 늘어날까</blockquote>
+
+<p style="margin:0 0 22px;">30년 원리금균등으로 갚는다고 놓고 금리만 4.0%에서 4.25%로 올려 계산해 봤다. 3억이면 월 <span style="background-color:#fff3bf;">1,432,246원</span>에서 <span style="background-color:#fff3bf;">1,475,820원</span>이 된다. 한 달 <span style="background-color:#fff3bf;">43,574원</span>, 1년이면 52만 2,885원이다. 커피값이 아니라 관리비 한 달치가 매달 더 나가는 셈이다.</p>
+
+<p style="margin:0 0 8px;text-align:center;font-size:16px;color:#2f6b4f;font-weight:700;">한눈에 보기: 30년 원리금균등, 취급 수수료와 인지세 제외</p>
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.7;margin:0 0 22px;font-family:'MaruBuri',serif;">
+<thead>
+<tr style="background:#f2f7f3;">
+<th style="border:1px solid #d6dcd8;padding:8px 6px;">대출금액</th>
+<th style="border:1px solid #d6dcd8;padding:8px 6px;">연 4.0%</th>
+<th style="border:1px solid #d6dcd8;padding:8px 6px;">연 4.25%</th>
+<th style="border:1px solid #d6dcd8;padding:8px 6px;">월 증가</th>
+<th style="border:1px solid #d6dcd8;padding:8px 6px;">연 증가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:center;">1억 원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">477,415원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">491,940원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">14,525원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">174,295원</td>
+</tr>
+<tr>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:center;">2억 원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">954,831원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">983,880원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">29,049원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;">348,590원</td>
+</tr>
+<tr style="background:#fff9e6;">
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:center;font-weight:700;">3억 원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;font-weight:700;">1,432,246원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;font-weight:700;">1,475,820원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;font-weight:700;">43,574원</td>
+<td style="border:1px solid #d6dcd8;padding:8px 6px;text-align:right;font-weight:700;">522,885원</td>
+</tr>
+</tbody>
+</table>
+
+<p style="margin:0 0 22px;">30년을 다 갚을 때까지 늘어나는 총이자는 3억 기준 <span style="background-color:#fff3bf;">1,568만 6,563원</span>이다. 여기에 코픽스가 두 달 새 0.44%p 올랐다는 점을 얹으면 0.25%p는 최소 시나리오에 가깝다.</p>
+
+<p style="margin:0 0 22px;">표는 취급 수수료와 인지세를 뺀 값이라 실제 상환액과는 몇백 원 차이가 난다.</p>
+
+<p style="margin:0 0 22px;text-align:center;"><a href="https://hanpicklab.github.io/loan.html" target="_blank" rel="noopener"><img src="https://hanpicklab.github.io/assets/img/tistory3-4-calc-button.png" alt="대출 이자 계산기 바로 열기" style="max-width:100%;height:auto;border:0;"></a></p>
+
+<p style="margin:0 0 22px;text-align:center;"><img src="https://hanpicklab.github.io/assets/img/tistory3-2-monthly-payment.png" alt="1억 2억 3억 대출의 금리 4.0%와 4.25% 월 상환액 비교 막대 그래프" style="max-width:100%;height:auto;border:0;"></p>
+
+<blockquote style="border-left:4px solid #2f6b4f;background:#f2f7f3;padding:12px 18px;margin:30px 0 20px;font-family:'MaruBuri',serif;font-size:19px;font-weight:700;line-height:1.6;color:#1d3b2a;text-align:left;">내 대출 변동주기는 언제인가</blockquote>
+
+<p style="margin:0 0 22px;">주담대 변동금리 주기는 3개월, 6개월, 12개월이 있고 시중은행은 6개월이 가장 흔하다. 확인할 곳은 두 군데다. 대출 약정서 앞쪽 금리 조건 표에 금리변동주기와 기준금리(신규취급액 코픽스, 잔액 코픽스 등)가 적혀 있고, 은행 앱의 대출 상세 화면에는 다음 재산정일이 나온다.</p>
+
+<p style="margin:0 0 22px;">재산정일이 12월이면 11월 코픽스가, 3월이면 그 전달 코픽스가 들어간다. 12월 15일 발표되는 11월 숫자가 내 대출에 붙는 시점은 12월 말일 수도, 내년 5월일 수도 있다.</p>
+
+<blockquote style="border-left:4px solid #2f6b4f;background:#f2f7f3;padding:12px 18px;margin:30px 0 20px;font-family:'MaruBuri',serif;font-size:19px;font-weight:700;line-height:1.6;color:#1d3b2a;text-align:left;">지금 고정금리로 갈아타야 할까</blockquote>
+
+<p style="margin:0 0 22px;">지금은 변동형이 고정형보다 비싼, 흔치 않은 구간이다. 12월 3일 기준 5대 은행의 5년 고정형은 연 4.33~6.26%, 6개월 변동형은 연 4.54~6.60%였다. 같은 은행에서 고정을 고르는 게 더 싸진 상태다.</p>
+
+<p style="margin:0 0 22px;">갈아타기 판단은 결국 비용과 남은 기간의 싸움이다. 중도상환수수료는 대개 3년 이내 상환 시 잔액의 1% 안팎이고 3년이 지나면 0원이 된다. 여기에 근저당 말소와 재설정 등기 비용이 수십만원 붙는다. 3억에서 금리 0.5%p 차이는 1년에 150만원이니, 수수료 300만원과 등기 비용을 더해도 2년 조금 넘으면 본전을 넘긴다. 남은 만기가 2년 이상이면 계산해 볼 가치가 있다는 얘기다.</p>
+
+<p style="margin:0 0 22px;">다만 5년 고정은 영구 고정이 아니다. 은행 혼합형은 5년 뒤 변동으로 넘어가고, 주기형은 5년마다 그때 금리로 다시 묶는다. 5년 뒤를 감당할 수 있는지도 같이 봐야 한다. 갈아타기 심사에서 한도나 DSR이 다시 계산돼 원하는 금액이 안 나올 수도 있다.</p>
+
+<p style="margin:0 0 22px;text-align:center;"><img src="https://hanpicklab.github.io/assets/img/tistory3-3-switch-check.png" alt="고정금리 갈아타기 판단 체크리스트 다섯 가지" style="max-width:100%;height:auto;border:0;"></p>
+
+<blockquote style="border-left:4px solid #2f6b4f;background:#f2f7f3;padding:12px 18px;margin:30px 0 20px;font-family:'MaruBuri',serif;font-size:19px;font-weight:700;line-height:1.6;color:#1d3b2a;text-align:left;">내 조건으로 직접 계산하는 방법</blockquote>
+
+<p style="margin:0 0 22px;">숫자는 결국 내 조건에서 다시 나온다. 대출금액과 금리, 기간, 거치기간을 넣으면 월 납입금과 총 이자, 상환 스케줄까지 나오는 계산기를 무료로 열어 뒀다. 3억에 4.0%, 30년을 넣고 금리만 4.25%로 바꿔 두 번 계산하면 위 표의 차이가 내 화면에 그대로 찍힌다.</p>
+
+<p style="margin:0 0 22px;text-align:center;"><a href="https://hanpicklab.github.io/loan.html" target="_blank" rel="noopener" style="color:#2f6b4f;font-weight:700;">대출 이자 및 월 상환액 계산기 바로 열기 (hanpicklab.github.io/loan.html)</a></p>
+
+<p style="margin:0 0 22px;">내 대출 재산정일이 몇 월인지 댓글로 남겨 주시면, 12월 15일 코픽스가 나온 뒤 같이 계산해 보겠다.</p>
+</div>
