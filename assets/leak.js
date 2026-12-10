@@ -766,6 +766,7 @@
       .sort(function (a, b) { return r.perCat[b] - r.perCat[a]; })
       .slice(0, 3);
     var rowsLimit = H - 372;
+    var rowGap = rows.length >= 3 ? 38 : 44;
 
     if (!rows.length) {
       ctx.fillStyle = "rgba(255,255,255,.95)";
@@ -782,11 +783,11 @@
       ctx.font = "800 31px " + FONT;
       ctx.fillText(wonText(r.perCat[k]), W - pad, ry);
       ctx.textAlign = "left";
-      ry += 44;
+      ry += rowGap;
     });
 
     /* 절반만 막아도 */
-    if (r.total > 0 && ry <= rowsLimit - 10) {
+    if (r.total > 0 && ry <= rowsLimit + 10) {
       ctx.fillStyle = "rgba(255,255,255,.8)";
       ctx.font = "600 30px " + FONT;
       ctx.fillText("이 중 절반만 막으면 연 " + wonText(Math.round(r.total * 0.6 / 10000) * 10000), pad, ry + 18);
