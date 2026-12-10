@@ -918,3 +918,24 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   letter-spacing: .04em;
   transform: translateY(-1px);
 }
+
+/* ---------- 홈 상단 바로가기 버튼 (2026-12-10) ---------- */
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.hero-cta .btn {
+  min-height: 50px;
+  padding: 12px 20px;
+  font-size: .95rem;
+  font-weight: 800;
+}
+.hero-cta .btn-primary {
+  box-shadow: 0 10px 22px rgba(31, 87, 214, .22);
+}
+@media (max-width: 560px) {
+  .hero-cta .btn { width: 100%; }
+}

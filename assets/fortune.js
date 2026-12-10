@@ -38,9 +38,19 @@
       caution: "아끼는 재미에 빠져 필요한 것까지 참으면, 나중에 두 배로 지출하게 됩니다.",
       habit: "3만 원이 넘는 지출은 사고 싶은 이유를 한 줄 적어 두고 하루만 기다려 보세요. 알뜰왕은 하루면 대부분 결론이 납니다.",
       items: [
-        { emoji: "🧾", name: "손가계부 수첩", why: "손으로 적으면 새는 돈이 눈에 보여요" },
-        { emoji: "🧴", name: "대용량 리필 세제", why: "한 번 사서 오래 쓰는 게 취향이죠" }
+        { emoji: "🧾", name: "손가계부 수첩", why: "앱보다 손이 느린 게 장점이에요. 적는 동안 '이걸 왜 샀지'가 한 번 걸립니다.", where: "다이소·문구점 1,000~2,000원대" },
+        { emoji: "🗂️", name: "현관 지퍼 파우치", why: "영수증을 그냥 버리지 않고 모아두면, 주 1회 꺼내 보는 것만으로 반복 결제가 드러나요.", where: "다이소 1,000~2,000원대" }
       ],
+      rx: {
+        title: "아낀 돈이 어디로 갔는지 보이게 하는 기록 처방",
+        line: "알뜰왕에게 필요한 건 더 아끼는 법이 아니라, 아낀 돈이 어디로 갔는지 확인하는 장치예요. 3만 원이 넘는 지출만 적어도 한 달에 새는 돈이 눈에 보입니다.",
+        check: [
+          "수첩은 한 달에 한 권이면 충분해요. 두꺼운 것보다 큰 지출만 적는 칸이 넓은 걸 고르세요.",
+          "파우치는 현관이나 책상 위처럼 손이 닿는 곳에 두세요. 서랍에 넣으면 봉투째 잊힙니다.",
+          "달 말에 수첩과 파우치를 같이 펼쳐 보면, 아낀 돈과 샌 돈이 한자리에 놓입니다."
+        ],
+        calc: { href: "/yearend.html", label: "올해 돌려받을 세금 확인하기" }
+      },
       match: "110",
       clash: "000"
     },
@@ -58,9 +68,19 @@
       caution: "계획에 없던 지출이 생겼다고 자책하면, 오히려 기록을 놓치게 됩니다.",
       habit: "가계부에 '이번 달 즐김 예산' 항목을 하나 만들어 두세요. 지휘자는 예외까지 계획에 넣을 때 강해집니다.",
       items: [
-        { emoji: "📊", name: "엑셀 가계부 템플릿", why: "탭 한 번에 이번 달 요약이 보여요" },
-        { emoji: "🗂️", name: "영수증 정리 파일", why: "버려야 할 것과 남길 것이 갈립니다" }
+        { emoji: "🗓️", name: "탁상 미니 달력", why: "구독 갱신일과 카드 결제일을 색으로 표시해 두면 돈이 빠져나가기 전에 보여요.", where: "다이소 1,000~2,000원대" },
+        { emoji: "🏷️", name: "라벨 스티커", why: "고정지출 통장과 카드를 라벨로 나누면 어떤 카드에서 무엇이 나가는지 헷갈리지 않아요.", where: "다이소 1,000원대" }
       ],
+      rx: {
+        title: "계획 밖 지출을 계획 안으로 넣는 자동화 처방",
+        line: "지휘자는 계획을 세우는 데 강하고, 계획에 없던 지출에서 흔들립니다. 결제일과 갱신일이 눈에 보이기만 해도 예외가 줄어요.",
+        check: [
+          "달력은 벽이 아니라 책상 위에 두세요. 앉은 자리에서 보여야 결제일 전에 손을 씁니다.",
+          "구독은 색 하나로 통일하고, 해지할 것은 점 하나를 찍어 두세요. 색이 늘어나면 관리가 다시 무너집니다.",
+          "라벨을 붙일 때 '왜 이 카드로 결제하는지' 한 단어를 같이 적으면, 다음 달에 바꿀 카드가 바로 보입니다."
+        ],
+        calc: { href: "/salary.html", label: "내 월 실수령액으로 예산 다시 잡기" }
+      },
       match: "001",
       clash: "011"
     },
@@ -78,9 +98,19 @@
       caution: "'더 싸질까' 하며 미루다 정작 필요할 때 못 사는 경우가 생깁니다.",
       habit: "사고 싶은 것마다 '이 가격이면 산다'는 기준을 먼저 정해 두세요. 기준이 있으면 기다림이 아까워지지 않아요.",
       items: [
-        { emoji: "🔔", name: "최저가 알림 설정", why: "원하는 가격에 자동으로 알려줘요" },
-        { emoji: "🛍️", name: "접이식 장바구니", why: "필요한 것만 담게 되는 마법" }
+        { emoji: "📝", name: "포스트잇 메모 홀더", why: "사고 싶은 것마다 '이 가격이면 산다'를 적어 붙이세요. 기준이 보이면 기다림이 아까워지지 않아요.", where: "다이소 1,000원대" },
+        { emoji: "🛍️", name: "접이식 장바구니", why: "세일 알림만 모으는 습관을 실제 구매로 닫아 주는 도구예요. 살 것이 정해졌을 때만 꺼내 쓰세요.", where: "다이소 1,000~2,000원대" }
       ],
+      rx: {
+        title: "기다리다 놓치는 걸 막는 기준표 처방",
+        line: "승부사의 문제는 판단이 아니라 마감이에요. '더 싸질까'로 시작한 기다림이 필요할 때 못 사는 쪽으로 끝나지 않으려면, 사기 전에 기준을 적어 두면 됩니다.",
+        check: [
+          "포스트잇 한 장에 물건 하나만 적으세요. 두 개를 같이 적으면 둘 다 안 사게 됩니다.",
+          "기준 가격에 닿으면 그날 결제한다는 규칙을 함께 적어 두세요. 기준만 있고 약속이 없으면 또 미룹니다.",
+          "장바구니는 차에 두지 말고 가방에 넣으세요. 살 날이 정해졌을 때 바로 나갈 수 있어야 세일을 놓치지 않습니다."
+        ],
+        calc: { href: "/loan.html", label: "상환 방식별 총이자 비교하기" }
+      },
       match: "010",
       clash: "110"
     },
@@ -98,9 +128,19 @@
       caution: "완벽한 선택을 찾다가 아무것도 사지 못하는 '분석 마비'가 옵니다.",
       habit: "비교는 30분까지만 하고, 그 뒤에는 1등을 사세요. 전략가는 결론을 내릴 때 이깁니다.",
       items: [
-        { emoji: "🔋", name: "대용량 보조배터리", why: "밖에서도 비교하고 검색해야 하니까" },
-        { emoji: "📐", name: "접이식 노트북 거치대", why: "오래 앉아 정리하는 사람의 필수품" }
+        { emoji: "⏳", name: "30분 모래시계", why: "비교 시간을 눈으로 제한하면 '1등을 사는' 결정이 빨라져요.", where: "온라인 3,000~8,000원대" },
+        { emoji: "📐", name: "접이식 노트북 거치대", why: "비교표를 오래 들여다보는 사람은 목부터 상해요. 화면을 눈높이로 올리면 30분이 편해집니다.", where: "온라인 1만~2만 원대" }
       ],
+      rx: {
+        title: "비교는 많은데 결론이 늦는 사람의 마감 처방",
+        line: "전략가의 비교는 정확한데 끝이 없습니다. 30분을 재는 타이머 하나와 결론을 적는 칸 하나면 충분해요. 비교는 결론을 내릴 때 값을 합니다.",
+        check: [
+          "모래시계는 비교를 시작할 때 뒤집으세요. 끝나면 표를 덮고 1등을 장바구니에 넣는 게 규칙입니다.",
+          "비교표는 세 줄까지만 쓰세요. 스펙이 다섯 개를 넘으면 대부분 쓰지 않는 항목입니다.",
+          "거치대는 높이 조절이 되는 걸 고르세요. 고정형은 책상 높이에 따라 다시 사게 됩니다."
+        ],
+        calc: { href: "/rent-check.html", label: "계약 전 조건 점검해 보기" }
+      },
       match: "011",
       clash: "001"
     },
@@ -118,9 +158,19 @@
       caution: "감으로 산 물건이 쌓이면 '안 쓴 것' 목록이 취향 목록보다 길어집니다.",
       habit: "사기 전에 '일주일 뒤에도 이 자리에 있을까' 한 번만 물어보세요. 요정의 감은 일주일을 견디면 진짜입니다.",
       items: [
-        { emoji: "🕯️", name: "향초 한 자루", why: "공간 기분 바꾸는 최고 가성비" },
-        { emoji: "🎧", name: "미니 블루투스 스피커", why: "취향은 소리로도 드러나니까" }
+        { emoji: "🕯️", name: "향초 한 자루", why: "공간 기분을 바꾸는 데 가장 싼 방법이에요. 취향 소비를 작게 유지하는 기준이 됩니다.", where: "다이소 2,000~3,000원대" },
+        { emoji: "📦", name: "투명 수납 박스", why: "'안 쓴 것'이 보이면 다음 결제가 멈춰요. 취향이 바뀐 물건을 모아두는 자리이기도 합니다.", where: "다이소 3,000~6,000원대" }
       ],
+      rx: {
+        title: "취향은 좋은데 안 쓴 것만 쌓이는 사람의 순환 처방",
+        line: "요정은 고르는 눈이 좋아서 문제가 없습니다. 다만 좋아하는 것이 바뀌는 속도만큼 물건이 나가지 않아서 쌓여요. 들어온 것만큼 나가게 만드는 도구가 필요합니다.",
+        check: [
+          "수납 박스는 뚜껑이 투명한 걸 고르세요. 뭐가 들었는지 보이지 않으면 그대로 다시 사게 됩니다.",
+          "박스가 넘치면 그때가 내보낼 시점이에요. 새로 사기 전에 박스 한 칸을 비우는 규칙을 붙여 두세요.",
+          "향초는 '이 자리에 두면 어울린다'를 먼저 정하고 사세요. 자리가 정해지면 두 번째 향초를 사지 않게 됩니다."
+        ],
+        calc: { href: "/margin.html", label: "안 쓰는 물건 팔면 남는 돈 계산" }
+      },
       match: "100",
       clash: "010"
     },
@@ -138,9 +188,19 @@
       caution: "'쿠폰이 아까워서' 산 물건이 그달 가장 비싼 지출이 됩니다.",
       habit: "쿠폰은 살 것이 정해진 뒤에 찾으세요. 순서를 바꾸면 탐정이 소비를 부릅니다.",
       items: [
-        { emoji: "🗓️", name: "만료 알림 메모 패드", why: "쌓아 둔 쿠폰이 사라지지 않게" },
-        { emoji: "🧴", name: "여행용 소분 용기", why: "남은 것까지 끝까지 쓰는 도구" }
+        { emoji: "🏷️", name: "만료일 메모 스티커", why: "쿠폰과 기프티콘에 붙여 두면 눈에 보이게 됩니다. 안 쓰고 사라지는 쿠폰이 줄어요.", where: "다이소 1,000원대" },
+        { emoji: "🧴", name: "여행용 소분 용기", why: "남은 것까지 끝까지 쓰는 습관을 만들어요. 반쯤 남은 통을 버리는 일이 줄어듭니다.", where: "다이소 1,000~2,000원대" }
       ],
+      rx: {
+        title: "쿠폰에 끌려 결제하는 습관을 끊는 만료 관리 처방",
+        line: "탐정은 조건을 잘 찾는데, 찾은 쿠폰이 결제를 부르는 경우가 있어요. 쿠폰을 먼저 찾지 말고, 살 것이 정해진 뒤에 찾는 순서만 바꿔도 결과가 달라집니다.",
+        check: [
+          "스티커에는 날짜만 적지 말고 '무엇에 쓰는 쿠폰'인지 한 단어를 같이 적으세요.",
+          "기프티콘은 지갑이 아니라 냉장고나 현관처럼 매일 보는 곳에 붙이세요.",
+          "소분 용기는 라벨을 붙여 내용물을 적어 두세요. 뭐가 들었는지 모르면 결국 버립니다."
+        ],
+        calc: { href: "/yearend.html", label: "놓친 공제 항목 찾아보기" }
+      },
       match: "101",
       clash: "011"
     },
@@ -158,9 +218,19 @@
       caution: "기분 좋은 날의 결제는 다음 달에 조용히 청구서로 돌아옵니다.",
       habit: "플렉스 예산을 미리 정해 두고 그 안에서만 쓰세요. 아티스트는 무대가 정해질 때 더 멋집니다.",
       items: [
-        { emoji: "🎫", name: "전시·공연 예매 캘린더", why: "가고 싶은 날을 미리 잡아 두면 놓치지 않아요" },
-        { emoji: "📸", name: "폰 포토 프린터", why: "오늘의 기억을 손에 남기는 도구" }
+        { emoji: "🎫", name: "전시·공연 메모 달력", why: "가고 싶은 날을 미리 적어 두면 예매일을 놓치지 않아요. 경험 지출이 계획 안으로 들어옵니다.", where: "무료 (집에 있는 달력에 적기)" },
+        { emoji: "📸", name: "포토 카드 앨범", why: "찍어 둔 사진을 손에 남기면 그날 쓴 돈이 기억으로 바뀌어요. 다음 지출의 기준이 됩니다.", where: "다이소 3,000~6,000원대" }
       ],
+      rx: {
+        title: "즐거운 지출을 예산과 기억 안에 묶어두는 처방",
+        line: "아티스트에게 필요한 건 참는 법이 아니라 무대를 정하는 일이에요. 이번 달 즐길 돈이 얼마인지 먼저 정해 두면, 기분 좋은 날의 결제가 다음 달 청구서로 돌아오지 않습니다.",
+        check: [
+          "달력에는 예매일과 그날 쓸 돈을 같이 적으세요. 날짜만 적으면 결제 금액은 그때 다시 정하게 됩니다.",
+          "앨범은 한 달에 한 장만 채우세요. 다 채우지 못한 달이 있으면 그달의 지출을 한 번 돌아보는 신호입니다.",
+          "공연과 전시는 같은 달에 두 개를 넘기지 마세요. 겹치면 하나는 취소하고 수수료를 냅니다."
+        ],
+        calc: { href: "/loan.html", label: "카드 할부로 돌릴 때 이자 확인" }
+      },
       match: "111",
       clash: "010"
     },
@@ -178,9 +248,19 @@
       caution: "출시 첫날 산 물건의 절반은 한 달 뒤 서랍으로 들어갑니다.",
       habit: "새것은 '써보고 알려줄 수 있는 것'만 사세요. 탐험가의 지출은 기록이 남을 때 이득이 됩니다.",
       items: [
-        { emoji: "🔌", name: "멀티 충전기", why: "기기가 늘어도 책상은 하나로" },
-        { emoji: "🎒", name: "수납 파우치 세트", why: "새 장비가 늘 때마다 필요해요" }
+        { emoji: "🔌", name: "멀티 충전기", why: "기기가 늘어도 콘센트 하나로 정리돼요. 새것을 사도 책상이 무너지지 않습니다.", where: "온라인 1만~2만 원대" },
+        { emoji: "🎒", name: "라벨 수납 파우치", why: "산 것과 안 쓴 것을 같은 자리에 두면 석 달 뒤에 반품할지 남길지 판단이 쉬워요.", where: "다이소 2,000~5,000원대" }
       ],
+      rx: {
+        title: "먼저 질러 나중에 후회하는 걸 막는 검증 처방",
+        line: "탐험가의 지출은 기록이 남을 때 이득이 됩니다. 사고 나서 후기를 쓰는 습관을 먼저 만들면, 같은 돈이 콘텐츠가 되고 다음 선택의 자료가 됩니다.",
+        check: [
+          "파우치마다 산 날짜를 적은 라벨을 붙이세요. 석 달이 지나도 안 꺼낸 것이 반품과 중고 후보입니다.",
+          "충전기는 PD 지원과 와트를 확인하세요. 싼 것을 두 번 사면 결국 비쌉니다.",
+          "새것을 사면 그날 후기 한 줄을 적어 두세요. 쓰지 않은 사람의 후기가 가장 쓸모 있습니다."
+        ],
+        calc: { href: "/margin.html", label: "사서 팔면 남는지 계산" }
+      },
       match: "111",
       clash: "101"
     }
@@ -246,11 +326,92 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- 유입 측정: UTM 보존 + GA4 이벤트 ----------
+     들어온 주소의 utm 값을 세션에 남겨 두고, 이 페이지에서 일어나는
+     모든 이벤트에 같은 값을 붙인다. 내부 계산기로 넘어갈 때도
+     utm_campaign을 이어 붙여 어느 유입에서 온 클릭인지 남긴다. */
+  var ATTR_KEY = "hp_fortune_attr_v1";
+  var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+
+  var attr = (function () {
+    var out = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", landing: "", referrer: "" };
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(ATTR_KEY) || "null"); } catch (e) { saved = null; }
+
+    var incoming = {};
+    try {
+      var q = new URLSearchParams(window.location.search);
+      ATTR_KEYS.forEach(function (k) {
+        var v = q.get(k);
+        if (v) incoming[k] = String(v).slice(0, 80);
+      });
+    } catch (e) {}
+
+    var refHost = "";
+    try {
+      if (document.referrer) refHost = new URL(document.referrer).hostname;
+    } catch (e) {}
+
+    if (Object.keys(incoming).length) {
+      out = {
+        utm_source: incoming.utm_source || (saved && saved.utm_source) || "",
+        utm_medium: incoming.utm_medium || (saved && saved.utm_medium) || "",
+        utm_campaign: incoming.utm_campaign || (saved && saved.utm_campaign) || "",
+        utm_content: incoming.utm_content || (saved && saved.utm_content) || "",
+        landing: (saved && saved.landing) || window.location.pathname,
+        referrer: refHost || (saved && saved.referrer) || ""
+      };
+      try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(out)); } catch (e) {}
+    } else if (saved) {
+      out = saved;
+    } else {
+      out.landing = window.location.pathname;
+      out.referrer = refHost;
+      try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(out)); } catch (e) {}
+    }
+    return out;
+  })();
+
+  function attrParams() {
+    var p = {};
+    if (attr.utm_source) p.utm_source = attr.utm_source;
+    if (attr.utm_medium) p.utm_medium = attr.utm_medium;
+    if (attr.utm_campaign) p.utm_campaign = attr.utm_campaign;
+    if (attr.utm_content) p.utm_content = attr.utm_content;
+    if (attr.landing) p.landing_page = attr.landing;
+    if (attr.referrer) p.referrer_host = attr.referrer;
+    return p;
+  }
+
   function track(name, params) {
+    var p = attrParams();
+    if (params) {
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k];
+      }
+    }
     if (typeof window.gtag === "function") {
-      window.gtag("event", name, params || {});
+      window.gtag("event", name, p);
     }
   }
+
+  function withCampaign(url) {
+    if (!url || !attr.utm_campaign) return url;
+    if (/utm_campaign=/.test(url)) return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "utm_campaign=" + encodeURIComponent(attr.utm_campaign);
+  }
+
+  /* ---------- 처방템 링크 슬롯 ----------
+     2026-12-11 제휴 글 발행과 함께 쿠팡 파트너스 단축링크를 넣는다.
+     1) enabled 를 true 로 바꾸고
+     2) links 에 유형키별 단축링크를 넣으면
+     결과 화면 버튼이 상품 링크로 바뀌고 아래 대가성 고지가 함께 노출된다.
+     지금은 링크가 없으므로 버튼을 누르면 처방템 고르는 법이 펼쳐진다. */
+  var RX_CONFIG = {
+    enabled: false,
+    links: {},
+    disclosure: "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 구매가 이뤄질 경우 일정액의 수수료를 받습니다. 상품 가격과 배송 조건은 판매처에서 확인해 주세요."
+  };
 
   /* ---------- 생일 선택 ---------- */
   function initBirth() {
@@ -287,6 +448,7 @@
       var note = $("fromNote");
       note.textContent = "친구는 '" + TYPES[from].name + "' " + TYPES[from].emoji + " 유형이래요. 10초면 내 결과도 나와요.";
       note.hidden = false;
+      track("share_landing", { from_type: from });
     }
 
     $("startBtn").addEventListener("click", function () {
@@ -304,7 +466,8 @@
       state.d = d;
       state.idx = 0;
       state.answers = [];
-      track("fortune_test_start", { month: m, day: d });
+      /* 태어난 달·날은 결과를 만드는 데만 쓰고, GA4로도 보내지 않는다. */
+      track("test_start", { page: "fortune-card" });
       show("quiz");
       renderQuestion();
     });
@@ -350,7 +513,7 @@
     });
     btn.classList.add("is-sel");
     $("qBar").style.width = ((state.idx + 1) / QUESTIONS.length * 100) + "%";
-    track("fortune_test_answer", { step: state.idx + 1 });
+    track("test_answer", { step: state.idx + 1 });
 
     window.setTimeout(function () {
       state.locked = false;
@@ -451,9 +614,47 @@
       d.className = "item-card";
       d.innerHTML = '<span class="i-emoji" aria-hidden="true">' + it.emoji + "</span>" +
         '<span class="i-name">' + it.name + "</span>" +
-        '<p class="i-why">' + it.why + "</p>";
+        '<p class="i-why">' + it.why + "</p>" +
+        (it.where ? '<p class="i-where">' + it.where + "</p>" : "");
       items.appendChild(d);
     });
+
+    /* 유형별 처방전 */
+    $("rxMeta").textContent = "2027 소비운 처방전 | " + t.name;
+    $("rxTitle").textContent = t.rx.title;
+    $("rxLine").textContent = t.rx.line;
+
+    var checkList = $("rxCheckList");
+    checkList.innerHTML = "";
+    t.rx.check.forEach(function (c) {
+      var li = document.createElement("li");
+      li.textContent = c;
+      checkList.appendChild(li);
+    });
+
+    var rxCalc = $("rxCalc");
+    rxCalc.setAttribute("href", withCampaign(t.rx.calc.href + "?utm_source=fortune&utm_medium=rx&utm_content=" + r.key));
+    rxCalc.innerHTML = t.rx.calc.label + ' <span aria-hidden="true">→</span>';
+
+    var cta = $("rxCta");
+    var rxLink = RX_CONFIG.enabled && RX_CONFIG.links[r.key] ? RX_CONFIG.links[r.key] : "";
+    if (rxLink) {
+      cta.setAttribute("data-href", rxLink);
+    } else {
+      cta.removeAttribute("data-href");
+    }
+    cta.textContent = "내 유형 맞춤 처방템 확인 →";
+    cta.setAttribute("aria-expanded", "false");
+    $("rxCheck").hidden = true;
+
+    var disc = $("rxDisclosure");
+    if (RX_CONFIG.enabled) {
+      disc.textContent = RX_CONFIG.disclosure;
+      disc.hidden = false;
+    } else {
+      disc.textContent = "";
+      disc.hidden = true;
+    }
 
     var lucky = $("rLucky");
     lucky.innerHTML = "";
@@ -473,12 +674,12 @@
     $("rClash").textContent = TYPES[t.clash].emoji + " " + TYPES[t.clash].name;
 
     document.title = "나는 '" + t.name + "' " + t.emoji + " | 2027 소비운 테스트";
-    track("fortune_test_complete", { type: key_label(r.key), score: r.score });
+    track("test_complete", {
+      result_type: r.key,
+      result_name: t.name,
+      score: r.score
+    });
     state.canvas = null;
-  }
-
-  function key_label(k) {
-    return k;
   }
 
   /* ---------- 공유 텍스트·링크 ---------- */
@@ -677,7 +878,7 @@
     var itemY = H - 240;
     ctx.fillStyle = "rgba(255,255,255,.7)";
     ctx.font = "700 28px " + FONT;
-    ctx.fillText("오늘의 행운 꿀템", pad, itemY);
+    ctx.fillText("내 유형 처방템", pad, itemY);
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 34px " + FONT;
     var itemsText = t.items[0].emoji + " " + t.items[0].name + "   " + t.items[1].emoji + " " + t.items[1].name;
@@ -708,7 +909,11 @@
   function saveCard() {
     if (!state.result) return;
     if (!state.canvas) state.canvas = buildCard();
-    track("fortune_card_download", { type: state.result.key });
+    track("result_share", {
+      method: "save_png",
+      result_type: state.result.key,
+      platform: isIOS() ? "ios" : "other"
+    });
 
     if (isIOS()) {
       var url = state.canvas.toDataURL("image/png");
@@ -751,7 +956,7 @@
         var data = { title: "2027 소비운 테스트", text: text, url: url };
         if (files) data.files = files;
         navigator.share(data).then(function () {
-          track("fortune_share", { method: files ? "file" : "link" });
+          track("result_share", { method: files ? "native_file" : "native_link", result_type: state.result.key });
         }).catch(function () {});
         return true;
       }
@@ -767,7 +972,7 @@
         if (file && doShare([file])) return;
         if (doShare(null)) return;
         copyText(text + "\n" + url, $("shareBtn"), "📤 카톡·스토리로 공유");
-        track("fortune_share", { method: "copy-fallback" });
+        track("result_share", { method: "copy_link", result_type: state.result.key });
       }, "image/png");
     } else if (!doShare(null)) {
       copyText(text + "\n" + url, $("shareBtn"), "📤 카톡·스토리로 공유");
@@ -779,7 +984,7 @@
     $("shareBtn").addEventListener("click", shareCard);
     $("copyBtn").addEventListener("click", function () {
       copyText(shareText() + "\n" + shareUrl(), $("copyBtn"), "🔗 링크 복사");
-      track("fortune_link_copy", { type: state.result ? state.result.key : "" });
+      track("result_share", { method: "copy_link", result_type: state.result ? state.result.key : "" });
     });
     $("cardCloseBtn").addEventListener("click", function () { $("cardModal").hidden = true; });
     $("cardModal").addEventListener("click", function (e) {
@@ -795,12 +1000,36 @@
       state.canvas = null;
       show("intro");
       document.title = "2027 소비운 테스트 | 숨은 부자 DNA 10초 진단, 결과 카드 저장";
-      track("fortune_retake", {});
+      track("test_retake", {});
+    });
+
+    /* 처방템 버튼: 제휴 링크가 있으면 상품으로, 없으면 고르는 법을 펼친다 */
+    $("rxCta").addEventListener("click", function () {
+      var key = state.result ? state.result.key : "";
+      var href = this.getAttribute("data-href");
+      if (href) {
+        track("item_click", { slot: "rx_buy", result_type: key });
+        window.open(href, "_blank", "noopener");
+        return;
+      }
+      var box = $("rxCheck");
+      var open = box.hidden;
+      box.hidden = !open;
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+      this.textContent = open ? "처방템 고르는 법 접기" : "내 유형 맞춤 처방템 확인 →";
+      if (open) {
+        track("item_click", { slot: "rx_check", result_type: key, item: state.result ? state.result.type.items[0].name : "" });
+      }
+    });
+
+    $("rxCalc").addEventListener("click", function () {
+      track("item_click", { slot: "rx_calc", result_type: state.result ? state.result.key : "" });
     });
 
     Array.prototype.forEach.call(document.querySelectorAll(".tools-mini a"), function (a) {
+      a.setAttribute("href", withCampaign(a.getAttribute("href")));
       a.addEventListener("click", function () {
-        track("fortune_tool_click", { tool: a.getAttribute("data-tool") });
+        track("tool_click", { tool: a.getAttribute("data-tool") });
       });
     });
   }

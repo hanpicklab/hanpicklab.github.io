@@ -494,6 +494,104 @@ body.play {
 .item-card .i-why { margin: 0; font-size: .78rem; line-height: 1.55; color: #7d7480; }
 .slot-note { margin: 10px 0 0; font-size: .74rem; color: #a29aa0; }
 
+/* ---------- 유형별 처방전 ---------- */
+
+.rx-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.rx-stamp {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: #c2431b;
+  background: #fff3e9;
+  border: 1px solid #ffc7a5;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.rx-no { font-size: .72rem; font-weight: 600; color: #a29aa0; }
+
+.sec > h2.rx-title {
+  display: block;
+  font-size: 1.06rem;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  color: #1a1520;
+  margin: 0 0 8px;
+  word-break: keep-all;
+}
+.rx-line { margin: 0 0 14px; }
+
+.item-card .i-where {
+  margin: 7px 0 0;
+  font-size: .73rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #a9501f;
+}
+
+.rx-cta-row { margin-top: 14px; }
+.rx-cta {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: .97rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: linear-gradient(118deg, #ff6a3d 0%, #f7a531 100%);
+  box-shadow: 0 10px 22px rgba(228, 85, 43, .22);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.rx-cta:active { transform: translateY(1px); box-shadow: 0 6px 14px rgba(228, 85, 43, .2); }
+
+.rx-check {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #f0dfcc;
+}
+.rx-check[hidden] { display: none !important; }
+.rx-check-h {
+  margin: 0 0 8px;
+  font-size: .82rem;
+  font-weight: 800;
+  color: #a9501f;
+}
+.rx-check ul { margin: 0; padding-left: 18px; }
+.rx-check li {
+  font-size: .86rem;
+  line-height: 1.68;
+  color: #4b4149;
+  margin-bottom: 6px;
+  word-break: keep-all;
+}
+.rx-check li:last-child { margin-bottom: 0; }
+
+.rx-calc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: .86rem;
+  font-weight: 800;
+  color: #c2431b;
+}
+
+.aff-note {
+  margin: 10px 0 0;
+  font-size: .72rem;
+  line-height: 1.6;
+  color: #9a8f97;
+}
+.aff-note[hidden] { display: none !important; }
+
 .lucky-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
 .lucky-chips .lk {
   display: inline-flex;
