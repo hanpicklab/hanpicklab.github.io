@@ -704,22 +704,22 @@
 
     var panelY = y + 4;
     ctx.fillStyle = "rgba(255,255,255,.15)";
-    roundRect(ctx, pad, panelY, W - pad * 2, 200, 30);
+    roundRect(ctx, pad, panelY, W - pad * 2, 180, 30);
     ctx.fill();
 
     ctx.fillStyle = "rgba(255,255,255,.82)";
     ctx.font = "700 30px " + FONT;
-    ctx.fillText("결로 위험도", pad + 38, panelY + 58);
+    ctx.fillText("결로 위험도", pad + 38, panelY + 54);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "800 86px " + FONT;
-    ctx.fillText(String(r.total), pad + 38, panelY + 152);
+    ctx.font = "800 82px " + FONT;
+    ctx.fillText(String(r.total), pad + 38, panelY + 138);
     var numW = ctx.measureText(String(r.total)).width;
-    ctx.font = "700 40px " + FONT;
+    ctx.font = "700 38px " + FONT;
     ctx.fillStyle = "rgba(255,255,255,.8)";
-    ctx.fillText("/ 15", pad + 38 + numW + 14, panelY + 152);
+    ctx.fillText("/ 15", pad + 38 + numW + 14, panelY + 138);
 
-    var barY = panelY + 172;
+    var barY = panelY + 156;
     ctx.fillStyle = "rgba(255,255,255,.22)";
     roundRect(ctx, pad + 38, barY, W - pad * 2 - 76, 8, 4);
     ctx.fill();
@@ -730,7 +730,7 @@
     ctx.fillStyle = "rgba(255,255,255,.9)";
     ctx.font = "500 31px " + FONT;
     var tagLines = wrapLines(ctx, t.tagline, W - pad * 2).slice(0, 2);
-    var ty = panelY + 262;
+    var ty = panelY + 240;
     tagLines.forEach(function (line) {
       ctx.fillText(line, pad, ty);
       ty += 44;
@@ -767,13 +767,17 @@
       ry += 46;
     });
 
-    if (ry <= H - 360) {
-      ctx.fillStyle = "rgba(255,255,255,.8)";
+    if (ry <= H - 300) {
+      ctx.fillStyle = "rgba(255,255,255,.68)";
+      ctx.font = "700 26px " + FONT;
+      ctx.fillText("이번 주에 할 일", pad, ry + 22);
+      ctx.fillStyle = "rgba(255,255,255,.92)";
       ctx.font = "600 28px " + FONT;
-      var one = wrapLines(ctx, "이번 주에 할 일: " + t.fixes[0], W - pad * 2).slice(0, 2);
+      var one = wrapLines(ctx, t.fixes[0], W - pad * 2).slice(0, 2);
+      var oy = ry + 60;
       one.forEach(function (line) {
-        ctx.fillText(line, pad, ry + 20);
-        ry += 38;
+        ctx.fillText(line, pad, oy);
+        oy += 34;
       });
     }
 
