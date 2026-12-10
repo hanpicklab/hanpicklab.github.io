@@ -1,0 +1,296 @@
+@charset "utf-8";
+
+/* =========================================================
+   내 집 고정비 누수 진단 테스트 (2026-12-11)
+   fortune.css 의 기본 톤을 그대로 쓰고, 이 페이지에만
+   필요한 부품(누수 금액 표시, 항목별 막대, 1:1 처방 카드)을 더한다.
+   ========================================================= */
+
+/* ---------- intro ---------- */
+
+.leak-intro-figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 16px 0 4px;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #0f2d33 0%, #2b7f85 100%);
+  color: #fff;
+}
+.leak-intro-figure .lif-num {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.leak-intro-figure .lif-cap {
+  font-size: .78rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .82);
+  padding-bottom: 3px;
+}
+
+.drip-row {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.drip-row li {
+  font-size: .76rem;
+  font-weight: 700;
+  color: #7b6b5c;
+  background: #fff8f0;
+  border: 1px solid #f2e3d3;
+  border-radius: 999px;
+  padding: 5px 10px;
+  margin: 0;
+}
+
+/* ---------- quiz: 4지선다 ---------- */
+
+.q-opt .badge { border-radius: 50%; }
+
+.q-note {
+  margin: 10px 0 0;
+  font-size: .76rem;
+  line-height: 1.55;
+  color: #9a8f97;
+  text-align: center;
+}
+
+/* ---------- result hero ---------- */
+
+.leak-hero .rh-meta { letter-spacing: 0; }
+
+.leak-amount {
+  margin-top: 16px;
+  padding: 16px 16px 15px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .2);
+}
+.leak-amount .la-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .8);
+  letter-spacing: 0;
+}
+.leak-amount .la-num {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(1.62rem, 8.4vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+  color: #fff;
+}
+.leak-amount .la-num small {
+  font-size: .58em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, .86);
+  margin-right: 4px;
+}
+.leak-amount .la-tier {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  font-size: .74rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- 항목별 누수 내역 ---------- */
+
+.leak-list { margin-top: 4px; }
+.leak-row { padding: 11px 0; border-bottom: 1px dashed #f0e4d6; }
+.leak-row:first-child { padding-top: 2px; }
+.leak-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.lr-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lr-name {
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #241d28;
+}
+.lr-amount {
+  flex: none;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #a9501f;
+}
+.lr-amount.is-zero { color: #a29aa0; font-weight: 700; }
+.lr-track {
+  height: 7px;
+  margin: 7px 0 6px;
+  border-radius: 99px;
+  background: #f6ece1;
+  overflow: hidden;
+}
+.lr-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff6a3d, #f7a531);
+  transition: width .5s ease;
+}
+.lr-fix {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.6;
+  color: #7d7480;
+  word-break: keep-all;
+}
+.leak-row.is-clean .lr-track span { background: #cfe0d5; }
+
+.leak-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff6ec;
+  border: 1px solid #ffd7bd;
+  font-size: .84rem;
+  font-weight: 700;
+  color: #a9501f;
+  word-break: keep-all;
+}
+.leak-sum b { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.03em; }
+
+/* ---------- 1:1 처방 (강조 카드) ---------- */
+
+.rx-one {
+  position: relative;
+  margin-top: 4px;
+  padding: 18px 16px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #ffd0b0;
+  background: linear-gradient(160deg, #fffaf5 0%, #fff3e8 100%);
+  box-shadow: 0 10px 26px rgba(228, 85, 43, .1);
+}
+.rx-one-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ff6a3d;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.rx-one-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 11px 0 6px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  color: #1a1520;
+}
+.rx-one-name .rx-emoji { font-size: 1.5rem; line-height: 1; flex: none; }
+.rx-one-why {
+  margin: 0;
+  font-size: .87rem;
+  line-height: 1.66;
+  color: #4b4149;
+  word-break: keep-all;
+}
+.rx-one-price {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ffd7bd;
+  font-size: .76rem;
+  font-weight: 800;
+  color: #a9501f;
+}
+.rx-one .rx-cta-row { margin-top: 12px; }
+.rx-one .rx-calc { margin-top: 12px; }
+
+.grade-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #7d7480;
+}
+.grade-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #fff3e9;
+  border: 1px solid #ffc7a5;
+  color: #c2431b;
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+/* ---------- 이번 달 할 일 ---------- */
+
+.todo-list { margin: 2px 0 0; padding: 0; list-style: none; counter-reset: todo; }
+.todo-list li {
+  position: relative;
+  margin: 0 0 9px;
+  padding: 11px 12px 11px 40px;
+  border-radius: 13px;
+  background: #fffdf9;
+  border: 1px solid #f2e6d8;
+  font-size: .87rem;
+  line-height: 1.62;
+  color: #3d3440;
+  word-break: keep-all;
+}
+.todo-list li:last-child { margin-bottom: 0; }
+.todo-list li::before {
+  counter-increment: todo;
+  content: counter(todo);
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffe8d6;
+  color: #c2431b;
+  font-size: .74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- 결과 카드 미리보기 ---------- */
+
+#cardPreview { background: #14212f; }
+
+@media (max-width: 380px) {
+  .leak-amount .la-num { letter-spacing: -0.05em; }
+  .rx-one { padding: 16px 13px 14px; }
+}
