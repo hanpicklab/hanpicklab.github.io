@@ -227,6 +227,20 @@
 .rx-one .rx-cta-row { margin-top: 12px; }
 .rx-one .rx-calc { margin-top: 12px; }
 
+.rx-one-cta {
+  margin: 11px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed #ffc9a4;
+  background: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.62;
+  color: #b83c15;
+  word-break: keep-all;
+}
+.rx-one-cta[hidden] { display: none; }
+
 .grade-chip-row {
   display: flex;
   align-items: center;
