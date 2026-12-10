@@ -805,16 +805,16 @@
       ctx.fillStyle = "rgba(255,255,255,.86)";
       ctx.font = "500 25px " + FONT;
       var ctaLines = wrapLines(ctx, t.item.cta, W - pad * 2).slice(0, 2);
-      var cy = H - 204;
+      var cy = H - 212;
       ctaLines.forEach(function (line) {
         ctx.fillText(line, pad, cy);
-        cy += 34;
+        cy += 32;
       });
     }
 
     ctx.fillStyle = "rgba(255,255,255,.76)";
     ctx.font = "500 27px " + FONT;
-    ctx.fillText("5문항 10초 | 결과는 답변으로 계산한 추정치입니다", pad, H - 132);
+    ctx.fillText("5문항 10초 | 결과는 답변으로 계산한 추정치입니다", pad, H - 122);
 
     /* 푸터 */
     ctx.fillStyle = "rgba(255,255,255,.72)";
