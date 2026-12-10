@@ -505,7 +505,7 @@
     $("rhName").textContent = t.name;
     $("rhTag").textContent = t.tagline;
 
-    $("laNum").innerHTML = "<small>연</small>" + wonText(r.total);
+    $("laNum").innerHTML = r.total > 0 ? "<small>연</small>" + wonText(r.total) : "0원";
     $("laTier").textContent = "등급 " + r.grade + " | " + r.tier;
 
     /* 항목별 내역 */
@@ -584,7 +584,9 @@
       blindNote.hidden = true;
     }
 
-    document.title = "우리 집 고정비는 연 " + wonText(r.total) + " 누수 | " + t.name;
+    document.title = r.total > 0
+      ? "우리 집 고정비는 연 " + wonText(r.total) + " 누수 | " + t.name
+      : "우리 집 고정비, 새는 돈이 거의 없어요 | " + t.name;
     track("test_complete", {
       result_type: r.key,
       result_name: t.name,
@@ -599,7 +601,10 @@
 
   function shareText() {
     var t = state.result.type;
-    return "우리 집 고정비, 1년에 " + wonText(state.result.total) + " 새고 있다고 나왔어요.\n유형은 '" + t.name + "' " + t.emoji + "\n너희 집은 얼마나 새는지 10초면 나와요 👇";
+    var head = state.result.total > 0
+      ? "우리 집 고정비, 1년에 " + wonText(state.result.total) + " 새고 있다고 나왔어요."
+      : "우리 집 고정비, 1년에 새는 돈이 거의 없다고 나왔어요.";
+    return head + "\n유형은 '" + t.name + "' " + t.emoji + "\n너희 집은 얼마나 새는지 10초면 나와요 👇";
   }
 
   function copyText(text, btn, original) {
