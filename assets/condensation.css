@@ -1,0 +1,268 @@
+@charset "utf-8";
+
+/* =========================================================
+   우리 집 결로 위험도 테스트 (2026-12-11)
+   fortune.css 의 기본 톤을 그대로 쓰고, 이 페이지에만
+   필요한 부품(위험도 점수, 문항별 막대, 1:1 꿀템 카드)을 더한다.
+   ========================================================= */
+
+/* ---------- intro ---------- */
+
+.cond-intro-figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 16px 0 4px;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #10263a 0%, #3f74c4 100%);
+  color: #fff;
+}
+.cond-intro-figure .cif-num {
+  font-size: 2.05rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.cond-intro-figure .cif-cap {
+  font-size: .78rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .82);
+  padding-bottom: 3px;
+  word-break: keep-all;
+}
+
+/* ---------- quiz ---------- */
+
+.q-opt .badge { border-radius: 50%; }
+
+.q-note {
+  margin: 10px 0 0;
+  font-size: .76rem;
+  line-height: 1.55;
+  color: #9a8f97;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ---------- result hero ---------- */
+
+.cond-score {
+  margin-top: 16px;
+  padding: 16px 16px 15px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .2);
+}
+.cond-score .cs-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .8);
+}
+.cond-score .cs-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+}
+.cond-score .cs-num {
+  font-size: clamp(1.9rem, 10vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  color: #fff;
+}
+.cond-score .cs-max {
+  font-size: .95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .78);
+  letter-spacing: -0.02em;
+}
+.cond-score .cs-track {
+  height: 8px;
+  margin: 10px 0 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .24);
+  overflow: hidden;
+}
+.cond-score .cs-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: #fff;
+  transition: width .5s ease;
+}
+.cond-score .cs-tier {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  font-size: .74rem;
+  font-weight: 700;
+  color: #fff;
+  word-break: keep-all;
+}
+
+/* ---------- 문항별 점수 ---------- */
+
+.factor-list { margin-top: 4px; }
+.factor-row { padding: 11px 0; border-bottom: 1px dashed #f0e4d6; }
+.factor-row:first-child { padding-top: 2px; }
+.factor-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.fr-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fr-name {
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #241d28;
+}
+.fr-level {
+  flex: none;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #2f6f9a;
+}
+.fr-level.is-zero { color: #a29aa0; font-weight: 700; }
+.fr-track {
+  height: 7px;
+  margin: 7px 0 6px;
+  border-radius: 99px;
+  background: #edf2f6;
+  overflow: hidden;
+}
+.fr-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3f74c4, #63b9c0);
+  transition: width .5s ease;
+}
+.fr-fix {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.6;
+  color: #7d7480;
+  word-break: keep-all;
+}
+.factor-row.is-clean .fr-track span { background: #cfe0d5; }
+
+.cond-sum {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f0f7fb;
+  border: 1px solid #cbe4f2;
+  font-size: .84rem;
+  font-weight: 700;
+  color: #1f5b7d;
+  word-break: keep-all;
+}
+.cond-sum b { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.03em; }
+
+/* ---------- 1:1 꿀템 (강조 카드) ---------- */
+
+.rx-one {
+  position: relative;
+  margin-top: 4px;
+  padding: 18px 16px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #ffd0b0;
+  background: linear-gradient(160deg, #fffaf5 0%, #fff3e8 100%);
+  box-shadow: 0 10px 26px rgba(228, 85, 43, .1);
+}
+.rx-one-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ff6a3d;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.rx-one-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 11px 0 6px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  color: #1a1520;
+}
+.rx-one-name .rx-emoji { font-size: 1.5rem; line-height: 1; flex: none; }
+.rx-one-why {
+  margin: 0;
+  font-size: .87rem;
+  line-height: 1.66;
+  color: #4b4149;
+  word-break: keep-all;
+}
+.rx-one-price {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ffd7bd;
+  font-size: .76rem;
+  font-weight: 800;
+  color: #a9501f;
+}
+.rx-one .rx-cta-row { margin-top: 12px; }
+.rx-one .rx-calc { margin-top: 12px; }
+
+/* ---------- 이번 주 할 일 ---------- */
+
+.todo-list { margin: 2px 0 0; padding: 0; list-style: none; counter-reset: todo; }
+.todo-list li {
+  position: relative;
+  margin: 0 0 9px;
+  padding: 11px 12px 11px 40px;
+  border-radius: 13px;
+  background: #fffdf9;
+  border: 1px solid #f2e6d8;
+  font-size: .87rem;
+  line-height: 1.62;
+  color: #3d3440;
+  word-break: keep-all;
+}
+.todo-list li:last-child { margin-bottom: 0; }
+.todo-list li::before {
+  counter-increment: todo;
+  content: counter(todo);
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffe8d6;
+  color: #c2431b;
+  font-size: .74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- 결과 카드 미리보기 ---------- */
+
+#cardPreview { background: #10263a; }
+
+@media (max-width: 380px) {
+  .cond-score .cs-num { letter-spacing: -0.05em; }
+  .rx-one { padding: 16px 13px 14px; }
+}
