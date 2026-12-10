@@ -890,3 +890,31 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   .cta-news .btn { width: 100%; }
   .result-card { scroll-margin-top: 66px; }
 }
+
+/* ---------- 2027 소비운 테스트 카드 (2026-12-10) ---------- */
+
+.tool-card.is-featured {
+  border-color: #ffc7a5;
+  background: linear-gradient(170deg, #fff8f1 0%, #ffffff 68%);
+  box-shadow: 0 2px 4px rgba(120, 70, 30, .05), 0 12px 26px rgba(228, 85, 43, .1);
+}
+.tool-card.is-featured .tool-icon {
+  background: linear-gradient(140deg, #ffe6d5, #ffd0b4);
+  color: #c2431b;
+}
+.tool-card.is-featured:hover { border-color: #ff9a6c; }
+.tool-card.is-featured .tool-go { color: #d9481d; }
+
+.tag-new {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ff6a3d, #f7a531);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  transform: translateY(-1px);
+}
