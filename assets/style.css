@@ -888,8 +888,31 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   .cta-actions .btn { width: 100%; }
   .cta-news { padding: 18px; }
   .cta-news .btn { width: 100%; }
+  .cta-product { padding: 18px; }
+  .cta-product .btn { width: 100%; }
   .result-card { scroll-margin-top: 66px; }
 }
+
+/* ---------- 크몽 정산 템플릿 카드 (2026-12-11) ---------- */
+
+.cta-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 20px 24px;
+  border: 1px solid #d7e4ff;
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius);
+  background: #fbfcff;
+  box-shadow: var(--shadow-sm);
+}
+.cta-product > div { flex: 1 1 320px; min-width: 0; }
+.cta-product h3 { font-size: 1rem; margin: 0 0 4px; }
+.cta-product p { margin: 0; }
+.cta-product .btn { white-space: nowrap; }
 
 /* ---------- 2027 소비운 테스트 카드 (2026-12-10) ---------- */
 
