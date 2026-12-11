@@ -544,6 +544,7 @@ body.repair {
 @media (max-width: 460px) {
   .hub-sum { font-size: .76rem; }
   .hub-sum th, .hub-sum td { padding: 8px 3px; }
+  .hub-sum th:nth-child(3), .hub-sum td:nth-child(3) { display: none; }
   .hub-sum td.num.nowrap, .hub-sum th { white-space: normal; }
   .hub-sum th { font-size: .7rem; letter-spacing: -.04em; }
   body.repair { font-size: 16px; }
