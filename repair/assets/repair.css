@@ -160,7 +160,7 @@ body.repair {
   border-radius: 12px;
   margin: 8px 0 6px;
 }
-.tbl-wrap .tbl { min-width: 520px; }
+.tbl-wrap .tbl { min-width: 100%; }
 .case-note { color: var(--sub); font-size: .8rem; }
 .case-note .badge-mini {
   display: inline-block;
@@ -548,5 +548,7 @@ body.repair {
   .hub-kpi .k-num { font-size: 1.02rem; }
   .repair .page-head { padding: 20px 0 2px; }
   .tbl { font-size: .82rem; }
+  .case-tbl th, .case-tbl td { padding: 8px 5px; }
+  .case-tbl .case-note { font-size: .74rem; }
   .answer-box, .calc-card, .coupang-box, .report-box, .box { padding: 16px; border-radius: 16px; }
 }
