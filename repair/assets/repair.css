@@ -726,13 +726,13 @@ body.repair {
 .dr-hero::after {
   content: "";
   position: absolute;
-  top: -58px;
-  right: -34px;
-  width: 150px;
-  height: 150px;
+  top: -46px;
+  right: -22px;
+  width: 118px;
+  height: 118px;
   border-radius: 50%;
   background: currentColor;
-  opacity: .07;
+  opacity: .06;
   z-index: -1;
 }
 .dh-ico { flex: none; font-size: 2.6rem; line-height: 1; }
@@ -948,7 +948,9 @@ body.repair {
 @media (min-width: 560px) {
   .dr-vs { flex-direction: row; align-items: stretch; gap: 14px; }
   .vs-card { flex: 1 1 0; min-width: 0; }
-  .vs-mid { display: flex; }
+  .vs-card.vs-rep { order: 0; }
+  .vs-mid { display: flex; order: 1; }
+  .vs-card.vs-new { order: 2; }
 }
 @media (max-width: 460px) {
   .diag { padding: 16px; border-radius: 18px; }

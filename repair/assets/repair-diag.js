@@ -645,11 +645,11 @@
     ctx.fillStyle = "#3c434d";
     ctx.font = "500 27px " + FONT;
     var lines = wrapLines(ctx, r.line, W - pad * 2).slice(0, 2);
-    var ly = 428;
+    var ly = 424;
     lines.forEach(function (l) { ctx.fillText(l, pad, ly); ly += 37; });
 
     /* VS 2단 카드 */
-    var vsY = 492, chh = 352;
+    var vsY = 512, chh = 336;
     var cw = (W - pad * 2 - 24) / 2;
     var badge = winnerBadge(r);
     var repRows = [
@@ -706,7 +706,7 @@
       ctx.lineTo(c.x + cw - 26, vsY + 208);
       ctx.stroke();
 
-      var ry = vsY + 246;
+      var ry = vsY + 244;
       c.rows.forEach(function (row) {
         ctx.textAlign = "left";
         ctx.font = "600 22px " + FONT;
@@ -716,7 +716,7 @@
         ctx.font = "800 23px " + FONT;
         ctx.fillStyle = "#182233";
         ctx.fillText(row[1], c.x + cw - 26, ry);
-        ry += 38;
+        ry += 36;
       });
 
       if (c.badge) {
@@ -743,9 +743,9 @@
     });
 
     /* 1년 비용 비교 게이지 */
-    var gy = vsY + chh + 28;
+    var gy = vsY + chh + 24;
     ctx.fillStyle = "#ffffff";
-    roundRect(ctx, pad, gy, W - pad * 2, 164, 22);
+    roundRect(ctx, pad, gy, W - pad * 2, 160, 22);
     ctx.fill();
     ctx.strokeStyle = "#eee0cf";
     ctx.lineWidth = 2;
@@ -754,11 +754,11 @@
     ctx.textAlign = "left";
     ctx.fillStyle = "#182233";
     ctx.font = "800 26px " + FONT;
-    ctx.fillText("1년 비용 비교", pad + 28, gy + 44);
+    ctx.fillText("1년 비용 비교", pad + 28, gy + 42);
     ctx.textAlign = "right";
     ctx.fillStyle = r.verdict === "warranty" ? "#a0690b" : (r.verdict === "repair" ? "#0b7d55" : "#a33a12");
     ctx.font = "800 23px " + FONT;
-    ctx.fillText(deltaText(r), W - pad - 28, gy + 44);
+    ctx.fillText(deltaText(r), W - pad - 28, gy + 42);
     ctx.textAlign = "left";
 
     var maxA = Math.max(r.annualRepair, r.annualNew, 1);
@@ -766,7 +766,7 @@
       ["🔧 수리", r.annualRepair, "#19b37b", "#0b7a52"],
       ["🛒 교체", r.annualNew, "#3c4d6b", "#182233"]
     ];
-    var gty = gy + 70;
+    var gty = gy + 68;
     gaugeRows.forEach(function (row) {
       ctx.textAlign = "left";
       ctx.font = "800 23px " + FONT;
@@ -793,7 +793,7 @@
     });
 
     /* 손익분기 콜아웃 */
-    var ey = gy + 164 + 26, eh = 116;
+    var ey = gy + 160 + 24, eh = 112;
     ctx.fillStyle = "#fffaf0";
     roundRect(ctx, pad, ey, W - pad * 2, eh, 20);
     ctx.fill();
@@ -805,23 +805,24 @@
     ctx.stroke();
     ctx.restore();
 
+    ctx.textAlign = "left";
     ctx.font = "42px " + EMOJI_FONT;
     ctx.fillStyle = "#7a4a05";
-    ctx.fillText("🎯", pad + 26, ey + 70);
+    ctx.fillText("🎯", pad + 24, ey + 68);
     ctx.font = "800 28px " + FONT;
     ctx.fillStyle = "#5d3a06";
-    ctx.fillText("수리비가 " + won(r.breakEven) + " 넘으면 교체가 이득", pad + 92, ey + 50);
+    ctx.fillText("수리비가 " + won(r.breakEven) + " 넘으면 교체가 이득", pad + 88, ey + 48);
     ctx.font = "600 22px " + FONT;
     ctx.fillStyle = "#7a5b2a";
     ctx.fillText(r.overLife
       ? "기대 수명(" + r.life + "년) 초과 · 남은 수명 1년 기준"
-      : "신품가 " + won(r.price) + " ÷ " + r.life + "년 × 남은 " + r.remaining + "년 기준", pad + 92, ey + 88);
+      : "신품가 " + won(r.price) + " ÷ " + r.life + "년 × 남은 " + r.remaining + "년 기준", pad + 88, ey + 84);
 
     ctx.textAlign = "left";
     ctx.fillStyle = "#7d7480";
     ctx.font = "500 23px " + FONT;
     var note = (r.quoted ? "입력한 견적 기준" : "실지불 신고 중간값 기준") + " · 모델·연식·지역에 따라 달라집니다.";
-    ctx.fillText(note, pad, H - 132);
+    ctx.fillText(note, pad, H - 140);
 
     ctx.fillStyle = "#182233";
     ctx.font = "800 28px " + FONT;
