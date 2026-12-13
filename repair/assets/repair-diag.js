@@ -372,7 +372,7 @@
     for (i = 0; i <= Y; i++) {
       s += '<circle class="cv-dot-new" cx="' + nwP[i][0].toFixed(1) + '" cy="' + nwP[i][1].toFixed(1) + '" r="2.6"/>';
       s += '<circle class="cv-dot-rep" cx="' + repP[i][0].toFixed(1) + '" cy="' + repP[i][1].toFixed(1) + '" r="2.6"/>';
-      s += '<text class="cv-ax" x="' + X(i).toFixed(1) + '" y="' + (B + 15) + '" text-anchor="middle">' +
+      s += '<text class="cv-ax" x="' + X(i).toFixed(1) + '" y="' + (B + 15) + '" text-anchor="' + (i === Y ? "end" : "middle") + '">' +
         (i === 0 ? "지금" : i + "년") + "</text>";
     }
     if (r.remaining < Y) {

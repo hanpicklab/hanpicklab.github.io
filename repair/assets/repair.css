@@ -869,7 +869,7 @@ body.repair {
 .cv-key b { font-size: .78rem; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cv-key.is-rep i { background: linear-gradient(90deg, #22bd86, #0b7a52); }
 .cv-key.is-new i { background: linear-gradient(90deg, #44567a, #182233); }
-.cv-svg { display: block; width: 100%; height: auto; margin-top: 1px; }
+.cv-svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 1px auto 0; }
 .cv-grid { stroke: #f0e5d7; stroke-width: 1; stroke-dasharray: 3 4; }
 .cv-ax { font-size: 10px; font-weight: 700; fill: #9c938c; }
 .cv-area { stroke: none; }
@@ -1003,6 +1003,18 @@ body.repair {
   #diagAge { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .dr-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dr-btn-wide { grid-column: auto; }
+  .dr-speedo {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-areas: "head head" "dial num" "dial sub";
+    align-items: center;
+    column-gap: 8px;
+    padding: 13px 18px 15px;
+  }
+  .sp-head { grid-area: head; }
+  .sp-dial { grid-area: dial; max-width: 300px; margin: 0; }
+  .sp-num { grid-area: num; align-self: end; margin: 0; text-align: left; font-size: 1rem; }
+  .sp-sub { grid-area: sub; align-self: start; margin: 4px 0 0; text-align: left; font-size: .8rem; }
 }
 @media (min-width: 560px) {
   .dr-vs { flex-direction: row; align-items: stretch; gap: 14px; }
