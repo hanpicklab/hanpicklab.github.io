@@ -258,6 +258,7 @@
     state.result = null;
     state.canvas = null;
     press(devWrap, "#diagDev .diag-chip", devWrap.querySelector('[data-dev="' + k + '"]'));
+    press(ageWrap, "#diagAge .diag-chip", null);
     renderSym();
     step2.hidden = false;
     step3.hidden = true;
@@ -266,12 +267,15 @@
 
   function selectSym(i) {
     state.sym = i;
-    state.age = null;
-    resultBox.hidden = true;
-    state.result = null;
-    state.canvas = null;
     press(symWrap, "#diagSym .diag-chip", symWrap.querySelector('[data-sym="' + i + '"]'));
     step3.hidden = false;
+    if (state.age) {
+      compute();
+    } else {
+      resultBox.hidden = true;
+      state.result = null;
+      state.canvas = null;
+    }
     track("repair_diag_step", { step: 2, appliance: state.dev, symptom: DEV[state.dev].symptoms[i].k });
   }
 
@@ -297,8 +301,8 @@
     if (quoteInput) quoteInput.value = "";
     if (quoteHint) quoteHint.textContent = QUOTE_HINT;
     press(devWrap, "#diagDev .diag-chip", null);
+    press(ageWrap, "#diagAge .diag-chip", null);
     symWrap.innerHTML = "";
-    ageWrap.innerHTML = "";
     step2.hidden = true;
     step3.hidden = true;
     resultBox.hidden = true;
