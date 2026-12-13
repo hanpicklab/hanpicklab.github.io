@@ -558,3 +558,267 @@ body.repair {
   .case-tbl .case-note { font-size: .74rem; }
   .answer-box, .calc-card, .coupang-box, .report-box, .box { padding: 16px; border-radius: 16px; }
 }
+
+/* =========================================================
+   10초 가전 고장 진단기 (허브 상단) — 2026-12-13
+   ========================================================= */
+.diag {
+  --cream: #fbf5ee;
+  --cream-line: #eee0cf;
+  --orange: #ff6a3d;
+  --orange-deep: #d9502a;
+  --navy: #182233;
+  --navy-soft: #4b5566;
+  --navy-mute: #7d7480;
+  position: relative;
+  background: linear-gradient(180deg, var(--cream) 0%, #fffdfa 48%, #fff 100%);
+  border: 1px solid var(--cream-line);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(24, 34, 51, .04), 0 14px 32px rgba(24, 34, 51, .06);
+  color: var(--navy);
+}
+.diag-step { padding: 0 0 16px; }
+.diag-step + .diag-step { border-top: 1px dashed var(--cream-line); padding-top: 16px; }
+.diag-step[hidden] { display: none; }
+.ds-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: .93rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.ds-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 800;
+}
+.ds-change {
+  margin-left: auto;
+  padding: 3px 4px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--navy-mute);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.diag-chips { display: grid; gap: 8px; }
+#diagDev { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#diagAge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#diagSym { grid-template-columns: 1fr; }
+.diag-chip {
+  font-family: inherit;
+  cursor: pointer;
+  background: #fff;
+  border: 1.5px solid var(--cream-line);
+  border-radius: 14px;
+  padding: 11px 8px;
+  text-align: center;
+  color: var(--navy);
+  transition: border-color .16s, box-shadow .16s, background .16s;
+}
+.diag-chip:hover { border-color: #f2c4ad; }
+.diag-chip[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: #fff6f1;
+  box-shadow: 0 0 0 3px rgba(255, 106, 61, .14);
+}
+.diag-chip .dc-ico { display: block; font-size: 1.35rem; line-height: 1.25; margin-bottom: 1px; }
+.diag-chip .dc-name { display: block; font-size: .86rem; font-weight: 800; letter-spacing: -.02em; }
+.diag-chip-sym {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  text-align: left;
+}
+.diag-chip-sym .dc-main { min-width: 0; }
+.diag-chip-sym .dc-name { font-size: .93rem; }
+.diag-chip-sym .dc-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--navy-mute);
+}
+.diag-chip-sym .dc-price {
+  flex: none;
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--orange-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.diag-quote {
+  margin-top: 14px;
+  padding: 12px 13px;
+  background: #fff;
+  border: 1px solid var(--cream-line);
+  border-radius: 14px;
+}
+.diag-quote label { display: block; margin-bottom: 6px; font-size: .84rem; font-weight: 800; color: var(--navy); }
+.diag-quote .dq-opt { font-weight: 600; color: var(--navy-mute); }
+.diag-quote .iw { position: relative; }
+.diag-quote input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: #fdfaf6;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 11px 34px 11px 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.diag-quote input:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 106, 61, .13);
+}
+.diag-quote .unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--navy-mute);
+  pointer-events: none;
+}
+.diag-hint { margin: 6px 0 0; font-size: .75rem; line-height: 1.5; color: var(--navy-mute); }
+
+/* ---------- 판정 결과 ---------- */
+.diag-result { margin-top: 2px; border-top: 1px dashed var(--cream-line); padding-top: 16px; }
+.diag-result[hidden] { display: none; }
+.dr-what { display: block; margin-bottom: 7px; font-size: .8rem; font-weight: 700; color: var(--navy-mute); }
+.dr-verdict {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.dr-verdict.v-repair { background: #e9f7f0; border: 1px solid #bfe6d4; color: #0b5c40; }
+.dr-verdict.v-replace { background: #fff0e9; border: 1px solid #ffd2bf; color: #a33a12; }
+.dr-verdict.v-warranty { background: #fff5dc; border: 1px solid #f0dca6; color: #7a4a05; }
+.dr-line { margin: 0 0 14px; font-size: .92rem; line-height: 1.65; color: var(--ink-soft); }
+.dr-nums { background: #fff; border: 1px solid var(--cream-line); border-radius: 14px; padding: 3px 14px; }
+.dn-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f5ece2; }
+.dn-row:last-child { border-bottom: 0; }
+.dn-label { font-size: .82rem; font-weight: 700; color: var(--navy-soft); }
+.dn-sub { display: block; margin-top: 2px; font-size: .72rem; font-weight: 600; color: var(--navy-mute); line-height: 1.45; }
+.dn-val { flex: none; font-size: .98rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dn-row.is-key .dn-val { color: var(--orange-deep); }
+.dr-bars { display: grid; gap: 8px; margin: 14px 0 2px; }
+.dbar { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: .78rem; }
+.dbar-l { font-weight: 700; color: var(--navy-soft); }
+.dbar-t { height: 10px; border-radius: 999px; background: #f3ebe1; overflow: hidden; }
+.dbar-fill { display: block; height: 100%; border-radius: 999px; background: var(--orange); min-width: 3px; }
+.dbar.is-new .dbar-fill { background: #2b3a55; }
+.dbar-v { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--navy); }
+.dr-guide { margin-top: 14px; font-size: .85rem; color: var(--ink-soft); }
+.dr-guide ul { margin: 0 0 10px; padding-left: 17px; }
+.dr-guide li { margin-bottom: 5px; line-height: 1.6; }
+.dr-guide li b { color: var(--navy); }
+.dg-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.dg-link {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid #ffd9c7;
+  border-radius: 999px;
+  background: #fff5ee;
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--orange-deep);
+  text-decoration: none;
+}
+.dg-link:hover { text-decoration: none; background: #ffefe4; }
+.dr-note { margin: 12px 0 0; font-size: .74rem; line-height: 1.55; color: var(--navy-mute); }
+.dr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.dr-btn {
+  min-height: 46px;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy);
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+}
+.dr-btn-ghost { background: #fff; border: 1.5px solid var(--cream-line); color: var(--navy); }
+.dr-btn:hover { opacity: .92; }
+.dr-btn-wide { grid-column: 1 / -1; background: #fff; border: 1.5px dashed var(--cream-line); color: var(--navy-soft); }
+
+/* ---------- 결과 카드 저장 모달 ---------- */
+.diag-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(24, 34, 51, .76);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.diag-modal[hidden] { display: none !important; }
+.diag-modal-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 14px 14px 16px;
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+}
+.diag-modal-box img { display: block; width: 100%; margin-bottom: 12px; border-radius: 12px; }
+.diag-modal-box p { margin: 0 0 12px; font-size: .85rem; line-height: 1.6; color: var(--ink-soft); }
+.dmb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dmb-btns button {
+  min-height: 44px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dmb-btns button.primary { border: 0; color: #fff; background: linear-gradient(118deg, #ff6a3d, #f7a531); }
+
+@media (min-width: 620px) {
+  #diagDev { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #diagAge { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dr-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dr-btn-wide { grid-column: auto; }
+}
+@media (max-width: 460px) {
+  .diag { padding: 16px; border-radius: 18px; }
+  .diag-chip { padding: 10px 6px; }
+  .diag-chip .dc-name { font-size: .8rem; }
+  .diag-chip .dc-ico { font-size: 1.2rem; }
+  .dn-val { font-size: .92rem; }
+  .dr-verdict { font-size: .9rem; }
+}
