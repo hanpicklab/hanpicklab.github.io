@@ -869,9 +869,9 @@ body.repair {
 .cv-key b { font-size: .78rem; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cv-key.is-rep i { background: linear-gradient(90deg, #22bd86, #0b7a52); }
 .cv-key.is-new i { background: linear-gradient(90deg, #44567a, #182233); }
-.cv-svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 1px auto 0; }
+.cv-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 1px auto 0; }
 .cv-grid { stroke: #f0e5d7; stroke-width: 1; stroke-dasharray: 3 4; }
-.cv-ax { font-size: 10px; font-weight: 700; fill: #9c938c; }
+.cv-ax { font-size: 11.5px; font-weight: 700; fill: #9c938c; }
 .cv-area { stroke: none; }
 .cv-area.is-rep { fill: #12a06d; opacity: .13; }
 .cv-area.is-new { fill: #f4682e; opacity: .12; }
@@ -881,7 +881,7 @@ body.repair {
 .cv-dot-rep { fill: #fff; stroke: #12a06d; stroke-width: 2; }
 .cv-dot-new { fill: #fff; stroke: #2c3a52; stroke-width: 2; }
 .cv-mark { stroke: #c0b3a3; stroke-width: 1.4; stroke-dasharray: 3 3; }
-.cv-mark-t { font-size: 9.5px; font-weight: 800; fill: #9c938c; }
+.cv-mark-t { font-size: 11px; font-weight: 800; fill: #9c938c; }
 .cv-foot { margin: 6px 0 0; font-size: .67rem; line-height: 1.55; color: var(--navy-mute); }
 
 /* 손익분기 콜아웃 */

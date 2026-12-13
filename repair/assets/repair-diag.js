@@ -305,16 +305,19 @@
     if (!el) return;
     var set = function (a) { el.setAttribute("transform", "rotate(" + a.toFixed(2) + " 180 186)"); };
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !window.requestAnimationFrame) { set(to); return; }
-    var t0 = null, dur = 760;
+    if (reduce || !window.requestAnimationFrame || document.hidden) { set(to); return; }
+    var t0 = null, dur = 760, done = false;
+    var finish = function () { if (!done) { done = true; set(to); } };
     var step = function (ts) {
+      if (done) return;
       if (t0 === null) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
       set(from + (to - from) * e);
-      if (p < 1) window.requestAnimationFrame(step);
+      if (p < 1) window.requestAnimationFrame(step); else done = true;
     };
     window.requestAnimationFrame(step);
+    window.setTimeout(finish, dur + 150);
   }
 
   /* 누적 비용: 수리비를 남은 수명에 나눠 쓰고, 수명이 끝나면 새 제품 연 비용으로 이어짐 */
@@ -339,7 +342,7 @@
 
   function curveMarkup(r) {
     var Y = CURVE_YEARS, i;
-    var L = 38, R = 352, T = 18, B = 168, VBW = 360, VBH = 196;
+    var L = 40, R = 350, T = 18, B = 166, VBW = 360, VBH = 196;
     var rep = [], nw = [];
     for (i = 0; i <= Y; i++) { rep.push(repAccrued(r, i)); nw.push(r.annualNew * i); }
     var raw = Math.max(rep[Y], nw[Y], 10000) * 1.1;
@@ -372,7 +375,7 @@
     for (i = 0; i <= Y; i++) {
       s += '<circle class="cv-dot-new" cx="' + nwP[i][0].toFixed(1) + '" cy="' + nwP[i][1].toFixed(1) + '" r="2.6"/>';
       s += '<circle class="cv-dot-rep" cx="' + repP[i][0].toFixed(1) + '" cy="' + repP[i][1].toFixed(1) + '" r="2.6"/>';
-      s += '<text class="cv-ax" x="' + X(i).toFixed(1) + '" y="' + (B + 15) + '" text-anchor="' + (i === Y ? "end" : "middle") + '">' +
+      s += '<text class="cv-ax" x="' + X(i).toFixed(1) + '" y="' + (B + 16) + '" text-anchor="' + (i === Y ? "end" : "middle") + '">' +
         (i === 0 ? "지금" : i + "년") + "</text>";
     }
     if (r.remaining < Y) {
@@ -553,13 +556,13 @@
 
     var line;
     if (verdict === "warranty") {
-      line = "부품 무상 보증이 남아 있을 수 있습니다. 유상 견적을 받았어도 제조일 확인이 먼저입니다. 무상이면 부품값이 빠지고 출장비·공임만 남습니다.";
+      line = "부품 무상 보증이 남아 있을 수 있습니다. 유상 견적을 받았어도 제조일 확인이 먼저입니다.";
     } else if (verdict === "replace") {
       line = overLife
-        ? "기대 수명(" + life + "년)을 채운 기기입니다. 수리해도 연 " + won(annualRepair) + "으로 새 제품(연 " + won(annualNew) + ")보다 " + won(annualRepair - annualNew) + " 더 듭니다."
-        : "수리해도 남는 기대 수명이 " + remaining + "년이라 연 " + won(annualRepair) + "입니다. 새 제품(연 " + won(annualNew) + ")보다 " + won(annualRepair - annualNew) + " 더 듭니다.";
+        ? "기대 수명(" + life + "년)을 채운 기기입니다."
+        : "남는 수명이 " + remaining + "년뿐이라 해마다 " + won(annualRepair) + "입니다.";
     } else {
-      line = "고치면 남은 " + remaining + "년을 연 " + won(annualRepair) + "으로 쓰는 셈입니다. 새 제품(연 " + won(annualNew) + ")보다 " + won(annualNew - annualRepair) + " 적습니다.";
+      line = "고치면 남은 " + remaining + "년을 연 " + won(annualRepair) + "으로 쓰는 셈입니다.";
     }
 
     var r = {
