@@ -1056,22 +1056,22 @@
       ctx.font = "900 56px " + FONT;
       ctx.fillStyle = c.badge && c.badge.kind !== "warn" ? (c.kind === "rep" ? "#0b5c40" : "#a33a12") : "#182233";
       var costText = won(c.cost);
-      ctx.fillText(costText, c.x + 26, vsY + 146);
+      ctx.fillText(costText, c.x + 26, vsY + 140);
       var costW = ctx.measureText(costText).width;
       ctx.font = "700 23px " + FONT;
       ctx.fillStyle = "#7d7480";
-      ctx.fillText("/년", c.x + 34 + costW, vsY + 144);
+      ctx.fillText("/년", c.x + 34 + costW, vsY + 138);
       ctx.font = "600 21px " + FONT;
-      ctx.fillText("1년 사용 비용", c.x + 26, vsY + 178);
+      ctx.fillText("1년 사용 비용", c.x + 26, vsY + 170);
 
       ctx.strokeStyle = "#f0e3d4";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(c.x + 26, vsY + 196);
-      ctx.lineTo(c.x + cw - 26, vsY + 196);
+      ctx.moveTo(c.x + 26, vsY + 186);
+      ctx.lineTo(c.x + cw - 26, vsY + 186);
       ctx.stroke();
 
-      var ry = vsY + 216;
+      var ry = vsY + 212;
       c.rows.forEach(function (row) {
         ctx.textAlign = "left";
         ctx.font = "600 22px " + FONT;
