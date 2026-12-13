@@ -1071,7 +1071,7 @@
       ctx.lineTo(c.x + cw - 26, vsY + 196);
       ctx.stroke();
 
-      var ry = vsY + 222;
+      var ry = vsY + 216;
       c.rows.forEach(function (row) {
         ctx.textAlign = "left";
         ctx.font = "600 22px " + FONT;
