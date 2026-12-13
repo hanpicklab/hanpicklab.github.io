@@ -326,7 +326,7 @@
     var annualRepair = repair / remaining;
     var breakEven = remaining * annualNew;
     var warranty = !!(s.warranty && ageYears <= s.warranty.years);
-    var overLife = ageYears >= life;
+    var overLife = ageYears > life;
 
     var verdict;
     if (warranty) verdict = "warranty";
@@ -386,9 +386,9 @@
     /* 맞춤 가이드 */
     var tips = [s.tip];
     if (verdict === "warranty") {
-      tips.push("<b>" + s.warranty.label + "</b> 대상이면 부품값 0원, 출장비와 공임만 냅니다. 무상인데도 유상 견적이 나오는 경우가 많습니다.");
+      tips.push("<b>" + s.warranty.label + "</b>이면 부품값 0원, 출장비와 공임만 냅니다. 접수 전에 제조일이 적힌 명판 사진을 준비하세요.");
     }
-    if (s.free) {
+    if (s.free && verdict !== "warranty") {
       tips.push("이 증상 신고 " + s.n + "건 중 " + s.free + "건은 결제액이 0원이었습니다.");
     }
     if (!warranty && repair / d.price >= 0.5) {
@@ -481,20 +481,30 @@
   }
 
   function wrapLines(ctx, text, maxW) {
-    var chars = String(text).split("");
+    var words = String(text).split(" ");
     var lines = [];
     var line = "";
-    chars.forEach(function (ch) {
-      var test = line + ch;
+    words.forEach(function (w) {
+      var test = line ? line + " " + w : w;
       if (ctx.measureText(test).width > maxW && line) {
         lines.push(line);
-        line = ch;
+        line = w;
       } else {
         line = test;
       }
     });
     if (line) lines.push(line);
-    return lines;
+    var out = [];
+    lines.forEach(function (l) {
+      if (ctx.measureText(l).width <= maxW) { out.push(l); return; }
+      var s = "";
+      l.split("").forEach(function (ch) {
+        if (ctx.measureText(s + ch).width > maxW && s) { out.push(s); s = ch; }
+        else s += ch;
+      });
+      if (s) out.push(s);
+    });
+    return out;
   }
 
   function buildCard() {
@@ -548,7 +558,7 @@
     lines.forEach(function (l) { ctx.fillText(l, pad, ly); ly += 42; });
 
     var panelY = 470;
-    var panelH = 560;
+    var panelH = 600;
     ctx.fillStyle = "#ffffff";
     roundRect(ctx, pad, panelY, W - pad * 2, panelH, 28);
     ctx.fill();
@@ -563,7 +573,7 @@
       ["교체 시 연간 비용 (" + r.life + "년)", won(r.annualNew)],
       ["손익분기 수리비 한도", won(r.breakEven)]
     ];
-    var ry = panelY + 82;
+    var ry = panelY + 88;
     rows.forEach(function (row, i) {
       ctx.textAlign = "left";
       ctx.fillStyle = "#4b5566";
@@ -577,17 +587,17 @@
         ctx.strokeStyle = "#f4ece2";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(pad + 40, ry + 32);
-        ctx.lineTo(W - pad - 40, ry + 32);
+        ctx.moveTo(pad + 40, ry + 34);
+        ctx.lineTo(W - pad - 40, ry + 34);
         ctx.stroke();
       }
-      ry += 96;
+      ry += 100;
     });
 
     ctx.textAlign = "left";
     ctx.fillStyle = "#7d7480";
     ctx.font = "500 27px " + FONT;
-    var notes = wrapLines(ctx, "수리비는 같은 증상 신고 금액의 중간값입니다. 증상·연식·지역에 따라 달라집니다.", W - pad * 2).slice(0, 2);
+    var notes = wrapLines(ctx, (r.quoted ? "입력한 견적 금액으로 계산했습니다." : "수리비는 같은 증상 신고 금액의 중간값입니다.") + " 증상·연식·지역에 따라 달라집니다.", W - pad * 2).slice(0, 2);
     var ny = H - 172;
     notes.forEach(function (l) { ctx.fillText(l, pad, ny); ny += 36; });
 
