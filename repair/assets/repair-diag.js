@@ -172,7 +172,7 @@
   var verdictEl = document.getElementById("diagVerdict");
   var lineEl = document.getElementById("diagLine");
   var vsEl = document.getElementById("diagVs");
-  var gaugeEl = document.getElementById("diagGauge");
+  var curveEl = document.getElementById("diagCurve");
   var breakEl = document.getElementById("diagBreak");
   var guideEl = document.getElementById("diagGuide");
   var cp = document.getElementById("hubCoupang");
@@ -184,7 +184,7 @@
   var modalShare = document.getElementById("diagCardShare");
   var modalClose = document.getElementById("diagCardClose");
 
-  var state = { dev: null, sym: null, age: null, quote: 0, canvas: null, result: null };
+  var state = { dev: null, sym: null, age: null, quote: 0, canvas: null, result: null, gaugeDeg: null };
 
   /* ---------------- 유틸 ---------------- */
   function won(n) {
@@ -219,6 +219,194 @@
     var gap = annualGap(r);
     if (gap < 5000) return "거의 비슷 (연 " + won(gap) + " 차이)";
     return (r.verdict === "repair" ? "수리" : "교체") + " 쪽이 연 " + won(gap) + " 적음";
+  }
+
+  /* ---------------- 시각화 유틸 (SVG 게이지·누적 차트) ---------------- */
+  var CURVE_YEARS = 5;
+  var TRAVEL_FEE = 28000;
+
+  function wonShort(n) {
+    if (!isFinite(n) || n <= 0) return "0";
+    if (n >= 10000) {
+      var man = n / 10000;
+      return (man >= 10 ? Math.round(man) : Math.round(man * 10) / 10) + "만";
+    }
+    if (n >= 1000) return Math.round(n / 1000) + "천";
+    return String(Math.round(n));
+  }
+
+  /* 연 비용 비율(1/4~4)을 0~1 게이지 위치로. 0.5가 "거의 비슷" */
+  function gaugeFrac(r) {
+    if (r.verdict === "warranty") return 0.05;
+    var a = r.annualNew > 0 ? r.effAnnual / r.annualNew : 4;
+    if (!isFinite(a) || a <= 0) return 0.04;
+    var f = 0.5 + 0.5 * (Math.log(a) / Math.log(4));
+    return Math.max(0.04, Math.min(0.96, f));
+  }
+
+  /* 반원 호 경로: frac 0(왼쪽) ~ 1(오른쪽) */
+  function arcD(cx, cy, rad, f0, f1) {
+    var a0 = Math.PI * (1 - f0), a1 = Math.PI * (1 - f1);
+    var x0 = cx + rad * Math.cos(a0), y0 = cy - rad * Math.sin(a0);
+    var x1 = cx + rad * Math.cos(a1), y1 = cy - rad * Math.sin(a1);
+    return "M" + x0.toFixed(2) + " " + y0.toFixed(2) +
+      "A" + rad + " " + rad + " 0 0 1 " + x1.toFixed(2) + " " + y1.toFixed(2);
+  }
+
+  function spBigHTML(r) {
+    if (r.verdict === "warranty") return '무상이면 <b>0원</b>';
+    var gap = annualGap(r);
+    if (gap < 5000) return '수리하면 연 <b>' + won(gap) + '</b> 차이';
+    if (r.verdict === "repair") return '수리하면 연 <b>' + won(gap) + '</b> 절약';
+    return '수리하면 연 <b>' + won(gap) + '</b> 더 듦';
+  }
+
+  function spSub(r) {
+    if (r.verdict === "warranty") {
+      return (r.sym.warranty ? r.sym.warranty.label : "부품 무상") + " · 출장비·공임만";
+    }
+    return (r.overLife ? "수명 초과" : "남은 " + r.remaining + "년") +
+      " · 수리 연 " + won(r.annualRepair) + " / 교체 연 " + won(r.annualNew);
+  }
+
+  function spAria(r, frac) {
+    var where = frac < 0.385 ? "수리 이득" : (frac > 0.615 ? "교체 이득" : "중립");
+    var txt = r.verdict === "warranty" ? "무상 보증 확인" : VERDICT[r.verdict].label;
+    return "판정 게이지: " + where + " 쪽, " + txt + ", " + spSub(r);
+  }
+
+  function spMarkup(r, deg) {
+    var frac = gaugeFrac(r);
+    var CX = 180, CY = 186, RAD = 148;
+    var zones = [
+      [0.004, 0.376, "sp-z-rep"],
+      [0.394, 0.606, "sp-z-mid"],
+      [0.624, 0.996, "sp-z-new"]
+    ];
+    var active = frac < 0.385 ? 0 : (frac > 0.615 ? 2 : 1);
+    var s = '<svg class="sp-svg" viewBox="0 0 360 224" role="img" aria-label="' + esc(spAria(r, frac)) + '">';
+    s += '<path class="sp-track" d="' + arcD(CX, CY, RAD, 0.004, 0.996) + '"/>';
+    zones.forEach(function (z, i) {
+      s += '<path class="sp-zone ' + z[2] + '" d="' + arcD(CX, CY, RAD, z[0], z[1]) + '"' +
+        (i === active ? "" : ' opacity="0.42"') + "/>\n";
+    });
+    s += '<text class="sp-zone-t' + (active === 0 ? " is-on" : "") + '" x="24" y="216" text-anchor="start">수리 이득</text>';
+    s += '<text class="sp-zone-t' + (active === 2 ? " is-on" : "") + '" x="336" y="216" text-anchor="end">교체 이득</text>';
+    s += '<g class="sp-needle" transform="rotate(' + deg.toFixed(2) + ' ' + CX + ' ' + CY + ')">' +
+      '<line class="sp-needle-line" x1="' + CX + '" y1="' + CY + '" x2="' + (CX + 104) + '" y2="' + CY + '"/>' +
+      '<circle class="sp-needle-dot" cx="' + (CX + 104) + '" cy="' + CY + '" r="8"/>' +
+      "</g>";
+    s += '<circle class="sp-hub" cx="' + CX + '" cy="' + CY + '" r="10"/>';
+    s += "</svg>";
+    return s;
+  }
+
+  function animateNeedle(el, from, to) {
+    if (!el) return;
+    var set = function (a) { el.setAttribute("transform", "rotate(" + a.toFixed(2) + " 180 186)"); };
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !window.requestAnimationFrame) { set(to); return; }
+    var t0 = null, dur = 760;
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      set(from + (to - from) * e);
+      if (p < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  /* 누적 비용: 수리비를 남은 수명에 나눠 쓰고, 수명이 끝나면 새 제품 연 비용으로 이어짐 */
+  function repAccrued(r, t) {
+    var rem = Math.max(r.remaining, 1);
+    if (t <= rem) return r.effRepair * (t / rem);
+    return r.effRepair + r.annualNew * (t - rem);
+  }
+
+  function crossYear(r) {
+    var prev = 0;
+    for (var k = 1; k <= CURVE_YEARS * 20; k++) {
+      var t = k / 20;
+      var d = repAccrued(r, t) - r.annualNew * t;
+      if ((d > 0) !== (prev > 0) && Math.abs(d - prev) > 1) {
+        return t - 0.05 + 0.05 * (Math.abs(prev) / (Math.abs(prev) + Math.abs(d)));
+      }
+      prev = d;
+    }
+    return null;
+  }
+
+  function curveMarkup(r) {
+    var Y = CURVE_YEARS, i;
+    var L = 38, R = 352, T = 18, B = 168, VBW = 360, VBH = 196;
+    var rep = [], nw = [];
+    for (i = 0; i <= Y; i++) { rep.push(repAccrued(r, i)); nw.push(r.annualNew * i); }
+    var raw = Math.max(rep[Y], nw[Y], 10000) * 1.1;
+    var step = raw > 240000 ? 50000 : (raw > 100000 ? 25000 : (raw > 50000 ? 20000 : 10000));
+    var top = Math.ceil(raw / step) * step;
+    var X = function (k) { return L + (R - L) * (k / Y); };
+    var Yp = function (v) { return B - (B - T) * Math.min(v, top) / top; };
+    var repP = [], nwP = [];
+    for (i = 0; i <= Y; i++) { repP.push([X(i), Yp(rep[i])]); nwP.push([X(i), Yp(nw[i])]); }
+    var dP = function (pts) {
+      return pts.map(function (p, k) { return (k ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
+    };
+    var areaD = dP(repP) + nwP.slice().reverse().map(function (p) {
+      return "L" + p[0].toFixed(1) + " " + p[1].toFixed(1);
+    }).join("") + "Z";
+    var win = rep[Y] <= nw[Y] ? "rep" : "new";
+
+    var s = '<svg class="cv-svg" viewBox="0 0 ' + VBW + " " + VBH + '" role="img" aria-label="' +
+      esc("앞으로 " + Y + "년 누적 비용. 수리 " + won(rep[Y]) + ", 새 제품 " + won(nw[Y])) + '">';
+    [0.5, 1].forEach(function (f) {
+      var v = top * f, yy = Yp(v).toFixed(1);
+      s += '<line class="cv-grid" x1="' + L + '" y1="' + yy + '" x2="' + R + '" y2="' + yy + '"/>';
+      s += '<text class="cv-ax" x="' + (L - 6) + '" y="' + (Number(yy) + 3.4).toFixed(1) + '" text-anchor="end">' + wonShort(v) + "</text>";
+    });
+    s += '<line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="#e8dccb" stroke-width="1.2"/>';
+    s += '<text class="cv-ax" x="' + (L - 6) + '" y="' + (B + 3.4) + '" text-anchor="end">0</text>';
+    s += '<path class="cv-area is-' + win + '" d="' + areaD + '"/>';
+    s += '<path class="cv-line-new" d="' + dP(nwP) + '"/>';
+    s += '<path class="cv-line-rep" d="' + dP(repP) + '"/>';
+    for (i = 0; i <= Y; i++) {
+      s += '<circle class="cv-dot-new" cx="' + nwP[i][0].toFixed(1) + '" cy="' + nwP[i][1].toFixed(1) + '" r="2.6"/>';
+      s += '<circle class="cv-dot-rep" cx="' + repP[i][0].toFixed(1) + '" cy="' + repP[i][1].toFixed(1) + '" r="2.6"/>';
+      s += '<text class="cv-ax" x="' + X(i).toFixed(1) + '" y="' + (B + 15) + '" text-anchor="middle">' +
+        (i === 0 ? "지금" : i + "년") + "</text>";
+    }
+    if (r.remaining < Y) {
+      var mx = X(r.remaining).toFixed(1);
+      s += '<line class="cv-mark" x1="' + mx + '" y1="' + (T + 2) + '" x2="' + mx + '" y2="' + B + '"/>';
+      s += '<text class="cv-mark-t" x="' + mx + '" y="' + (T - 5) + '" text-anchor="middle">수명 끝</text>';
+    }
+    var cr = crossYear(r);
+    if (cr != null && cr > 0.2 && cr < Y - 0.2) {
+      var cxx = X(cr).toFixed(1), cyy = Yp(r.annualNew * cr);
+      s += '<circle cx="' + cxx + '" cy="' + cyy.toFixed(1) + '" r="4" fill="#e0a11a" stroke="#fff" stroke-width="2"/>';
+      s += '<text class="cv-mark-t" x="' + cxx + '" y="' + (cyy - 9).toFixed(1) + '" text-anchor="middle" fill="#a1701a">역전</text>';
+    }
+    s += "</svg>";
+    return s;
+  }
+
+  function curveHTML(r) {
+    var Y = CURVE_YEARS;
+    var endRep = repAccrued(r, Y), endNew = r.annualNew * Y;
+    var diff = Math.abs(endRep - endNew);
+    var winRep = endRep <= endNew;
+    var kind = r.verdict === "warranty" ? " is-warn" : (winRep ? "" : " is-new");
+    var badge = diff < 5000 ? "거의 비슷" : (Y + "년 " + won(diff) + (winRep ? " 절약" : " 더 듦"));
+    var foot = "새 제품 값 ÷ 기대 수명 " + r.life + "년, 수리비 ÷ 남은 " + Math.max(r.remaining, 1) + "년으로 '쓰는 만큼' 쌓은 금액입니다.";
+    if (r.remaining < Y) foot += " 수명(" + Math.max(r.remaining, 1) + "년)이 끝나면 새 제품 연 비용으로 이어집니다.";
+    if (r.verdict === "warranty") foot = "무상 적용 시 부품 0원, 출장비 " + won(TRAVEL_FEE) + "만 드는 것으로 계산했습니다. " + foot;
+    return '<div class="cv-head"><span class="cv-title">앞으로 ' + Y + "년 누적 비용</span>" +
+      '<span class="cv-badge' + kind + '">' + esc(badge) + "</span></div>" +
+      '<div class="cv-legend">' +
+      '<span class="cv-key is-rep"><i></i>수리 <b>' + won(endRep) + "</b></span>" +
+      '<span class="cv-key is-new"><i></i>교체 <b>' + won(endNew) + "</b></span>" +
+      "</div>" + curveMarkup(r) +
+      '<p class="cv-foot">' + esc(foot) + "</p>";
   }
 
   /* ---------------- 렌더: 1 기기 ---------------- */
@@ -279,6 +467,7 @@
     state.sym = null;
     state.age = null;
     state.quote = 0;
+    state.gaugeDeg = null;
     if (quoteInput) quoteInput.value = "";
     if (quoteHint) quoteHint.textContent = QUOTE_HINT;
     resultBox.hidden = true;
@@ -323,6 +512,7 @@
     state.sym = null;
     state.age = null;
     state.quote = 0;
+    state.gaugeDeg = null;
     state.result = null;
     state.canvas = null;
     if (quoteInput) quoteInput.value = "";
@@ -376,19 +566,27 @@
       dev: d, sym: s, age: state.age, quoted: quoted,
       price: d.price, life: life, remaining: remaining, overLife: overLife,
       repair: repair, annualRepair: annualRepair, annualNew: annualNew, breakEven: breakEven,
+      warranty: warranty, effRepair: warranty ? TRAVEL_FEE : repair,
+      effAnnual: (warranty ? TRAVEL_FEE : repair) / remaining,
       verdict: verdict, vLabel: VERDICT[verdict].label, vIcon: VERDICT[verdict].icon,
       vColor: VERDICT[verdict].color, line: line
     };
     state.result = r;
     state.canvas = null;
 
-    /* 결과 헤더 — 대형 판정 카드 */
+    /* 판정 히어로 — 반원형 스피도미터 게이지 */
+    var fromDeg = state.gaugeDeg == null ? -180 : state.gaugeDeg;
+    var toDeg = 180 * gaugeFrac(r) - 180;
     whatEl.textContent = d.name + " · " + s.label + " · 사용 " + state.age.label;
-    verdictEl.className = "dr-hero " + VERDICT[verdict].cls;
-    verdictEl.innerHTML = '<span class="dh-ico" aria-hidden="true">' + VERDICT[verdict].icon + "</span>" +
-      '<span class="dh-body"><span class="dh-kicker">진단 결과</span>' +
-      '<span class="dh-title">' + esc(VERDICT[verdict].label) + "</span>" +
-      '<span class="dh-tag">' + esc(verdictTag(r)) + "</span></span>";
+    verdictEl.className = "dr-speedo " + VERDICT[verdict].cls;
+    verdictEl.innerHTML =
+      '<div class="sp-head"><span class="sp-kick">1년 사용 비용 판정</span>' +
+      '<span class="sp-chip">' + VERDICT[verdict].icon + " " + esc(VERDICT[verdict].label) + "</span></div>" +
+      '<div class="sp-dial">' + spMarkup(r, fromDeg) + "</div>" +
+      '<p class="sp-num">' + spBigHTML(r) + "</p>" +
+      '<p class="sp-sub">' + esc(spSub(r)) + "</p>";
+    state.gaugeDeg = toDeg;
+    animateNeedle(verdictEl.querySelector(".sp-needle"), fromDeg, toDeg);
     lineEl.textContent = line;
 
     /* VS 2단 카드 */
@@ -424,21 +622,8 @@
         "</article>";
     }).join("") + '<span class="vs-mid" aria-hidden="true">VS</span>';
 
-    /* 1년 비용 비교 게이지 */
-    var maxAnnual = Math.max(annualRepair, annualNew, 1);
-    var repPct = Math.max(7, Math.round(annualRepair / maxAnnual * 100));
-    var newPct = Math.max(7, Math.round(annualNew / maxAnnual * 100));
-    gaugeEl.innerHTML =
-      '<div class="gu-head"><span class="gu-title">1년 비용 비교</span>' +
-      '<span class="gu-diff' + (badge.kind === "warn" ? " is-warn" : (badge.kind === "new" ? " is-new" : "")) + '">' + esc(deltaText(r)) + "</span></div>" +
-      '<div class="gu-row is-rep"><span class="gu-label">🔧 수리</span>' +
-      '<span class="gu-track"><span class="gu-fill" style="width:' + repPct + '%"></span></span>' +
-      '<span class="gu-val">' + won(annualRepair) + "</span></div>" +
-      '<div class="gu-row is-new"><span class="gu-label">🛒 교체</span>' +
-      '<span class="gu-track"><span class="gu-fill" style="width:' + newPct + '%"></span></span>' +
-      '<span class="gu-val">' + won(annualNew) + "</span></div>" +
-      '<p class="gu-note">막대가 짧을수록 1년에 덜 드는 쪽입니다. ' +
-      (quoted ? "입력한 견적 금액 기준" : "실지불 중간값 기준") + "</p>";
+    /* 연도별 누적 비용 교차 그래프 */
+    curveEl.innerHTML = curveHTML(r);
 
     /* 손익분기 콜아웃 */
     breakEl.innerHTML = '<span class="dbr-ico" aria-hidden="true">🎯</span>' +
@@ -464,9 +649,11 @@
     if (warranty || s.free) links += '<a class="dg-link" href="/repair/free-repair.html">무상 0원 12건 확인법</a>';
     links += '<a class="dg-link" href="/repair/trip-fee.html">출장비 비교</a>';
 
-    guideEl.innerHTML = "<ul>" + tips.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+    guideEl.innerHTML = '<details class="dr-tips"><summary>수리 전에 확인할 것 ' + tips.length + '가지</summary>' +
+      "<ul>" + tips.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></details>" +
       '<div class="dg-links">' + links + "</div>" +
-      '<p class="dr-note">실지불 신고의 같은 증상 금액으로 계산한 추정입니다. 모델·연식·지역·방문 시점에 따라 달라지며, 적정가 판정이 아닙니다.</p>';
+      '<p class="dr-note">실지불 신고의 같은 증상 금액으로 계산한 추정입니다. 모델·연식·지역·방문 시점에 따라 달라지며, 적정가 판정이 아닙니다. ' +
+      (quoted ? "입력한 견적 기준" : "실지불 중간값 기준") + ".</p>";
 
     /* 교체 추천일 때만 제휴 슬롯 노출 (기존 데이터 유지) */
     if (cp) {
@@ -574,6 +761,164 @@
     return out;
   }
 
+  /* 반원 게이지 (Canvas) */
+  function drawSpeedo(ctx, cx, cy, rad, frac) {
+    ctx.lineCap = "butt";
+    ctx.lineWidth = 28;
+    ctx.strokeStyle = "#f3e8da";
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, Math.PI, Math.PI * 2);
+    ctx.stroke();
+
+    var zones = [[0.004, 0.376, "#1cb37c"], [0.394, 0.606, "#eebc50"], [0.624, 0.996, "#f4682e"]];
+    var active = frac < 0.385 ? 0 : (frac > 0.615 ? 2 : 1);
+    zones.forEach(function (z, i) {
+      ctx.globalAlpha = i === active ? 1 : 0.4;
+      ctx.strokeStyle = z[2];
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, Math.PI + Math.PI * z[0], Math.PI + Math.PI * z[1]);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+
+    /* 바늘 */
+    var a = Math.PI + Math.PI * frac;
+    var nx = cx + Math.cos(a) * rad * 0.68;
+    var ny = cy + Math.sin(a) * rad * 0.68;
+    ctx.strokeStyle = "#1d2a3d";
+    ctx.lineWidth = 8;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(nx, ny);
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#1d2a3d";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(nx, ny, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    /* 영역 라벨 */
+    ctx.font = "800 21px " + FONT;
+    ctx.textAlign = "left";
+    ctx.fillStyle = active === 0 ? "#1a7a58" : "#a89e93";
+    ctx.fillText("수리 이득", cx - rad + 12, cy + 40);
+    ctx.textAlign = "right";
+    ctx.fillStyle = active === 2 ? "#b8400f" : "#a89e93";
+    ctx.fillText("교체 이득", cx + rad - 12, cy + 40);
+    ctx.textAlign = "left";
+  }
+
+  /* 누적 비용 미니 차트 (Canvas) */
+  function drawMiniChart(ctx, x0, y0, w, h, r) {
+    var Y = CURVE_YEARS, i;
+    var rep = [], nw = [];
+    for (i = 0; i <= Y; i++) { rep.push(repAccrued(r, i)); nw.push(r.annualNew * i); }
+    var raw = Math.max(rep[Y], nw[Y], 10000) * 1.1;
+    var step = raw > 240000 ? 50000 : (raw > 100000 ? 25000 : (raw > 50000 ? 20000 : 10000));
+    var top = Math.ceil(raw / step) * step;
+    var L = x0 + 54, R = x0 + w, T = y0 + 12, B = y0 + h - 34;
+    var X = function (k) { return L + (R - L) * (k / Y); };
+    var V = function (v) { return B - (B - T) * Math.min(v, top) / top; };
+
+    /* 격자 */
+    ctx.strokeStyle = "#f0e5d7";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 7]);
+    [0.5, 1].forEach(function (f) {
+      var yy = V(top * f);
+      ctx.beginPath();
+      ctx.moveTo(L, yy);
+      ctx.lineTo(R, yy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#9c938c";
+      ctx.font = "700 20px " + FONT;
+      ctx.textAlign = "right";
+      ctx.fillText(wonShort(top * f), L - 10, yy + 7);
+      ctx.setLineDash([6, 7]);
+    });
+    ctx.setLineDash([]);
+
+    /* 영역 채우기 */
+    var winRep = rep[Y] <= nw[Y];
+    ctx.beginPath();
+    for (i = 0; i <= Y; i++) {
+      var px = X(i), py = V(rep[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    for (i = Y; i >= 0; i--) ctx.lineTo(X(i), V(nw[i]));
+    ctx.closePath();
+    ctx.fillStyle = winRep ? "rgba(18,160,109,0.14)" : "rgba(244,104,46,0.13)";
+    ctx.fill();
+
+    /* 선 */
+    var draw = function (vals, color) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (var k = 0; k <= Y; k++) {
+        var xx = X(k), yy2 = V(vals[k]);
+        if (k === 0) ctx.moveTo(xx, yy2); else ctx.lineTo(xx, yy2);
+      }
+      ctx.stroke();
+    };
+    draw(nw, "#2c3a52");
+    draw(rep, "#12a06d");
+
+    /* 점 + x축 */
+    for (i = 0; i <= Y; i++) {
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#2c3a52";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(X(i), V(nw[i]), 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#12a06d";
+      ctx.beginPath(); ctx.arc(X(i), V(rep[i]), 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#9c938c";
+      ctx.font = "700 19px " + FONT;
+      ctx.textAlign = "center";
+      ctx.fillText(i === 0 ? "지금" : i + "년", X(i), B + 26);
+    }
+
+    /* 수명 끝 표시 */
+    if (r.remaining < Y) {
+      var mx = X(r.remaining);
+      ctx.strokeStyle = "#c9bcac";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(mx, T + 2);
+      ctx.lineTo(mx, B);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#9c938c";
+      ctx.font = "800 18px " + FONT;
+      ctx.textAlign = "center";
+      ctx.fillText("수명 끝", mx, T - 2);
+    }
+
+    /* 역전 지점 */
+    var cr = crossYear(r);
+    if (cr != null && cr > 0.2 && cr < Y - 0.2) {
+      ctx.fillStyle = "#e0a11a";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(X(cr), V(r.annualNew * cr), 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#a1701a";
+      ctx.font = "800 18px " + FONT;
+      ctx.textAlign = "center";
+      ctx.fillText("역전", X(cr), V(r.annualNew * cr) - 14);
+    }
+    ctx.textAlign = "left";
+  }
+
   function buildCard() {
     var r = state.result;
     if (!r) return null;
@@ -615,48 +960,65 @@
     ctx.fillText("사용 " + r.age.label, W - pad, 172);
     ctx.textAlign = "left";
 
-    /* 판정 히어로 */
+    /* 판정 히어로 — 반원 게이지 */
     var theme = CARD_THEME[r.verdict];
-    var hy = 206, hh = 176;
+    var hy = 200, hh = 304;
     ctx.fillStyle = theme.bg;
     roundRect(ctx, pad, hy, W - pad * 2, hh, 26);
     ctx.fill();
     ctx.strokeStyle = theme.line;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 3;
     ctx.stroke();
 
-    ctx.font = "92px " + EMOJI_FONT;
-    ctx.fillStyle = theme.ink;
-    ctx.fillText(r.vIcon, pad + 32, hy + 112);
+    drawSpeedo(ctx, 300, 452, 148, gaugeFrac(r));
 
-    ctx.save();
-    ctx.fillStyle = theme.ink;
-    ctx.globalAlpha = 0.72;
+    ctx.fillStyle = "#8b8078";
     ctx.font = "800 21px " + FONT;
-    ctx.fillText("진단 결과", pad + 166, hy + 50);
-    ctx.globalAlpha = 1;
-    ctx.font = "900 54px " + FONT;
-    ctx.fillText(r.vLabel, pad + 166, hy + 112);
-    ctx.globalAlpha = 0.9;
-    ctx.font = "700 26px " + FONT;
-    ctx.fillText(verdictTag(r), pad + 166, hy + 154);
-    ctx.restore();
+    ctx.fillText("1년 사용 비용 판정", 496, 292);
 
+    ctx.fillStyle = "#4b5566";
+    ctx.font = "700 25px " + FONT;
+    ctx.fillText(r.verdict === "warranty" ? "무상이면" : "수리하면 연", 496, 348);
+
+    var amt = r.verdict === "warranty" ? "0원" : won(annualGap(r));
+    var tail = r.verdict === "warranty" ? "" :
+      (annualGap(r) < 5000 ? " 차이" : (r.verdict === "repair" ? " 절약" : " 더 듦"));
+    ctx.font = "900 54px " + FONT;
+    ctx.fillStyle = theme.ink;
+    ctx.fillText(amt, 496, 410);
+    if (tail) {
+      var aw = ctx.measureText(amt).width;
+      ctx.font = "800 26px " + FONT;
+      ctx.fillText(tail, 496 + aw + 6, 408);
+    }
+
+    ctx.font = "34px " + EMOJI_FONT;
+    ctx.fillStyle = theme.ink;
+    ctx.fillText(r.vIcon, 496, 468);
+    ctx.font = "900 27px " + FONT;
+    ctx.fillText(r.vLabel, 542, 466);
+
+    ctx.fillStyle = "#7d7480";
+    ctx.font = "600 21px " + FONT;
+    var subLines = wrapLines(ctx, spSub(r), W - pad - 496).slice(0, 1);
+    if (subLines.length) ctx.fillText(subLines[0], 496, 494);
+
+    /* 한 줄 요약 */
     ctx.fillStyle = "#3c434d";
-    ctx.font = "500 27px " + FONT;
+    ctx.font = "500 26px " + FONT;
     var lines = wrapLines(ctx, r.line, W - pad * 2).slice(0, 2);
-    var ly = 424;
-    lines.forEach(function (l) { ctx.fillText(l, pad, ly); ly += 37; });
+    var ly = 548;
+    lines.forEach(function (l) { ctx.fillText(l, pad, ly); ly += 36; });
 
     /* VS 2단 카드 */
-    var vsY = 512, chh = 336;
+    var vsY = 600, chh = 260;
     var cw = (W - pad * 2 - 24) / 2;
     var badge = winnerBadge(r);
     var repRows = [
       ["남은 수명", r.overLife ? "수명 초과" : r.remaining + "년"],
       ["예상 수리비", won(r.repair) + (r.quoted ? " (견적)" : "")]
     ];
-    if (r.verdict === "warranty") repRows.push(["무상 적용 시", "0원 + 출장비"]);
+    if (r.verdict === "warranty") repRows[1] = ["예상 수리비", "0원 + 출장비"];
 
     var cards = [
       {
@@ -683,30 +1045,30 @@
       ctx.textAlign = "left";
       ctx.font = "34px " + EMOJI_FONT;
       ctx.fillStyle = "#182233";
-      ctx.fillText(c.icon, c.x + 26, vsY + 66);
+      ctx.fillText(c.icon, c.x + 26, vsY + 62);
       ctx.font = "800 26px " + FONT;
       ctx.fillStyle = "#4b5566";
-      ctx.fillText(c.name, c.x + 80, vsY + 64);
+      ctx.fillText(c.name, c.x + 80, vsY + 60);
 
-      ctx.font = "900 58px " + FONT;
+      ctx.font = "900 56px " + FONT;
       ctx.fillStyle = c.badge && c.badge.kind !== "warn" ? (c.kind === "rep" ? "#0b5c40" : "#a33a12") : "#182233";
       var costText = won(c.cost);
-      ctx.fillText(costText, c.x + 26, vsY + 156);
+      ctx.fillText(costText, c.x + 26, vsY + 146);
       var costW = ctx.measureText(costText).width;
       ctx.font = "700 23px " + FONT;
       ctx.fillStyle = "#7d7480";
-      ctx.fillText("/년", c.x + 34 + costW, vsY + 154);
+      ctx.fillText("/년", c.x + 34 + costW, vsY + 144);
       ctx.font = "600 21px " + FONT;
-      ctx.fillText("1년 사용 비용", c.x + 26, vsY + 190);
+      ctx.fillText("1년 사용 비용", c.x + 26, vsY + 178);
 
       ctx.strokeStyle = "#f0e3d4";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(c.x + 26, vsY + 208);
-      ctx.lineTo(c.x + cw - 26, vsY + 208);
+      ctx.moveTo(c.x + 26, vsY + 196);
+      ctx.lineTo(c.x + cw - 26, vsY + 196);
       ctx.stroke();
 
-      var ry = vsY + 244;
+      var ry = vsY + 222;
       c.rows.forEach(function (row) {
         ctx.textAlign = "left";
         ctx.font = "600 22px " + FONT;
@@ -716,7 +1078,7 @@
         ctx.font = "800 23px " + FONT;
         ctx.fillStyle = "#182233";
         ctx.fillText(row[1], c.x + cw - 26, ry);
-        ry += 36;
+        ry += 30;
       });
 
       if (c.badge) {
@@ -742,95 +1104,63 @@
       }
     });
 
-    /* 1년 비용 비교 게이지 */
-    var gy = vsY + chh + 24;
+    /* 누적 비용 차트 */
+    var cy0 = vsY + chh + 20, chh2 = 268;
     ctx.fillStyle = "#ffffff";
-    roundRect(ctx, pad, gy, W - pad * 2, 160, 22);
+    roundRect(ctx, pad, cy0, W - pad * 2, chh2, 24);
     ctx.fill();
     ctx.strokeStyle = "#eee0cf";
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    var endRep = repAccrued(r, CURVE_YEARS), endNew = r.annualNew * CURVE_YEARS;
+    var winRep = endRep <= endNew;
     ctx.textAlign = "left";
     ctx.fillStyle = "#182233";
     ctx.font = "800 26px " + FONT;
-    ctx.fillText("1년 비용 비교", pad + 28, gy + 42);
+    ctx.fillText("앞으로 " + CURVE_YEARS + "년 누적 비용", pad + 26, cy0 + 42);
+
+    ctx.font = "800 21px " + FONT;
+    ctx.fillStyle = r.verdict === "warranty" ? "#a1701a" : (winRep ? "#0b7d55" : "#b8400f");
     ctx.textAlign = "right";
-    ctx.fillStyle = r.verdict === "warranty" ? "#a0690b" : (r.verdict === "repair" ? "#0b7d55" : "#a33a12");
-    ctx.font = "800 23px " + FONT;
-    ctx.fillText(deltaText(r), W - pad - 28, gy + 42);
-    ctx.textAlign = "left";
-
-    var maxA = Math.max(r.annualRepair, r.annualNew, 1);
-    var gaugeRows = [
-      ["🔧 수리", r.annualRepair, "#19b37b", "#0b7a52"],
-      ["🛒 교체", r.annualNew, "#3c4d6b", "#182233"]
-    ];
-    var gty = gy + 68;
-    gaugeRows.forEach(function (row) {
-      ctx.textAlign = "left";
-      ctx.font = "800 23px " + FONT;
-      ctx.fillStyle = "#4b5566";
-      ctx.fillText(row[0], pad + 28, gty + 17);
-
-      var tx = pad + 130, tw = W - pad - 28 - 214 - tx;
-      ctx.fillStyle = "#f3ebe1";
-      roundRect(ctx, tx, gty, tw, 20, 10);
-      ctx.fill();
-      var wpc = Math.max(0.06, row[1] / maxA);
-      var g2 = ctx.createLinearGradient(tx, 0, tx + tw, 0);
-      g2.addColorStop(0, row[2]);
-      g2.addColorStop(1, row[3]);
-      ctx.fillStyle = g2;
-      roundRect(ctx, tx, gty, tw * wpc, 20, 10);
-      ctx.fill();
-
-      ctx.textAlign = "right";
-      ctx.font = "900 25px " + FONT;
-      ctx.fillStyle = "#182233";
-      ctx.fillText(won(row[1]), W - pad - 28, gty + 19);
-      gty += 52;
-    });
-
-    /* 손익분기 콜아웃 */
-    var ey = gy + 160 + 24, eh = 112;
-    ctx.fillStyle = "#fffaf0";
-    roundRect(ctx, pad, ey, W - pad * 2, eh, 20);
-    ctx.fill();
-    ctx.save();
-    ctx.setLineDash([11, 8]);
-    ctx.strokeStyle = "#e7b96a";
-    ctx.lineWidth = 3;
-    roundRect(ctx, pad, ey, W - pad * 2, eh, 20);
-    ctx.stroke();
-    ctx.restore();
+    var diff = Math.abs(endRep - endNew);
+    ctx.fillText(CURVE_YEARS + "년 " + won(diff) + (winRep ? " 절약" : " 더 듦"), pad + (W - pad * 2) - 26, cy0 + 42);
 
     ctx.textAlign = "left";
-    ctx.font = "42px " + EMOJI_FONT;
+    ctx.font = "700 21px " + FONT;
+    ctx.fillStyle = "#12a06d";
+    ctx.fillRect(pad + 26, cy0 + 60, 26, 4);
+    ctx.fillStyle = "#4b5566";
+    ctx.fillText("수리 " + won(endRep), pad + 60, cy0 + 68);
+    var repW2 = ctx.measureText("수리 " + won(endRep)).width;
+    ctx.fillStyle = "#2c3a52";
+    ctx.fillRect(pad + 90 + repW2, cy0 + 60, 26, 4);
+    ctx.fillStyle = "#4b5566";
+    ctx.fillText("교체 " + won(endNew), pad + 124 + repW2, cy0 + 68);
+
+    drawMiniChart(ctx, pad + 20, cy0 + 78, W - pad * 2 - 44, chh2 - 88, r);
+
+    /* 손익분기 */
+    ctx.font = "34px " + EMOJI_FONT;
     ctx.fillStyle = "#7a4a05";
-    ctx.fillText("🎯", pad + 24, ey + 68);
-    ctx.font = "800 28px " + FONT;
+    ctx.fillText("🎯", pad, cy0 + chh2 + 44);
+    ctx.font = "800 25px " + FONT;
     ctx.fillStyle = "#5d3a06";
-    ctx.fillText("수리비가 " + won(r.breakEven) + " 넘으면 교체가 이득", pad + 88, ey + 48);
-    ctx.font = "600 22px " + FONT;
-    ctx.fillStyle = "#7a5b2a";
-    ctx.fillText(r.overLife
-      ? "기대 수명(" + r.life + "년) 초과 · 남은 수명 1년 기준"
-      : "신품가 " + won(r.price) + " ÷ " + r.life + "년 × 남은 " + r.remaining + "년 기준", pad + 88, ey + 84);
+    ctx.fillText("수리비가 " + won(r.breakEven) + " 넘으면 교체가 이득", pad + 46, cy0 + chh2 + 40);
 
-    ctx.textAlign = "left";
+    /* 푸터 */
     ctx.fillStyle = "#7d7480";
     ctx.font = "500 23px " + FONT;
     var note = (r.quoted ? "입력한 견적 기준" : "실지불 신고 중간값 기준") + " · 모델·연식·지역에 따라 달라집니다.";
-    ctx.fillText(note, pad, H - 140);
+    ctx.fillText(note, pad, H - 122);
 
     ctx.fillStyle = "#182233";
     ctx.font = "800 28px " + FONT;
-    ctx.fillText("hanpicklab.github.io/repair/", pad, H - 62);
+    ctx.fillText("hanpicklab.github.io/repair/", pad, H - 56);
     ctx.textAlign = "right";
     ctx.fillStyle = "#a89e93";
     ctx.font = "600 24px " + FONT;
-    ctx.fillText("무료 · 회원가입 없이", W - pad, H - 62);
+    ctx.fillText("무료 · 회원가입 없이", W - pad, H - 56);
     ctx.textAlign = "left";
 
     return cv;
