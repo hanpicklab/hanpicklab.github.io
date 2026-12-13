@@ -319,14 +319,15 @@
 
     var life = d.life;
     var ageYears = state.age.years;
-    var remaining = Math.max(life - ageYears, 1);
+    var rawRemaining = life - ageYears;
+    var remaining = Math.max(rawRemaining, 1);
     var quoted = state.quote > 0;
     var repair = quoted ? state.quote : s.median;
     var annualNew = d.price / life;
     var annualRepair = repair / remaining;
     var breakEven = remaining * annualNew;
     var warranty = !!(s.warranty && ageYears <= s.warranty.years);
-    var overLife = ageYears > life;
+    var overLife = rawRemaining <= 0;
 
     var verdict;
     if (warranty) verdict = "warranty";
@@ -338,7 +339,7 @@
       line = "부품 무상 보증이 남아 있을 수 있습니다. 유상 견적을 받았어도 제조일 확인이 먼저입니다. 무상이면 부품값이 빠지고 출장비·공임만 남습니다.";
     } else if (verdict === "replace") {
       line = overLife
-        ? "기대 수명(" + life + "년)을 넘긴 기기입니다. 수리해도 연 " + won(annualRepair) + "으로 새 제품(연 " + won(annualNew) + ")보다 " + won(annualRepair - annualNew) + " 더 듭니다."
+        ? "기대 수명(" + life + "년)을 채운 기기입니다. 수리해도 연 " + won(annualRepair) + "으로 새 제품(연 " + won(annualNew) + ")보다 " + won(annualRepair - annualNew) + " 더 듭니다."
         : "수리해도 남는 기대 수명이 " + remaining + "년이라 연 " + won(annualRepair) + "입니다. 새 제품(연 " + won(annualNew) + ")보다 " + won(annualRepair - annualNew) + " 더 듭니다.";
     } else {
       line = "고치면 남은 " + remaining + "년을 연 " + won(annualRepair) + "으로 쓰는 셈입니다. 새 제품(연 " + won(annualNew) + ")보다 " + won(annualNew - annualRepair) + " 적습니다.";
@@ -346,7 +347,7 @@
 
     var r = {
       dev: d, sym: s, age: state.age, quoted: quoted,
-      price: d.price, life: life, remaining: remaining,
+      price: d.price, life: life, remaining: remaining, overLife: overLife,
       repair: repair, annualRepair: annualRepair, annualNew: annualNew, breakEven: breakEven,
       verdict: verdict, vLabel: VERDICT[verdict].label, vIcon: VERDICT[verdict].icon,
       vColor: VERDICT[verdict].color, line: line
@@ -367,7 +368,7 @@
     var rows = [
       { label: "예상 수리비", sub: repairSub, val: won(repair), key: true },
       { label: "신품 평균가", sub: d.product, val: won(d.price) },
-      { label: "수리 시 연간 비용", sub: "남은 기대 수명 " + remaining + "년 기준", val: won(annualRepair), key: true },
+      { label: "수리 시 연간 비용", sub: rawRemaining > 0 ? "남은 기대 수명 " + remaining + "년 기준" : "기대 수명(" + life + "년) 초과 · 1년 기준", val: won(annualRepair), key: true },
       { label: "교체 시 연간 비용", sub: "기대 수명 " + life + "년 기준", val: won(annualNew), key: true },
       { label: "손익분기 수리비 한도", sub: "이 금액을 넘으면 교체가 유리", val: won(breakEven) }
     ];
@@ -388,7 +389,7 @@
     if (verdict === "warranty") {
       tips.push("<b>" + s.warranty.label + "</b>이면 부품값 0원, 출장비와 공임만 냅니다. 접수 전에 제조일이 적힌 명판 사진을 준비하세요.");
     }
-    if (s.free && verdict !== "warranty") {
+    if (s.free && verdict !== "warranty" && s.tip.indexOf("0원") === -1) {
       tips.push("이 증상 신고 " + s.n + "건 중 " + s.free + "건은 결제액이 0원이었습니다.");
     }
     if (!warranty && repair / d.price >= 0.5) {
@@ -569,7 +570,7 @@
     var rows = [
       ["예상 수리비" + (r.quoted ? " (받은 견적)" : " (실지불 중간값)"), won(r.repair)],
       ["신품 평균가", won(r.price)],
-      ["수리 시 연간 비용 (" + r.remaining + "년)", won(r.annualRepair)],
+      ["수리 시 연간 비용 (" + (r.overLife ? "수명 초과" : r.remaining + "년") + ")", won(r.annualRepair)],
       ["교체 시 연간 비용 (" + r.life + "년)", won(r.annualNew)],
       ["손익분기 수리비 한도", won(r.breakEven)]
     ];
