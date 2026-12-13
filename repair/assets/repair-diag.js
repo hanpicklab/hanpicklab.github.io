@@ -400,8 +400,8 @@
     var winRep = endRep <= endNew;
     var kind = r.verdict === "warranty" ? " is-warn" : (winRep ? "" : " is-new");
     var badge = diff < 5000 ? "거의 비슷" : (Y + "년 " + won(diff) + (winRep ? " 절약" : " 더 듦"));
-    var foot = "새 제품 값 ÷ 기대 수명 " + r.life + "년, 수리비 ÷ 남은 " + Math.max(r.remaining, 1) + "년으로 '쓰는 만큼' 쌓은 금액입니다.";
-    if (r.remaining < Y) foot += " 수명(" + Math.max(r.remaining, 1) + "년)이 끝나면 새 제품 연 비용으로 이어집니다.";
+    var foot = "새 제품 값 ÷ " + r.life + "년, 수리비 ÷ 남은 " + Math.max(r.remaining, 1) + "년으로 '쓰는 만큼' 쌓았습니다.";
+    if (r.remaining < Y) foot += " 수명(" + Math.max(r.remaining, 1) + "년) 뒤에는 새 제품 연 비용으로 이어집니다.";
     if (r.verdict === "warranty") foot = "무상 적용 시 부품 0원, 출장비 " + won(TRAVEL_FEE) + "만 드는 것으로 계산했습니다. " + foot;
     return '<div class="cv-head"><span class="cv-title">앞으로 ' + Y + "년 누적 비용</span>" +
       '<span class="cv-badge' + kind + '">' + esc(badge) + "</span></div>" +

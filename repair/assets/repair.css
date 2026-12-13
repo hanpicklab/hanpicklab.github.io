@@ -897,7 +897,7 @@ body.repair {
 }
 .dbr-ico { flex: none; font-size: 1.35rem; line-height: 1.2; }
 .dbr-body { min-width: 0; }
-.dbr-t { margin: 0; font-size: .88rem; font-weight: 800; line-height: 1.45; color: #5d3a06; }
+.dbr-t { margin: 0; font-size: .88rem; font-weight: 800; line-height: 1.45; color: #5d3a06; word-break: keep-all; }
 .dbr-t b { color: #a33a12; }
 .dbr-s { margin: 4px 0 0; font-size: .72rem; font-weight: 600; line-height: 1.5; color: #7a5b2a; }
 
