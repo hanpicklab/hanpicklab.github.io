@@ -577,6 +577,7 @@ body.repair {
   padding: 20px;
   box-shadow: 0 1px 2px rgba(24, 34, 51, .04), 0 14px 32px rgba(24, 34, 51, .06);
   color: var(--navy);
+  scroll-margin-top: 76px;
 }
 .diag-step { padding: 0 0 16px; }
 .diag-step + .diag-step { border-top: 1px dashed var(--cream-line); padding-top: 16px; }
@@ -705,7 +706,7 @@ body.repair {
 .diag-hint { margin: 6px 0 0; font-size: .75rem; line-height: 1.5; color: var(--navy-mute); }
 
 /* ---------- 판정 결과 ---------- */
-.diag-result { margin-top: 2px; border-top: 1px dashed var(--cream-line); padding-top: 16px; }
+.diag-result { margin-top: 2px; border-top: 1px dashed var(--cream-line); padding-top: 16px; scroll-margin-top: 76px; }
 .diag-result[hidden] { display: none; }
 .dr-what { display: block; margin-bottom: 7px; font-size: .8rem; font-weight: 700; color: var(--navy-mute); }
 .dr-verdict {
