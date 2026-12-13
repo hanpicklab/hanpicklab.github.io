@@ -346,8 +346,8 @@
     var rep = [], nw = [];
     for (i = 0; i <= Y; i++) { rep.push(repAccrued(r, i)); nw.push(r.annualNew * i); }
     var raw = Math.max(rep[Y], nw[Y], 10000) * 1.1;
-    var step = raw > 240000 ? 50000 : (raw > 100000 ? 25000 : (raw > 50000 ? 20000 : 10000));
-    var top = Math.ceil(raw / step) * step;
+    var top = raw <= 40000 ? Math.ceil(raw / 10000) * 10000
+      : (raw <= 120000 ? Math.ceil(raw / 20000) * 20000 : Math.ceil(raw / 100000) * 100000);
     var X = function (k) { return L + (R - L) * (k / Y); };
     var Yp = function (v) { return B - (B - T) * Math.min(v, top) / top; };
     var repP = [], nwP = [];
@@ -824,8 +824,8 @@
     var rep = [], nw = [];
     for (i = 0; i <= Y; i++) { rep.push(repAccrued(r, i)); nw.push(r.annualNew * i); }
     var raw = Math.max(rep[Y], nw[Y], 10000) * 1.1;
-    var step = raw > 240000 ? 50000 : (raw > 100000 ? 25000 : (raw > 50000 ? 20000 : 10000));
-    var top = Math.ceil(raw / step) * step;
+    var top = raw <= 40000 ? Math.ceil(raw / 10000) * 10000
+      : (raw <= 120000 ? Math.ceil(raw / 20000) * 20000 : Math.ceil(raw / 100000) * 100000);
     var L = x0 + 54, R = x0 + w, T = y0 + 12, B = y0 + h - 34;
     var X = function (k) { return L + (R - L) * (k / Y); };
     var V = function (v) { return B - (B - T) * Math.min(v, top) / top; };
