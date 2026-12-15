@@ -962,3 +962,104 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
 @media (max-width: 560px) {
   .hero-cta .btn { width: 100%; }
 }
+
+/* ---------- 결과 화면 꼬리 물기: 이어서 해보기 (2026-12-15) ---------- */
+
+.next-tools {
+  margin: 18px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px 22px;
+}
+.section-tight > .wrap > .next-tools { margin: 0; }
+
+.nt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 14px;
+}
+.nt-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.nt-head .nt-sub {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--sub);
+}
+
+.nt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.nt-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 13px 36px 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fbfcfe;
+  color: var(--ink);
+  transition: border-color .14s ease, background .14s ease;
+}
+.nt-item:hover {
+  text-decoration: none;
+  border-color: var(--brand-line);
+  background: #f4f8ff;
+}
+.nt-tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: .66rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.nt-name {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.nt-why {
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.nt-arrow {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brand);
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .nt-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 640px) {
+  .next-tools { padding: 16px 14px 18px; border-radius: 16px; }
+  .nt-head { flex-direction: column; gap: 2px; margin-bottom: 12px; }
+  .nt-head h2 { font-size: .97rem; }
+  .nt-head .nt-sub { font-size: .8rem; }
+  .nt-item { padding: 12px 32px 12px 13px; }
+  .nt-name { font-size: .93rem; }
+  .nt-why { font-size: .8rem; }
+}
