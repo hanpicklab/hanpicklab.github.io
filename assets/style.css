@@ -1001,6 +1001,11 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
+/* 테스트 결과 화면처럼 본문 폭이 좁은 곳에서는 한 줄에 하나씩 */
+.next-tools.nt-narrow .nt-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
 .nt-item {
   position: relative;
   display: flex;
