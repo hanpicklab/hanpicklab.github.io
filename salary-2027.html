@@ -234,21 +234,14 @@
         <p class="small text-sub mt-8 mb-0" id="diffHint">같은 연봉·같은 부양가족 조건에서 요율만 2026년과 2027년으로 바꿔 비교한 값입니다.</p>
 
         <h2 class="mt-24" style="padding-top:16px;border-top:1px solid #e5e8ee">달라진 항목 (월)</h2>
-        <div class="table-scroll mt-8">
-          <table>
-            <caption class="sr-only">2026년과 2027년의 월 공제액 차이</caption>
-            <thead>
-              <tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">차이</th></tr>
-            </thead>
-            <tbody id="deltaBody">
-              <tr><td>국민연금</td><td>-</td><td>-</td><td>-</td></tr>
-              <tr><td>건강보험</td><td>-</td><td>-</td><td>-</td></tr>
-              <tr><td>장기요양</td><td>-</td><td>-</td><td>-</td></tr>
-              <tr><td>고용보험</td><td>-</td><td>-</td><td>-</td></tr>
-              <tr><td>소득세·지방세</td><td>-</td><td>-</td><td>-</td></tr>
-              <tr><td>월 공제 합계</td><td>-</td><td>-</td><td>-</td></tr>
-            </tbody>
-          </table>
+        <p class="small text-sub mt-8 mb-0">2026년 → 2027년, 괄호는 차이입니다.</p>
+        <div class="res-list mt-8" id="deltaList">
+          <div class="res-row"><span class="k">국민연금</span><span class="v">-</span></div>
+          <div class="res-row"><span class="k">건강보험</span><span class="v">-</span></div>
+          <div class="res-row"><span class="k">장기요양</span><span class="v">-</span></div>
+          <div class="res-row"><span class="k">고용보험</span><span class="v">-</span></div>
+          <div class="res-row"><span class="k">소득세·지방세</span><span class="v">-</span></div>
+          <div class="res-row total"><span class="k">월 공제 합계</span><span class="v">-</span></div>
         </div>
 
         <div class="note" id="salNote" hidden></div>
@@ -556,7 +549,7 @@
 </footer>
 
 <script src="/assets/common.js"></script>
-<script src="/assets/salary-2027-core.js?v=20261217c"></script>
-<script src="/assets/salary-2027.js?v=20261217c"></script>
+<script src="/assets/salary-2027-core.js?v=20261217d"></script>
+<script src="/assets/salary-2027.js?v=20261217d"></script>
 </body>
 </html>

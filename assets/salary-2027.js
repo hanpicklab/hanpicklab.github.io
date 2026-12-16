@@ -23,7 +23,7 @@
     diffMonth: C.$("#diffMonth"),
     diffYear: C.$("#diffYear"),
     diffHint: C.$("#diffHint"),
-    deltaBody: C.$("#deltaBody"),
+    deltaList: C.$("#deltaList"),
     salNote: C.$("#salNote"),
     npMonthly: C.$("#npMonthly"),
     hiMonthly: C.$("#hiMonthly"),
@@ -85,7 +85,7 @@
     all.forEach(function (el) { el.textContent = "-"; });
     out.diffMonth.className = "";
     out.diffYear.className = "";
-    out.deltaBody.innerHTML = "";
+    out.deltaList.innerHTML = "";
     out.salNote.hidden = false;
     out.salNote.className = "note warn";
     out.salNote.textContent = "연봉 또는 월급을 입력하면 2027년 실수령액이 계산됩니다.";
@@ -161,13 +161,14 @@
         ? Math.round(y26.netMonthly) - Math.round(y27.netMonthly)
         : r[2] - r[1];
       var s = signed(d);
-      html += "<tr" + (i === rows.length - 1 ? " style=\"font-weight:700\"" : "") + ">" +
-        "<td>" + r[0] + "</td>" +
-        "<td>" + won(r[1]) + "</td>" +
-        "<td>" + won(r[2]) + "</td>" +
-        "<td class=\"" + s.cls + "\">" + s.text + "</td></tr>";
+      html += "<div class=\"res-row" + (i === rows.length - 1 ? " total" : "") + "\">" +
+        "<span class=\"k\">" + r[0] + "</span>" +
+        "<span class=\"v\">" +
+          "<span style=\"color:#6b7280;font-weight:500\">" + won(r[1]) + " → </span>" +
+          won(r[2]) + " <span class=\"" + s.cls + "\">(" + s.text + ")</span>" +
+        "</span></div>";
     });
-    out.deltaBody.innerHTML = html;
+    out.deltaList.innerHTML = html;
 
     /* 2027년 4대보험 내역 */
     out.npMonthly.textContent = won(y27.np);
