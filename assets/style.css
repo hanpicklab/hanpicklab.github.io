@@ -1068,3 +1068,7 @@ tbody tr:nth-child(even) { background: #fbfcfe; }
   .nt-name { font-size: .93rem; }
   .nt-why { font-size: .8rem; }
 }
+
+/* ---------- 2027 월급 계산기: 증감 색상 (2026-12-17) ---------- */
+.num-bad { color: var(--bad); font-weight: 700; }
+.num-ok { color: var(--ok); font-weight: 700; }
