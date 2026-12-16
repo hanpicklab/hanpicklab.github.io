@@ -117,14 +117,16 @@
       children: kids,
       eiRate: eiRate
     }, "2027");
-    /* 연봉 8,148만 원 초과 여부 안내용: 2026년 고용보험 요율 그대로 계산한 값 */
-    var y27fallback = Engine.compute({
-      annualGross: annualGross,
-      nonTaxMonthly: nonTaxMonthly,
-      dependents: dep,
-      children: kids,
-      eiRate: 0.009
-    }, "2027");
+    /* 고용보험 요율 두 경우의 차이를 안내문에 쓰기 위한 값 */
+    var eiLow = Engine.compute({
+      annualGross: annualGross, nonTaxMonthly: nonTaxMonthly,
+      dependents: dep, children: kids, eiRate: 0.009
+    }, "2027").ei;
+    var eiHigh = Engine.compute({
+      annualGross: annualGross, nonTaxMonthly: nonTaxMonthly,
+      dependents: dep, children: kids, eiRate: 0.01
+    }, "2027").ei;
+    var eiGap = eiHigh - eiLow;
 
     var tax26m = Math.round(y26.determined / 12) + Math.round(y26.localAnnual / 12);
     var tax27m = Math.round(y27.determined / 12) + Math.round(y27.localAnnual / 12);
@@ -202,11 +204,11 @@
       notes.push("월급이 국민연금 기준소득월액 상한(659만 원)을 넘어 국민연금은 상한액 기준 329,500원으로 계산했습니다. 이 상한은 2026년 7월~2027년 6월 적용값입니다.");
     }
     if (eiRate > 0.0095) {
-      notes.push("고용보험 실업급여 2.0%(근로자 1.0%)는 2027년 1월 1일 시행을 목표로 한 시행령 개정안(2026.9.22. 입법예고)입니다. 2026년 12월 16일 기준 공포 전이므로, 공포되지 않으면 월 " +
-        C.num(Math.round(y27.ei - y27fallback.ei)) + "원 적게 빠집니다.");
+      notes.push("고용보험 실업급여 2.0%(근로자 1.0%)는 2027년 1월 1일 시행을 목표로 한 시행령 개정안(2026.9.22. 입법예고)입니다. 2026년 12월 16일 기준 공포 전이므로, 공포되지 않으면 이 항목이 월 " +
+        C.num(Math.round(eiGap)) + "원 적게 빠집니다.");
     } else {
-      notes.push("고용보험은 현행 법령(실업급여 1.8%·근로자 0.9%)이 유지된다고 보고 계산했습니다. 시행령이 공포되면 월 " +
-        C.num(Math.round(y27.ei - y27fallback.ei)) + "원 더 빠집니다.");
+      notes.push("고용보험은 현행 법령(실업급여 1.8%·근로자 0.9%)이 유지된다고 보고 계산했습니다. 시행령이 공포되면 이 항목이 월 " +
+        C.num(Math.round(eiGap)) + "원 더 빠집니다.");
     }
     if (kids > 0) {
       notes.push("자녀세액공제는 8세 이상 자녀 기준입니다. 8세 미만 자녀가 포함되면 실제 공제는 더 적습니다.");
