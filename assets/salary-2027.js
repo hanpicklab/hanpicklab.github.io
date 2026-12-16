@@ -135,8 +135,11 @@
 
     out.net2026.textContent = won(y26.netMonthly);
     out.net2027Again.textContent = won(y27.netMonthly);
-    setSigned(out.diffMonth, y27.netMonthly - y26.netMonthly);
-    setSigned(out.diffYear, y27.netAnnual - y26.netAnnual);
+    /* 화면에 보이는 두 금액의 차이와 같아지도록 반올림한 값끼리 뺀다 */
+    var netDiffMonth = Math.round(y27.netMonthly) - Math.round(y26.netMonthly);
+    var netDiffYear = Math.round(y27.netAnnual) - Math.round(y26.netAnnual);
+    setSigned(out.diffMonth, netDiffMonth);
+    setSigned(out.diffYear, netDiffYear);
     out.diffHint.textContent = "같은 연봉·같은 부양가족 조건에서 요율만 2026년과 2027년으로 바꿔 비교한 값입니다. 고용보험은 " +
       (eiRate > 0.0095 ? "2027년 2.0% 인상안" : "현행 1.8% 유지") + " 기준입니다.";
 
@@ -151,7 +154,10 @@
     ];
     var html = "";
     rows.forEach(function (r, i) {
-      var d = r[2] - r[1];
+      /* 마지막 합계 행은 실수령액 차이와 부호가 반대이므로 그 값으로 맞춘다 */
+      var d = (i === rows.length - 1)
+        ? Math.round(y26.netMonthly) - Math.round(y27.netMonthly)
+        : r[2] - r[1];
       var s = signed(d);
       html += "<tr" + (i === rows.length - 1 ? " style=\"font-weight:700\"" : "") + ">" +
         "<td>" + r[0] + "</td>" +
@@ -188,7 +194,7 @@
     var notes = [];
     notes.push("2027년에는 4대보험이 월 " + C.num(Math.round(y27.insMonthly - y26.insMonthly)) +
       "원 늘고 소득세·지방세가 " + C.num(Math.round(tax26m - tax27m)) +
-      "원 줄어, 월 실수령액은 " + C.num(Math.abs(Math.round(y27.netMonthly - y26.netMonthly))) + "원 적습니다.");
+      "원 줄어, 월 실수령액은 " + C.num(Math.abs(netDiffMonth)) + "원 적습니다.");
     if (nonTaxMonthly > 0) {
       notes.push("월 비과세액 " + won(nonTaxMonthly) + "은 소득세와 4대보험료 부과 대상에서 뺐습니다. 식대 비과세 한도는 2027년에도 월 20만 원입니다.");
     }
