@@ -97,7 +97,8 @@
     var nonTaxMonthly = Math.max(0, C.parse(nonTaxable.value));
     var dep = Math.max(1, C.parse(dependents.value) || 1);
     var kids = Math.max(0, C.parse(children.value) || 0);
-    var eiRate = C.parse(eiBase.value) / 100;
+    /* 선택값은 실업급여 총요율(1.8·2.0%)이므로 근로자 몫은 절반 */
+    var eiRate = C.parse(eiBase.value) / 200;
 
     if (annualGross <= 0) { clearAll(); return; }
 
@@ -262,7 +263,7 @@
         nonTaxMonthly: C.parse(nonTaxable.value),
         dependents: C.parse(dependents.value) || 1,
         children: C.parse(children.value) || 0,
-        eiRate: C.parse(eiBase.value) / 100
+        eiRate: C.parse(eiBase.value) / 200
       }, "2027").determined / 12)) + ")",
       this
     );
