@@ -411,6 +411,14 @@ footer{margin-top:110px;background:#2B1C13;color:#F4E4D4;padding:46px 24px 40px}
   .chart{display:none}
 }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XBVR44MC34"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XBVR44MC34');
+</script>
 </head>
 <body>
 
@@ -452,7 +460,7 @@ footer{margin-top:110px;background:#2B1C13;color:#F4E4D4;padding:46px 24px 40px}
 <main id="top">
   <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">Early access · $4.99 once · Windows 10/11</span></div>
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">Coming soon · Waitlist open · $4.99 early-bird · Windows 10/11</span></div>
     <h1><span data-i18n="hero.h1a">A tiny buddy that lives in the</span> <span class="hl" data-i18n="hero.h1b">corner of your screen.</span></h1>
     <p class="lead" data-i18n="hero.sub">Pomkin sits beside your work, runs your 25/5 focus timer, nudges you to stretch and sip water — and does a happy little dance every time you finish a task.</p>
     <div class="cta-row">
@@ -464,6 +472,7 @@ footer{margin-top:110px;background:#2B1C13;color:#F4E4D4;padding:46px 24px 40px}
       <li><span class="tick">✓</span><span data-i18n="hero.t2">No cloud · 100% offline</span></li>
       <li><span class="tick">✓</span><span data-i18n="hero.t3">No subscription</span></li>
       <li><span class="tick">✓</span><span data-i18n="hero.t4">Windows 10 / 11</span></li>
+      <li><span class="tick">✓</span><span data-i18n="hero.t5">No admin rights</span></li>
     </ul>
   </section>
 
@@ -562,7 +571,7 @@ footer{margin-top:110px;background:#2B1C13;color:#F4E4D4;padding:46px 24px 40px}
           <div class="ec-name">Pomkin</div>
           <div class="ec-tag" data-i18n="end.tag">A tiny focus buddy in the corner of your screen</div>
           <div class="ec-price">$4.99 · <span data-i18n="end.once">yours forever</span></div>
-          <div class="ec-tag" style="margin-top:8px;color:#fff;opacity:.85" data-i18n="end.cta">Early access · link in bio</div>
+          <div class="ec-tag" style="margin-top:8px;color:#fff;opacity:.85" data-i18n="end.cta">Waitlist open ↓</div>
         </div>
       </div>
     </div>
@@ -680,9 +689,11 @@ footer{margin-top:110px;background:#2B1C13;color:#F4E4D4;padding:46px 24px 40px}
           <li><span class="tick">✓</span><span data-i18n="price.f2">All four moods + every 1.x update</span></li>
           <li><span class="tick">✓</span><span data-i18n="price.f3">One license for your own devices</span></li>
           <li><span class="tick">✓</span><span data-i18n="price.f4">30-day "make me smile" refund</span></li>
+          <li><span class="tick">✓</span><span data-i18n="price.f5">Single .exe · no admin rights · portable option</span></li>
         </ul>
-        <button type="button" class="btn btn-primary btn-block js-reserve" data-i18n="price.btn">Reserve my $4.99 copy →</button>
-        <p class="price-note" data-i18n="price.note">Card, PayPal and Apple Pay via Gumroad. Waitlist members get the $4.99 price first — it goes to $9.99 at launch.</p>
+        <button type="button" class="btn btn-primary btn-block js-reserve" data-i18n="price.btn">Join $4.99 early-bird waitlist →</button>
+        <p class="price-note" data-i18n="price.nopay" style="margin-top:10px;margin-bottom:0;font-weight:700;color:var(--ink2)">No payment today — notify me at launch</p>
+        <p class="price-note" data-i18n="price.note">At launch: card, PayPal and Apple Pay via Gumroad. Waitlist members get the $4.99 price first — it goes to $9.99 at launch.</p>
       </div>
     </div>
   </section>
@@ -743,8 +754,12 @@ footer{margin-top:110px;background:#2B1C13;color:#F4E4D4;padding:46px 24px 40px}
         <details><summary data-i18n="faq.q2">How is this different from other desktop pets?</summary><p data-i18n="faq.a2">Most cute desktop pets are Mac-first, made for coders, or turn into a gamified XP grind. Pomkin is Windows-first, floats above any app (yes, Excel too), and keeps just one calm loop: focus, stretch, celebrate. No XP, no streaks, no guilt.</p></details>
         <details><summary data-i18n="faq.q3">What can Pomkin see on my computer?</summary><p data-i18n="faq.a3">That a key was pressed — nothing else. Pomkin never records what you type, never takes screenshots, and never connects to the internet. There is no account and no server.</p></details>
         <details><summary data-i18n="faq.q4">Windows or Mac?</summary><p data-i18n="faq.a4">Windows 10 and 11 at launch (most offices run Windows). A Mac version is on the list — join the waitlist and tell us if you need one.</p></details>
+        <details><summary data-i18n="faq.q8">How is Pomkin installed on Windows?</summary><p data-i18n="faq.a8">One small single .exe — download it, double-click, and Pomkin appears in the corner of your screen. There's also a no-install portable option. No administrator rights are needed, and it runs on Windows 10 and 11.</p></details>
+        <details><summary data-i18n="faq.q9">Windows SmartScreen might warn me — is that normal?</summary><p data-i18n="faq.a9">Yes. Pomkin is a new indie app and isn't code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Click "More info" → "Run anyway". At launch we'll publish a VirusTotal scan report link on this page so you can check the file yourself.</p></details>
+        <details><summary data-i18n="faq.q10">Can I use it on my company PC?</summary><p data-i18n="faq.a10">It needs no admin rights, no account and no internet connection, so it usually runs fine on work PCs. Every company's policy is different, though — if your workplace restricts programs on company PCs, please check with your IT team first.</p></details>
         <details><summary data-i18n="faq.q5">Does it work with Claude Code, Cursor or ChatGPT?</summary><p data-i18n="faq.a5">Yes. Pomkin floats above every app. When your AI agent finishes a job, press Pomkin's check (or the global hotkey) and get your confetti.</p></details>
         <details><summary data-i18n="faq.q6">Is it a subscription?</summary><p data-i18n="faq.a6">No. $4.99 once, yours forever. The early-bird price is for waitlist members; the regular price at launch is $9.99.</p></details>
+        <details><summary data-i18n="faq.q11">When will it launch?</summary><p data-i18n="faq.a11">We're running a 7-day waitlist check right now. If enough people are interested, Pomkin launches within 1–2 weeks. Waitlist members get the launch email — and the $4.99 early-bird price — first.</p></details>
         <details><summary data-i18n="faq.q7">What if I don't like it?</summary><p data-i18n="faq.a7">Reply to your Gumroad receipt within 30 days and you'll get your money back. No form, no interrogation.</p></details>
       </div>
     </div>
@@ -797,6 +812,7 @@ const qs = new URLSearchParams(location.search);
 const SOURCE = qs.get("ref") || qs.get("utm_source") || (document.referrer ? (()=>{try{return new URL(document.referrer).hostname}catch(_){return "referral"}})() : "direct");
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function track(name, params){ try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(_){} }
 
 /* ---------------------------------------------------------------------
    Pomkin character (inline SVG, shared by the stage + thumbnails)
@@ -886,17 +902,17 @@ const I18N = {
   en: {
     "doc.title": "Pomkin — a tiny focus buddy in the corner of your screen",
     "nav.demo": "Live demo", "nav.how": "How it works", "nav.features": "Features", "nav.pricing": "Pricing", "nav.faq": "FAQ", "nav.cta": "Join waitlist",
-    "hero.badge": "Early access · $4.99 once · Windows 10/11",
+    "hero.badge": "Coming soon · Waitlist open · $4.99 early-bird · Windows 10/11",
     "hero.h1a": "A tiny buddy that lives in the",
     "hero.h1b": "corner of your screen.",
     "hero.sub": "Pomkin sits beside your work, runs your 25/5 focus timer, nudges you to stretch and sip water — and does a happy little dance every time you finish a task.",
     "hero.cta1": "Join the waitlist — $4.99 early bird",
     "hero.cta2": "Try the live demo ↓",
-    "hero.t1": "No account", "hero.t2": "No cloud · 100% offline", "hero.t3": "No subscription", "hero.t4": "Windows 10 / 11",
+    "hero.t1": "No account", "hero.t2": "No cloud · 100% offline", "hero.t3": "No subscription", "hero.t4": "Windows 10 / 11", "hero.t5": "No admin rights",
     "chip.idle": "Idle", "chip.focus": "Focus 25:00", "chip.break": "Stretch break", "chip.done": "Task done!",
     "demo.auto": "▶ Play 15-second demo",
     "demo.hint": "Tip: type in the terminal — Pomkin taps along. Click Pomkin to say hi.",
-    "end.tag": "A tiny focus buddy in the corner of your screen", "end.once": "yours forever", "end.cta": "Early access · link in bio",
+    "end.tag": "A tiny focus buddy in the corner of your screen", "end.once": "yours forever", "end.cta": "Waitlist open ↓",
     "loop.kicker": "How it works", "loop.title": "One tiny loop, all day long.",
     "loop.sub": "No XP bars. No streaks. No guilt. Just a little friend who helps you work in kind, human-sized blocks.",
     "loop.1.t": "Focus", "loop.1.d": "One tap starts a 25-minute focus block. The ring around Pomkin counts down, and Pomkin bounces along as you type.",
@@ -921,9 +937,10 @@ const I18N = {
     "who.w4.t": "Remote & freelance", "who.w4.d": "Nobody around to say \"you did it\"? Pomkin is a small, cheerful witness to your workday.",
     "price.kicker": "Pricing", "price.title": "One tiny price. Yours forever.", "price.sub": "No subscription. No \"pro\" plan. Pay once on Gumroad and keep Pomkin.",
     "price.ribbon": "Early bird price", "price.unit": "one-time · lifetime license",
-    "price.f1": "Windows 10 / 11 desktop app", "price.f2": "All four moods + every 1.x update", "price.f3": "One license for your own devices", "price.f4": "30-day \"make me smile\" refund",
-    "price.btn": "Reserve my $4.99 copy →",
-    "price.note": "Card, PayPal and Apple Pay via Gumroad. Waitlist members get the $4.99 price first — it goes to $9.99 at launch.",
+    "price.f1": "Windows 10 / 11 desktop app", "price.f2": "All four moods + every 1.x update", "price.f3": "One license for your own devices", "price.f4": "30-day \"make me smile\" refund", "price.f5": "Single .exe · no admin rights · portable option",
+    "price.btn": "Join $4.99 early-bird waitlist →",
+    "price.nopay": "No payment today — notify me at launch",
+    "price.note": "At launch: card, PayPal and Apple Pay via Gumroad. Waitlist members get the $4.99 price first — it goes to $9.99 at launch.",
     "wl.title": "Be first when Pomkin hatches.",
     "wl.sub": "Drop your email and you'll get the download link the day it's ready — plus the $4.99 early-bird price before it goes to $9.99. One email at launch. No spam, ever.",
     "wl.emailLabel": "Email address", "wl.emailPh": "you@example.com",
@@ -942,6 +959,10 @@ const I18N = {
     "faq.q4": "Windows or Mac?", "faq.a4": "Windows 10 and 11 at launch (most offices run Windows). A Mac version is on the list — join the waitlist and tell us if you need one.",
     "faq.q5": "Does it work with Claude Code, Cursor or ChatGPT?", "faq.a5": "Yes. Pomkin floats above every app. When your AI agent finishes a job, press Pomkin's check (or the global hotkey) and get your confetti.",
     "faq.q6": "Is it a subscription?", "faq.a6": "No. $4.99 once, yours forever. The early-bird price is for waitlist members; the regular price at launch is $9.99.",
+    "faq.q8": "How is Pomkin installed on Windows?", "faq.a8": "One small single .exe — download it, double-click, and Pomkin appears in the corner of your screen. There's also a no-install portable option. No administrator rights are needed, and it runs on Windows 10 and 11.",
+    "faq.q9": "Windows SmartScreen might warn me — is that normal?", "faq.a9": "Yes. Pomkin is a new indie app and isn't code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click \"More info\" → \"Run anyway\". At launch we'll publish a VirusTotal scan report link on this page so you can check the file yourself.",
+    "faq.q10": "Can I use it on my company PC?", "faq.a10": "It needs no admin rights, no account and no internet connection, so it usually runs fine on work PCs. Every company's policy is different, though — if your workplace restricts programs on company PCs, please check with your IT team first.",
+    "faq.q11": "When will it launch?", "faq.a11": "We're running a 7-day waitlist check right now. If enough people are interested, Pomkin launches within 1–2 weeks. Waitlist members get the launch email — and the $4.99 early-bird price — first.",
     "faq.q7": "What if I don't like it?", "faq.a7": "Reply to your Gumroad receipt within 30 days and you'll get your money back. No form, no interrogation.",
     "foot.tag": "A tiny desk buddy that keeps you company while you work.", "foot.shop": "Gumroad shop",
     "foot.copy": "© 2026 Pomkin · made with 🧡 by Hanpick Lab", "foot.build": "Live preview build v0.1 — concept landing page, not the final app."
@@ -949,17 +970,17 @@ const I18N = {
   ko: {
     "doc.title": "폼킨(Pomkin) — 화면 구석의 작은 집중 친구",
     "nav.demo": "라이브 데모", "nav.how": "사용법", "nav.features": "기능", "nav.pricing": "가격", "nav.faq": "자주 묻는 질문", "nav.cta": "대기명단 신청",
-    "hero.badge": "얼리 액세스 · $4.99 한 번 결제 · Windows 10/11",
+    "hero.badge": "출시 예정 · 대기명단 모집 중 · $4.99 얼리버드 · Windows 10/11",
     "hero.h1a": "화면 구석에 사는,",
     "hero.h1b": "작은 집중 친구.",
     "hero.sub": "폼킨은 작업 화면 옆에 앉아 25분 집중·5분 휴식 타이머를 굴려주고, 스트레칭과 물 마시기를 잊지 않게 해줘요. 일을 하나 끝내면 작은 축하 파티도 열어주고요.",
     "hero.cta1": "대기명단 신청 — $4.99 얼리버드",
     "hero.cta2": "라이브 데모 해보기 ↓",
-    "hero.t1": "계정 없음", "hero.t2": "서버 없음 · 100% 오프라인", "hero.t3": "구독 없음", "hero.t4": "Windows 10 / 11",
+    "hero.t1": "계정 없음", "hero.t2": "서버 없음 · 100% 오프라인", "hero.t3": "구독 없음", "hero.t4": "Windows 10 / 11", "hero.t5": "관리자 권한 불필요",
     "chip.idle": "대기", "chip.focus": "집중 25:00", "chip.break": "스트레칭", "chip.done": "작업 완료!",
     "demo.auto": "▶ 15초 자동 데모 재생",
     "demo.hint": "팁: 터미널에 타이핑하면 폼킨이 같이 통통 뛰어요. 폼킨을 클릭하면 인사해요.",
-    "end.tag": "화면 구석의 작은 집중 친구", "end.once": "평생 소장", "end.cta": "얼리 액세스 · 프로필 링크",
+    "end.tag": "화면 구석의 작은 집중 친구", "end.once": "평생 소장", "end.cta": "대기명단 신청 ↓",
     "loop.kicker": "사용법", "loop.title": "하루 종일, 작은 반복 하나.",
     "loop.sub": "경험치도, 연속 기록도, 죄책감도 없어요. 사람 크기에 맞는 작업 블록만 조용히 챙겨주는 친구입니다.",
     "loop.1.t": "집중", "loop.1.d": "한 번 누르면 25분 집중이 시작돼요. 폼킨을 감싼 링이 남은 시간을 보여주고, 타이핑할 때마다 폼킨이 통통 뛰어요.",
@@ -984,9 +1005,10 @@ const I18N = {
     "who.w4.t": "재택·프리랜서", "who.w4.d": "수고했다고 말해줄 사람이 없다고요? 폼킨이 작업실의 다정한 목격자가 되어줄게요.",
     "price.kicker": "가격", "price.title": "작은 가격 하나. 평생 소장.", "price.sub": "구독도, '프로' 요금제도 없어요. Gumroad에서 한 번 결제하고 폼킨을 계속 쓰세요.",
     "price.ribbon": "얼리버드 가격", "price.unit": "1회 결제 · 평생 라이선스",
-    "price.f1": "Windows 10 / 11 데스크톱 앱", "price.f2": "네 가지 표정 + 모든 1.x 업데이트", "price.f3": "내 기기에서 쓸 수 있는 라이선스 1개", "price.f4": "30일 '웃게 해주기' 환불 보장",
-    "price.btn": "$4.99로 미리 예약하기 →",
-    "price.note": "Gumroad에서 카드·PayPal·Apple Pay 결제. 대기명단 신청자에게 먼저 $4.99가 적용되고, 출시 후 정가는 $9.99예요.",
+    "price.f1": "Windows 10 / 11 데스크톱 앱", "price.f2": "네 가지 표정 + 모든 1.x 업데이트", "price.f3": "내 기기에서 쓸 수 있는 라이선스 1개", "price.f4": "30일 '웃게 해주기' 환불 보장", "price.f5": "단일 .exe · 관리자 권한 불필요 · 포터블 옵션",
+    "price.btn": "$4.99 얼리버드 대기명단 신청 →",
+    "price.nopay": "지금 결제 없음 · 출시 시 알림",
+    "price.note": "출시 시 Gumroad에서 카드·PayPal·Apple Pay로 결제. 대기명단 신청자에게 먼저 $4.99가 적용되고, 출시 후 정가는 $9.99예요.",
     "wl.title": "폼킨이 알을 깨는 날, 가장 먼저.",
     "wl.sub": "이메일을 남겨주시면 준비되는 날 다운로드 링크를 보내드려요. 정가 $9.99 전에 $4.99 얼리버드 가격으로. 출시 알림 한 통만, 스팸은 없어요.",
     "wl.emailLabel": "이메일 주소", "wl.emailPh": "you@example.com",
@@ -1005,6 +1027,10 @@ const I18N = {
     "faq.q4": "윈도우만 있나요? 맥은요?", "faq.a4": "출시 시점에는 Windows 10·11(대부분의 회사 PC)이 먼저예요. 맥 버전도 목록에 있으니, 대기명단 신청할 때 '맥 필요해요'라고 알려주세요.",
     "faq.q5": "Claude Code, 커서, 챗GPT랑 같이 쓸 수 있나요?", "faq.a5": "네. 폼킨은 모든 앱 위에 떠요. AI 에이전트가 작업을 끝내면 폼킨의 체크 버튼(또는 전역 단축키)을 누르고 색종이를 받으세요.",
     "faq.q6": "구독인가요?", "faq.a6": "아니요. $4.99 한 번 결제, 평생 소장이에요. 얼리버드 가격은 대기명단 신청자용이고, 출시 후 정가는 $9.99예요.",
+    "faq.q8": "Windows에는 어떻게 설치하나요?", "faq.a8": "작은 .exe 파일 하나만 받아서 더블클릭하면 화면 구석에 폼킨이 나타나요. 설치 없이 쓰는 포터블 옵션도 있어요. 관리자 권한은 필요 없고 Windows 10·11에서 동작해요.",
+    "faq.q9": "Windows SmartScreen 경고가 뜨는 게 정상인가요?", "faq.a9": "네. 아직 코드 서명이 없는 신규 독립 앱이라 Windows SmartScreen이 'Windows에서 PC를 보호했습니다' 알림을 띄울 수 있어요. '추가 정보' → '실행'을 고르시면 돼요. 출시할 때 이 페이지에 VirusTotal 검사 결과 링크를 함께 공개해서 직접 확인하실 수 있게 해둘게요.",
+    "faq.q10": "회사 PC에서도 쓸 수 있나요?", "faq.a10": "관리자 권한도, 계정도, 인터넷 연결도 필요 없어서 회사 PC에서도 대체로 잘 돌아가요. 다만 회사마다 정책이 다르니, 회사 PC에 프로그램 설치·실행이 제한돼 있다면 IT 담당자에게 먼저 확인해보세요.",
+    "faq.q11": "언제 출시되나요?", "faq.a11": "지금 7일 동안 대기명단으로 수요를 확인하고 있어요. 충분한 신청이 모이면 1~2주 안에 출시할 계획이에요. 대기명단에 올라가 계시면 출시 메일과 $4.99 얼리버드 가격을 가장 먼저 받으세요.",
     "faq.q7": "마음에 안 들면요?", "faq.a7": "Gumroad 영수증에 30일 안에 답장만 보내주시면 환불해드려요. 서식도, 캐묻는 질문도 없어요.",
     "foot.tag": "일하는 동안 곁을 지켜주는 작은 책상 친구.", "foot.shop": "Gumroad 상점",
     "foot.copy": "© 2026 Pomkin · Hanpick Lab이 🧡 담아 만들었어요", "foot.build": "라이브 프리뷰 v0.1 — 최종 앱이 아닌 콘셉트 랜딩 페이지입니다."
@@ -1374,7 +1400,7 @@ desk.addEventListener("pointerleave", ()=>{ pom.style.setProperty("--lx","0px");
    --------------------------------------------------------------------- */
 chips.forEach(c=>c.addEventListener("click", ()=>{ cancelAuto(); applyMode(c.dataset.state); }));
 tabs.forEach(t=>t.addEventListener("click", ()=>switchTab(t.dataset.tab)));
-document.getElementById("autoDemo").addEventListener("click", startAuto);
+document.getElementById("autoDemo").addEventListener("click", ()=>{ track("demo_play", { lang: LANG, source: SOURCE, trigger: "button" }); startAuto(); });
 
 function tickClock(){
   const el = document.getElementById("trayClock"); if(!el) return;
@@ -1389,15 +1415,24 @@ window.addEventListener("resize", ()=>{ parts = []; if(raf){ cancelAnimationFram
 function resetWaitlist(){
   wlForm.hidden = false; wlSuccess.hidden = true; wlErr.hidden = true;
 }
+function shareUrl(){
+  const u = new URL(location.href);
+  const p = new URLSearchParams();
+  p.set("ref", "share");
+  p.set("lang", LANG);
+  u.search = "?" + p.toString();
+  u.hash = "";
+  return u.toString();
+}
 function refreshShare(){
-  const url = location.href.split("?")[0];
+  const url = shareUrl();
   const a = document.getElementById("shareX");
   if(a) a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(DYN[LANG].shareText) + "&url=" + encodeURIComponent(url);
 }
 document.getElementById("wlAgain").addEventListener("click", ()=>{ resetWaitlist(); wlEmail.value=""; wlEmail.focus(); });
 document.getElementById("copyLink").addEventListener("click", async ()=>{
   const btn = document.getElementById("copyLink");
-  try{ await navigator.clipboard.writeText(location.href.split("?")[0]); btn.textContent = DYN[LANG].copied; }catch(_){ btn.textContent = "Copy failed"; }
+  try{ await navigator.clipboard.writeText(shareUrl()); btn.textContent = DYN[LANG].copied; }catch(_){ btn.textContent = "Copy failed"; }
   setTimeout(()=>{ btn.textContent = LANG === "ko" ? "링크 복사" : "Copy link"; }, 1800);
 });
 
@@ -1435,6 +1470,7 @@ wlForm.addEventListener("submit", async (e)=>{
       noteKey = null;
     }
   }catch(err2){ noteKey = "wl.sendFail"; }
+  if(noteKey !== "wl.sendFail") track("waitlist_submit", { lang: LANG, intent: entry.intent, source: SOURCE, method: CONFIG.WAITLIST_MODE });
 
   wlSuccessEmail.textContent = email;
   wlNote.textContent = noteKey ? (I18N[LANG][noteKey] || "") : "";
