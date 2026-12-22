@@ -1729,6 +1729,14 @@ window.SAJU_CONFIG = {"GUMROAD_URL": "https://picklabhan.gumroad.com/l/saju-2027
     $('modalClose').addEventListener('click', closeModal);
     $('modal').addEventListener('click', function (ev) { if (ev.target === $('modal')) closeModal(); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+    // 상단(정적) 구매 버튼도 결과 카드의 구매 버튼과 동일하게 연결
+    var staticBuy = $('buyBtnStatic');
+    if (staticBuy) staticBuy.addEventListener('click', buyOrModal);
+  }
+
+  function buyOrModal() {
+    if (CONFIG.GUMROAD_URL) { window.open(CONFIG.GUMROAD_URL, '_blank', 'noopener'); }
+    else { openModal(); }
   }
 
   function openModal() { $('modal').classList.add('is-open'); }
@@ -1886,10 +1894,7 @@ window.SAJU_CONFIG = {"GUMROAD_URL": "https://picklabhan.gumroad.com/l/saju-2027
 
     // 이벤트
     $('lockBtn').addEventListener('click', function () { $('upsell').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    $('buyBtn').addEventListener('click', function () {
-      if (CONFIG.GUMROAD_URL) { window.open(CONFIG.GUMROAD_URL, '_blank', 'noopener'); }
-      else { openModal(); }
-    });
+    $('buyBtn').addEventListener('click', buyOrModal);
     $('saveCardBtn').addEventListener('click', saveCard);
     $('copyLinkBtn').addEventListener('click', copyLink);
   }
