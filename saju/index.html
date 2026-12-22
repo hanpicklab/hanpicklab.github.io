@@ -1283,7 +1283,8 @@ window.SAJU_CONFIG = {"GUMROAD_URL": "", "GUMROAD_STORE_URL": "https://picklabha
       self: '같은 고민이 반복되지 않게',
       same: '같은 기운이 겹치는 달'
     }[picked.type] || '';
-    return posNames[picked.pos] + ' ' + br + '와 ' + nm.name + '(' + nm.hanja + ') — ' + tailKo;
+    var particle = ('축인진신술'.indexOf(br) >= 0) ? '과' : '와';
+    return posNames[picked.pos] + ' ' + br + particle + ' ' + nm.name + '(' + nm.hanja + ') — ' + tailKo;
   }
 
   /* ═══════════════════ 보고서 빌더 ═══════════════════ */
