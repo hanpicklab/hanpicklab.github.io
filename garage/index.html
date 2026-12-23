@@ -765,7 +765,11 @@
     }
   }
 
-  function loadFrame(videoId, startSec, autoplay){
+  /* ---------- YouTube IFrame Player API (기본) + embed/{id}?start= 폴백 ---------- */
+  var yt = { apiReady:false, apiLoading:false, apiCbs:[], player:null, ready:false, fallback:false,
+             currentVideoId:null, apiTimer:null, lastSeek:null };
+
+  function loadSrcFrame(videoId, startSec, autoplay){
     var wrap = $('frameWrap');
     var q = 'rel=0&playsinline=1&enablejsapi=1';
     if (startSec != null) q = 'start=' + startSec + '&autoplay=' + (autoplay ? 1 : 0) + '&' + q;
@@ -778,13 +782,131 @@
     ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     ifr.dataset.videoId = videoId;
     ifr.dataset.start = (startSec == null ? '' : String(startSec));
+    ifr.dataset.mode = 'src';
     wrap.innerHTML = '';
     wrap.appendChild(ifr);
-    if (startSec != null){
-      $('seekStatus').textContent = '▶ ' + fmt(startSec) + ' 장면으로 이동했어요';
-    } else {
-      $('seekStatus').textContent = '';
+    setSeekStatus(startSec);
+  }
+
+  function setSeekStatus(sec){
+    $('seekStatus').textContent = (sec == null ? '' : '▶ ' + fmt(sec) + ' 장면으로 이동했어요');
+  }
+
+  function getPlayerFrame(){
+    if (yt.ready && yt.player && yt.player.getIframe){ try { var f = yt.player.getIframe(); if (f) return f; } catch(e){} }
+    return $('ytFrame');
+  }
+
+  function updatePlayerDataset(videoId, start, mode){
+    var f = getPlayerFrame(); if (!f) return;
+    f.dataset.videoId = videoId;
+    f.dataset.start = (start == null ? '' : String(start));
+    f.dataset.mode = mode || '';
+  }
+
+  function loadApi(cb){
+    if (window.YT && window.YT.Player){ yt.apiReady = true; cb(); return; }
+    yt.apiCbs.push(cb);
+    if (yt.apiLoading) return;
+    yt.apiLoading = true;
+    window.onYouTubeIframeAPIReady = function(){
+      yt.apiReady = true;
+      var cbs = yt.apiCbs; yt.apiCbs = [];
+      cbs.forEach(function(fn){ try { fn(); } catch(e){} });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  function onPlayerReady(){
+    if (yt.fallback) return;
+    yt.ready = true;
+    if (yt.apiTimer){ clearTimeout(yt.apiTimer); yt.apiTimer = null; }
+    var f = null;
+    try { f = yt.player.getIframe(); } catch(e){}
+    if (f){
+      f.id = 'ytFrame'; f.className = 'yt-frame';
+      f.title = '유튜브 영상: ' + (VIDEOS[state.videoKey] ? VIDEOS[state.videoKey].title : '');
     }
+    var curId = VIDEOS[state.videoKey].id;
+    if (yt.currentVideoId !== curId){ try { yt.player.cueVideoById({ videoId: curId }); yt.currentVideoId = curId; } catch(e){} }
+    updatePlayerDataset(curId, '', 'api');
+  }
+
+  function onPlayerError(e){
+    var code = 0;
+    try { code = e && e.data; } catch(err){}
+    $('seekStatus').textContent = '이 영상은 여기서 재생할 수 없어요 — “YouTube에서 보기”를 눌러 주세요. (오류 ' + code + ')';
+  }
+
+  function initPlayer(vk){
+    var v = VIDEOS[vk];
+    yt.currentVideoId = v.id;
+    setSeekStatus(null);
+    if (yt.fallback){ loadSrcFrame(v.id, null, false); return; }
+    if (yt.ready && yt.player){
+      try {
+        yt.player.cueVideoById({ videoId: v.id });
+        updatePlayerDataset(v.id, '', 'api');
+        return;
+      } catch(e){ /* rebuild below */ }
+    }
+    var wrap = $('frameWrap');
+    wrap.innerHTML = '<div id="ytHost" class="yt-frame"></div>';
+    loadApi(function(){
+      if (yt.fallback) return;
+      if (yt.ready && yt.player){
+        try { yt.player.cueVideoById({ videoId: VIDEOS[state.videoKey].id }); } catch(e){}
+        return;
+      }
+      try {
+        yt.player = new YT.Player('ytHost', {
+          width: '100%', height: '100%',
+          videoId: VIDEOS[state.videoKey].id,
+          playerVars: { rel: 0, playsinline: 1, enablejsapi: 1 },
+          events: { onReady: onPlayerReady, onError: onPlayerError }
+        });
+      } catch(e){
+        yt.fallback = true;
+        loadSrcFrame(VIDEOS[state.videoKey].id, null, false);
+      }
+    });
+    if (yt.apiTimer) clearTimeout(yt.apiTimer);
+    yt.apiTimer = setTimeout(function(){
+      if (yt.ready || yt.fallback) return;
+      yt.fallback = true;
+      try { if (yt.player && yt.player.destroy) yt.player.destroy(); } catch(e){}
+      yt.player = null;
+      loadSrcFrame(VIDEOS[state.videoKey].id, null, false);
+    }, 6000);
+  }
+
+  function seekTo(sec){
+    var v = VIDEOS[state.videoKey];
+    if (yt.ready && yt.player){
+      try {
+        if (yt.currentVideoId !== v.id){
+          yt.player.loadVideoById({ videoId: v.id, startSeconds: sec });
+          yt.currentVideoId = v.id;
+        } else {
+          yt.player.seekTo(sec, true);
+          yt.player.playVideo();
+        }
+        yt.lastSeek = { videoId: v.id, sec: sec, at: Date.now() };
+        updatePlayerDataset(v.id, sec, 'api');
+        setSeekStatus(sec);
+        return;
+      } catch(e){ /* fall through to src fallback */ }
+    }
+    loadSrcFrame(v.id, sec, true);
+    yt.lastSeek = { videoId: v.id, sec: sec, at: Date.now() };
+    setSeekStatus(sec);
+  }
+
+  function pausePlayer(){
+    if (yt.ready && yt.player){ try { yt.player.pauseVideo(); } catch(e){} }
   }
 
   function renderSteps(){
@@ -868,13 +990,6 @@
     }
   }
 
-  function seekTo(sec){
-    var v = VIDEOS[state.videoKey];
-    loadFrame(v.id, sec, true);
-    var el = $('ytFrame');
-    if (el){ el.dataset.start = String(sec); el.dataset.videoId = v.id; }
-  }
-
   function toggleDone(){
     var g = state.guide, n = state.step + 1;
     LS.set('gd2.done.' + g + '.' + n, isDone(g, n) ? '0' : '1');
@@ -903,7 +1018,7 @@
     document.title = GUIDES[g].title + ' · 차고닥터 v2';
     updateGuideHeader();
     renderPlayer(state.videoKey);
-    loadFrame(VIDEOS[state.videoKey].id, null, false);
+    initPlayer(state.videoKey);
     renderSteps();
     renderDetail();
     renderPoints();
@@ -913,6 +1028,7 @@
 
   function showHome(){
     state.guide = null;
+    pausePlayer();
     $('guide').hidden = true;
     $('home').hidden = false;
     document.title = TITLE_DEFAULT;
@@ -940,7 +1056,7 @@
     if (state.guide){
       state.videoKey = primaryVideo(state.guide, state.car);
       renderPlayer(state.videoKey);
-      loadFrame(VIDEOS[state.videoKey].id, null, false);
+      initPlayer(state.videoKey);
       renderSteps();
       renderDetail();
       renderPoints();
@@ -1019,7 +1135,7 @@
     var vk = $('vSwitchBtn').dataset.vk; if (!vk || !VIDEOS[vk]) return;
     state.videoKey = vk;
     renderPlayer(vk);
-    loadFrame(VIDEOS[vk].id, null, false);
+    initPlayer(vk);
     renderSteps();
     renderDetail();
   });
@@ -1036,6 +1152,17 @@
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('sheetWrap').hidden) closeSheet(); });
   window.addEventListener('hashchange', route);
+
+  /* ---------- read-only debug hook (검증용) ---------- */
+  window.__gd = {
+    state: function(){
+      var ct = null;
+      if (yt.ready && yt.player && yt.player.getCurrentTime){ try { ct = yt.player.getCurrentTime(); } catch(e){} }
+      return { car: state.car, guide: state.guide, step: state.step, videoKey: state.videoKey,
+        apiReady: yt.apiReady, playerReady: yt.ready, fallback: yt.fallback, currentVideoId: yt.currentVideoId,
+        currentTime: ct, lastSeek: yt.lastSeek };
+    }
+  };
 
   /* ---------- init ---------- */
   state.car = readCar();
