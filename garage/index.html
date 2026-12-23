@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B1220">
+<title>차고닥터 v2 · 에어컨 필터·와이퍼 셀프 정비 YouTube 영상 가이드</title>
+<meta name="description" content="현대·기아 셀프 정비 — 에어컨 필터·와이퍼 블레이드 교체를 원작자 YouTube 공식 영상과 단계별 타임스탬프 점프, 직접 정리한 한국어 요약·주의사항, 부품·공구 체크리스트로 안내합니다. 아반떼·쏘나타·그랜저·쏘렌토·카니발.">
+<link rel="canonical" href="https://hanpicklab.github.io/garage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="차고닥터">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="차고닥터 v2 · 에어컨 필터·와이퍼 셀프 정비 YouTube 영상 가이드">
+<meta property="og:description" content="YouTube 공식 영상 위에 단계별 타임스탬프 점프·한국어 요약·주의사항·체크리스트를 붙인 내 차 맞춤 셀프 정비 가이드 (아반떼·쏘나타·그랜저·쏘렌토·카니발).">
+<meta property="og:url" content="https://hanpicklab.github.io/garage/">
+<meta property="og:image" content="https://hanpicklab.github.io/garage/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="차고닥터 v2 · 에어컨 필터·와이퍼 셀프 정비 영상 가이드">
+<meta name="twitter:description" content="YouTube 공식 영상 + 단계별 점프·한국어 요약·부품 체크리스트로 에어컨 필터·와이퍼 교체를 안내합니다.">
+<meta name="twitter:image" content="https://hanpicklab.github.io/garage/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"차고닥터 v2","url":"https://hanpicklab.github.io/garage/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"ko","description":"현대·기아 에어컨 필터·와이퍼 블레이드 셀프 정비 가이드 — YouTube 공식 임베드 영상, 단계별 타임스탬프 점프, 한국어 요약, 부품·공구 체크리스트."}
+</script>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#F4F6F9; --card:#FFFFFF; --fill:#EEF2F7; --fill-2:#E3E9F1;
+    --text:#111827; --quiet:#5B6472; --faint:#8B94A3;
+    --blue:#1B64DA; --blue-dark:#154FB0; --blue-tint:#E8F1FF;
+    --amber:#D97706; --amber-dark:#92400E; --amber-tint:#FFF4DC;
+    --green:#0F9D58; --green-dark:#0A6B3D; --green-tint:#E6F6EC;
+    --rose:#E11D48;
+    --dark:#0B1220; --dark-2:#111C33;
+    --r-card:20px; --r-mid:14px;
+    --shadow-sheet:0 8px 28px rgb(0 0 0 / .18);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--bg); color:var(--text); }
+  body{ font-family: Pretendard, 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent; line-height:1.45; font-size:15px; }
+  button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+  a{ color:inherit; }
+  [hidden]{ display:none !important; }
+  .wrap{ width:100%; max-width:560px; margin:0 auto; padding:14px 16px calc(30px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; }
+
+  /* ============ HOME ============ */
+  .app-head{ display:flex; align-items:center; gap:11px; padding:2px 2px; }
+  .logo{ width:46px; height:46px; border-radius:15px; background:var(--dark); display:grid; place-items:center; color:#fff; flex-shrink:0; }
+  .brand{ font-size:27px; letter-spacing:-.02em; line-height:1.05; color:var(--text); font-weight:800; display:flex; align-items:center; gap:6px; }
+  .brand .ver{ font-size:12.5px; font-weight:800; color:var(--blue-dark); background:var(--blue-tint); padding:3px 7px; border-radius:999px; letter-spacing:0; }
+  .brand-sub{ font-size:12px; color:var(--quiet); margin-top:3px; }
+
+  .sec-label{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:6px 2px 7px; }
+  .sec-label span{ font-size:14px; font-weight:800; }
+  .sec-label small{ font-size:11.5px; color:var(--quiet); font-weight:500; text-align:right; }
+
+  .car-chips{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .car-chip{ height:46px; border-radius:14px; background:var(--card); color:var(--text); font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; transition:transform .12s ease-out, background .15s; }
+  .car-chip:active{ transform:scale(.95); }
+  .car-chip[aria-pressed="true"]{ background:var(--blue); color:#fff; }
+  .car-tip{ margin-top:9px; background:var(--blue-tint); border-radius:14px; padding:10px 12px; font-size:13.5px; color:#123E8F; display:flex; gap:8px; align-items:flex-start; line-height:1.42; }
+  .car-tip svg{ flex-shrink:0; margin-top:1px; }
+
+  .guides{ display:flex; flex-direction:column; gap:11px; }
+  .guide-card{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:var(--card); border-radius:var(--r-card); padding:12px; transition:transform .12s ease-out; }
+  .guide-card:active{ transform:scale(.985); }
+  .thumb{ position:relative; width:112px; height:63px; border-radius:12px; background:#E3E9F1; flex-shrink:0; overflow:hidden; }
+  .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb .dur{ position:absolute; right:4px; bottom:4px; background:rgb(0 0 0 / .78); color:#fff; font-size:10.5px; font-weight:700; padding:1px 4px; border-radius:4px; font-style:normal; letter-spacing:.02em; }
+  .gc-body{ min-width:0; flex:1; display:flex; flex-direction:column; gap:2px; }
+  .gc-title{ font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.25; }
+  .gc-meta{ font-size:12.5px; color:var(--quiet); display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; }
+  .gc-meta .save{ color:var(--green-dark); font-weight:800; }
+  .gc-video{ font-size:12px; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gc-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:3px; }
+  .gc-progress{ font-size:12.5px; font-weight:800; color:var(--blue-dark); }
+  .gc-progress.done{ color:var(--green-dark); }
+  .gc-go{ font-size:13px; font-weight:800; color:var(--blue-dark); }
+
+  .safety{ padding:11px 13px; background:var(--amber-tint); border-radius:14px; font-size:12.5px; line-height:1.5; color:var(--amber-dark); }
+  .disc{ font-size:11.5px; line-height:1.55; color:var(--quiet); padding:2px 2px 0; display:flex; flex-direction:column; gap:5px; }
+  .disc p{ display:flex; gap:6px; align-items:flex-start; }
+  .disc p svg{ flex-shrink:0; margin-top:2px; }
+
+  /* ============ GUIDE ============ */
+  .p-head{ display:flex; align-items:center; gap:9px; }
+  .icon-btn{ width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--card); flex-shrink:0; transition:transform .12s ease-out; }
+  .icon-btn:active{ transform:scale(.94); }
+  .p-head-txt{ min-width:0; flex:1; }
+  .p-title{ font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.2; }
+  .p-sub{ font-size:12.5px; color:var(--quiet); margin-top:1px; }
+  .car-badge{ flex-shrink:0; height:44px; padding:0 12px; border-radius:999px; background:var(--card); color:var(--blue-dark); font-size:13px; font-weight:800; display:inline-flex; align-items:center; gap:3px; transition:transform .12s ease-out; }
+  .car-badge:active{ transform:scale(.95); }
+  .guide-chips{ margin-top:-2px; }
+  .guide-chips .car-chip{ height:40px; font-size:14px; }
+
+  .player-card{ background:var(--card); border-radius:var(--r-card); overflow:hidden; }
+  .frame-wrap{ position:relative; width:100%; aspect-ratio:16 / 9; background:var(--dark); }
+  .yt-frame{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .pmeta{ padding:11px 13px 13px; display:flex; flex-direction:column; gap:5px; }
+  .vtitle{ font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; display:block; text-decoration:none; }
+  .vtitle:hover{ text-decoration:underline; }
+  .vrow{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-size:12.5px; color:var(--quiet); }
+  .vbadge{ font-size:11px; font-weight:700; color:var(--blue-dark); background:var(--blue-tint); padding:2px 7px; border-radius:999px; }
+  .vlinks{ display:flex; flex-wrap:wrap; gap:6px; }
+  .yt-link{ display:inline-flex; align-items:center; gap:3px; height:34px; padding:0 11px; border-radius:999px; background:var(--fill); color:var(--blue-dark); font-size:12.5px; font-weight:800; text-decoration:none; }
+  .yt-link.ghost{ color:var(--quiet); }
+  .vnote-top{ font-size:12px; color:var(--quiet); line-height:1.45; margin-top:2px; }
+  .vswitch{ margin-top:4px; }
+  .vswitch button{ width:100%; height:38px; border-radius:11px; background:var(--fill); color:var(--blue-dark); font-size:13px; font-weight:800; }
+  .vswitch button:active{ transform:scale(.98); }
+  .player-credit{ font-size:11px; color:var(--faint); text-align:center; margin-top:-6px; }
+
+  .car-points details{ background:var(--card); border-radius:var(--r-mid); }
+  .car-points summary{ list-style:none; cursor:pointer; padding:11px 13px; font-size:13.5px; font-weight:800; display:flex; align-items:center; justify-content:space-between; }
+  .car-points summary::-webkit-details-marker{ display:none; }
+  .car-points summary .chev{ color:var(--quiet); transition:transform .15s; font-size:12px; }
+  .car-points details[open] summary .chev{ transform:rotate(180deg); }
+  .pt-rows{ padding:0 13px 12px; display:flex; flex-direction:column; gap:7px; }
+  .pt-row{ display:grid; grid-template-columns:84px 1fr; gap:8px; font-size:12.5px; line-height:1.42; }
+  .pt-row dt{ color:var(--quiet); font-weight:700; }
+  .pt-row dd{ color:var(--text); }
+
+  .step-list{ list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .step-btn{ width:100%; display:flex; align-items:center; gap:10px; text-align:left; background:var(--card); border-radius:14px; padding:9px 12px; transition:transform .12s ease-out; }
+  .step-btn:active{ transform:scale(.985); }
+  .step-btn .snum{ width:30px; height:30px; border-radius:10px; background:var(--fill); color:var(--blue-dark); font-size:13px; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+  .step-btn.on{ background:var(--blue-tint); box-shadow:inset 0 0 0 1.5px var(--blue); }
+  .step-btn.on .snum{ background:var(--blue); color:#fff; }
+  .step-btn.done .snum{ background:var(--green); color:#fff; }
+  .step-btn .stxt{ display:flex; flex-direction:column; min-width:0; flex:1; }
+  .step-btn .stxt strong{ font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25; }
+  .step-btn .stxt small{ font-size:11.5px; color:var(--quiet); margin-top:1px; }
+  .step-btn .splay{ font-size:11px; color:var(--blue-dark); flex-shrink:0; }
+  .step-btn.no-time .splay{ color:var(--faint); }
+
+  .detail-card{ background:var(--card); border-radius:var(--r-card); padding:13px 15px 14px; display:flex; flex-direction:column; gap:8px; }
+  .celebrate{ background:var(--green-tint); color:var(--green-dark); border-radius:12px; padding:10px 12px; font-size:13.5px; font-weight:800; display:flex; gap:7px; align-items:center; line-height:1.35; }
+  .d-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .step-tag{ font-size:11.5px; font-weight:800; color:var(--blue-dark); background:var(--blue-tint); padding:3px 8px; border-radius:999px; letter-spacing:.02em; }
+  .tchip{ display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 10px; border-radius:999px; background:var(--dark); color:#fff; font-size:12px; font-weight:800; }
+  .tchip b{ font-weight:800; color:#9CC2FF; }
+  .tchip.off{ background:var(--fill); color:var(--quiet); }
+  .d-title{ font-size:18.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; }
+  .d-lead{ font-size:15.5px; font-weight:700; line-height:1.45; color:var(--text); }
+  .d-warn{ font-size:13px; line-height:1.45; color:var(--amber-dark); background:var(--amber-tint); padding:8px 10px; border-radius:11px; display:flex; gap:6px; align-items:flex-start; font-weight:600; }
+  .d-warn svg{ flex-shrink:0; margin-top:2px; }
+  .d-vnote{ font-size:12.5px; color:var(--ink-2, #334155); background:var(--fill); padding:8px 10px; border-radius:11px; line-height:1.5; }
+  .d-vnote span{ display:inline-block; font-size:11px; font-weight:800; color:var(--quiet); background:#fff; border-radius:999px; padding:1px 7px; margin-right:5px; }
+  .marks{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .marks-lbl{ font-size:11.5px; font-weight:800; color:var(--quiet); margin-right:2px; }
+  .mark{ display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 9px; border-radius:999px; background:var(--fill); font-size:11.5px; font-weight:700; color:var(--text); }
+  .mark b{ color:var(--blue-dark); font-weight:800; }
+  .chips-row{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .chips-lbl{ font-size:11.5px; font-weight:800; color:var(--quiet); margin-right:2px; }
+  .chip{ font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--fill-2); color:var(--ink-2, #334155); }
+  .d-ctl{ display:grid; grid-template-columns:auto 1fr auto; gap:6px; margin-top:3px; }
+  .ctl-btn{ height:46px; border-radius:13px; padding:0 12px; font-size:13.5px; font-weight:800; background:var(--fill); color:var(--text); display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:transform .12s ease-out; }
+  .ctl-btn:active{ transform:scale(.97); }
+  .ctl-btn:disabled{ opacity:.4; }
+  .ctl-btn.done{ background:var(--fill); }
+  .ctl-btn.done.on{ background:var(--green-tint); color:var(--green-dark); }
+  .ctl-btn.done .box{ width:18px; height:18px; border-radius:6px; background:#fff; box-shadow:inset 0 0 0 1.6px #C3CBD8; display:grid; place-items:center; color:transparent; }
+  .ctl-btn.done.on .box{ background:var(--green); box-shadow:none; color:#fff; }
+
+  .parts-btn{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--card); border-radius:16px; padding:11px 13px; transition:transform .12s ease-out; }
+  .parts-btn:active{ transform:scale(.985); }
+  .parts-ic{ width:38px; height:38px; border-radius:11px; background:var(--blue-tint); color:var(--blue-dark); display:grid; place-items:center; flex-shrink:0; }
+  .parts-txt{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  .parts-txt strong{ font-size:14.5px; font-weight:800; }
+  .parts-txt small{ font-size:12px; color:var(--quiet); }
+  .parts-btn .go{ color:var(--faint); }
+
+  /* ============ SHEET ============ */
+  .sheet-wrap{ position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; }
+  .sheet-backdrop{ position:absolute; inset:0; background:rgb(15 23 42 / .5); }
+  .sheet{ position:relative; width:100%; max-width:560px; max-height:88vh; background:var(--bg); border-radius:22px 22px 0 0; display:flex; flex-direction:column; box-shadow:var(--shadow-sheet); overflow:hidden; }
+  .sheet-grip{ width:40px; height:4px; border-radius:999px; background:#CBD5E1; margin:8px auto 4px; flex-shrink:0; }
+  .sheet-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:4px 16px 10px; }
+  .sheet-head h2{ font-size:17px; font-weight:800; letter-spacing:-.02em; }
+  .sheet-sub{ font-size:12px; color:var(--quiet); margin-top:2px; }
+  .sheet-body{ overflow-y:auto; padding:0 16px 16px; display:flex; flex-direction:column; gap:9px; }
+  .chk-item{ display:flex; gap:10px; align-items:flex-start; background:var(--card); border-radius:14px; padding:11px 12px; }
+  .chkbox{ width:30px; height:30px; border-radius:9px; background:var(--fill); display:grid; place-items:center; flex-shrink:0; margin-top:1px; }
+  .chkbox i{ width:20px; height:20px; border-radius:6px; background:#fff; box-shadow:inset 0 0 0 1.6px #C3CBD8; display:grid; place-items:center; color:transparent; }
+  .chkbox.on i{ background:var(--green); box-shadow:none; color:#fff; }
+  .chk-main{ min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
+  .chk-top{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .kind{ font-size:10.5px; font-weight:800; color:var(--blue-dark); background:var(--blue-tint); padding:2px 6px; border-radius:999px; }
+  .chk-top strong{ font-size:14.5px; font-weight:800; letter-spacing:-.01em; }
+  .chk-note{ font-size:12px; color:var(--quiet); line-height:1.45; }
+  .links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:3px; }
+  .buy-link{ display:inline-flex; align-items:center; gap:3px; height:34px; padding:0 11px; border-radius:999px; background:var(--blue-tint); color:var(--blue-dark); font-size:12.5px; font-weight:800; text-decoration:none; }
+  .buy-link.naver{ background:var(--green-tint); color:var(--green-dark); }
+  .aff-note{ padding:0 16px 14px; font-size:11px; color:var(--quiet); }
+  .sheet-foot{ padding:10px 16px calc(14px + env(safe-area-inset-bottom)); font-size:11.5px; color:var(--quiet); border-top:1px solid var(--fill-2); }
+
+  @media (min-width:561px){ .wrap{ padding-top:24px; } }
+</style>
+</head>
+<body>
+
+<!-- ===================== HOME ===================== -->
+<main id="home" class="wrap">
+  <header class="app-head">
+    <div class="logo" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4.2 4.2 0 0 0-5.6 5.6L3 18v3h3l5.9-5.9a4.2 4.2 0 0 0 5.6-5.6l-2.6 2.6-2.4-2.4 2-2.2z"/></svg>
+    </div>
+    <div>
+      <h1 class="brand">차고닥터 <span class="ver">v2 · 영상</span></h1>
+      <p class="brand-sub">YouTube 공식 영상 + 단계별 점프 · 한국어 요약 · 체크리스트</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="carLabel">
+    <div class="sec-label"><span id="carLabel">내 차 선택</span><small>고른 차종에 맞춰 추천 영상·체크 포인트가 바뀌어요</small></div>
+    <div class="car-chips" id="carChips" role="group" aria-labelledby="carLabel"></div>
+    <div class="car-tip" id="carTip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+      <span id="carTipText"></span>
+    </div>
+  </section>
+
+  <section class="guides" aria-label="정비 가이드">
+    <button class="guide-card" type="button" data-guide="ac" id="card-ac">
+      <span class="thumb"><img id="thumb-ac" alt="" width="112" height="63" loading="lazy"><em class="dur" id="dur-ac"></em></span>
+      <span class="gc-body">
+        <span class="gc-title">에어컨 필터 교체</span>
+        <span class="gc-meta"><b class="save">약 2~3만 원 절약</b><span>· 6단계</span></span>
+        <span class="gc-video" id="vid-ac"></span>
+        <span class="gc-foot"><span class="gc-progress" id="prog-ac">0 / 6 단계</span><span class="gc-go">영상 보기 ▶</span></span>
+      </span>
+    </button>
+    <button class="guide-card" type="button" data-guide="wp" id="card-wp">
+      <span class="thumb"><img id="thumb-wp" alt="" width="112" height="63" loading="lazy"><em class="dur" id="dur-wp"></em></span>
+      <span class="gc-body">
+        <span class="gc-title">와이퍼 블레이드 교체</span>
+        <span class="gc-meta"><b class="save">약 1~2만 원 절약</b><span>· 5단계</span></span>
+        <span class="gc-video" id="vid-wp"></span>
+        <span class="gc-foot"><span class="gc-progress" id="prog-wp">0 / 5 단계</span><span class="gc-go">영상 보기 ▶</span></span>
+      </span>
+    </button>
+  </section>
+
+  <p class="safety">⚠ 차량 설명서를 먼저 확인하세요. 영상은 차종·연식의 한 가지 사례예요. 브레이크·조향·엔진 내부 등 안전 관련 작업은 반드시 정비소를 이용하세요.</p>
+
+  <footer class="disc">
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>영상은 원작자 YouTube 공식 플레이어로 재생되며, 차종·연식별 세부 구조는 실제 차량 설명서를 확인하세요.</span></p>
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h6a3 3 0 0 1 0 6H8"/></svg><span>영상의 저작권은 원작자에게 있습니다. 차고닥터는 영상을 다운로드·복제·재업로드하지 않고 공식 임베드로만 재생합니다.</span></p>
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>이 가이드는 참고용 정보이며 정비 결과에 대한 책임은 작업자 본인에게 있습니다.</span></p>
+  </footer>
+</main>
+
+<!-- ===================== GUIDE ===================== -->
+<main id="guide" class="wrap" hidden>
+  <header class="p-head">
+    <button class="icon-btn" id="pBack" type="button" aria-label="홈으로">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="p-head-txt">
+      <h1 class="p-title" id="pTitle">에어컨 필터 교체</h1>
+      <p class="p-sub" id="pSub">내 차 · 아반떼 · 0 / 6 단계</p>
+    </div>
+    <button class="car-badge" id="carBtn" type="button" aria-expanded="false" aria-controls="guideChips">
+      <span id="carBadge">아반떼</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </header>
+  <div class="car-chips guide-chips" id="guideChips" role="group" aria-label="차종 변경" hidden></div>
+
+  <section class="player-card" aria-label="추천 영상">
+    <div class="frame-wrap" id="frameWrap"></div>
+    <div class="pmeta">
+      <a class="vtitle" id="vTitle" href="#" target="_blank" rel="noopener"></a>
+      <div class="vrow">
+        <span class="vch" id="vCh"></span>
+        <span class="vbadge" id="vBadge"></span>
+      </div>
+      <div class="vlinks">
+        <a class="yt-link" id="vLink" href="#" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+        <a class="yt-link ghost" id="vChLink" href="#" target="_blank" rel="noopener">원본 채널</a>
+      </div>
+      <p class="vnote-top" id="vTip"></p>
+      <p class="seek-status" id="seekStatus" aria-live="polite"></p>
+      <div class="vswitch" id="vSwitch" hidden><button type="button" id="vSwitchBtn"></button></div>
+    </div>
+  </section>
+  <p class="player-credit">원작자 YouTube 공식 플레이어로 재생됩니다 · 광고·수익은 원작자에게</p>
+
+  <section class="car-points" aria-label="차종별 핵심 체크 포인트">
+    <details id="pointsBox">
+      <summary><span id="pointsTitle">아반떼 핵심 체크 포인트</span><span class="chev" aria-hidden="true">▼</span></summary>
+      <dl class="pt-rows" id="pointsRows"></dl>
+    </details>
+  </section>
+
+  <section class="jump" aria-labelledby="jumpLabel">
+    <div class="sec-label"><span id="jumpLabel">단계별 점프</span><small>누르면 영상이 그 장면으로 이동해요</small></div>
+    <ol class="step-list" id="stepList"></ol>
+  </section>
+
+  <section class="detail-card" id="detailCard" aria-live="polite"></section>
+
+  <button class="parts-btn" id="partsBtn" type="button">
+    <span class="parts-ic" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    </span>
+    <span class="parts-txt"><strong>필요 부품·공구 체크리스트</strong><small id="partsSub"></small></span>
+    <span class="go" aria-hidden="true">›</span>
+  </button>
+
+  <footer class="disc">
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>영상은 원작자 YouTube 공식 플레이어로 재생되며, 차종·연식별 세부 구조는 실제 차량 설명서를 확인하세요.</span></p>
+    <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h6a3 3 0 0 1 0 6H8"/></svg><span>영상의 저작권은 원작자에게 있습니다. 차고닥터는 영상을 다운로드·복제·재업로드하지 않고 공식 임베드로만 재생합니다.</span></p>
+  </footer>
+</main>
+
+<!-- ===================== SHEET ===================== -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">부품·공구 체크리스트</h2>
+        <p class="sheet-sub" id="sheetSub"></p>
+      </div>
+      <button class="icon-btn" id="sheetClose" type="button" aria-label="닫기" style="background:var(--fill)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <!-- 제휴 링크 전환 시 안내 고지 자리:
+         지금 모든 구매 링크는 제휴 파라미터가 없는 일반 검색 링크입니다(쿠팡 파트너스는 현재 차단 상태).
+         추후 제휴 링크로 전환할 때 이 요소의 hidden을 풀고 문구를 노출하세요. -->
+    <p class="aff-note" id="affNote" hidden>이 링크는 제휴 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+    <p class="sheet-foot">가격·재고·호환 여부는 판매처에서 확인하세요. 지금은 제휴 파트너스 링크가 아닌 일반 검색 링크입니다.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- storage ---------- */
+  var LS = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+
+  /* ---------- cars ---------- */
+  var CARS = {
+    avante:   { name:'아반떼', cls:'준중형 세단',
+      tip:'아반떼 — 필터·와이퍼 모두 흔한 규격이라 선택지가 많고 가격도 착해요. 영상 1:52~ 아반떼 실차 장면도 있어요.' },
+    sonata:   { name:'쏘나타', cls:'중형 세단',
+      tip:'쏘나타 — 운전석 블레이드가 조수석보다 긴 비대칭 구성이 흔해요.' },
+    grandeur: { name:'그랜저', cls:'대형 세단',
+      tip:'그랜저 — 블레이드가 길고 무거운 편이라 암 끝이 아니라 중간을 받쳐 올리세요.' },
+    sorento:  { name:'쏘렌토', cls:'SUV',
+      tip:'쏘렌토 — SUV는 실내 먼지가 많아 에어컨 필터를 6개월~1년에 한 번 바꾸길 권해요.' },
+    carnival: { name:'카니발', cls:'RV (미니밴)',
+      tip:'카니발 — 뒷유리 와이퍼가 따로 있고 앞유리가 커서 블레이드가 긴 편이에요. 앞·뒤 세트를 구분해 주문하세요.' }
+  };
+  var CAR_ORDER = ['avante','sonata','grandeur','sorento','carnival'];
+
+  /* ---------- videos (oEmbed 200 확인 · 2026-12-23) ---------- */
+  var VIDEOS = {
+    acHyundai: { id:'kkQKIKX1bmY', title:'현대 기아차 에어컨 필터 교체는 초보자도 쉽게 교체 가능합니다!',
+      ch:'오토그루밍', chShort:'오토그루밍', chUrl:'https://www.youtube.com/@autogrm', dur:'3:45', len:225,
+      url:'https://www.youtube.com/watch?v=kkQKIKX1bmY', badge:'현대·기아 공통 구조',
+      note:'아이오닉·아반떼 실차로 현대·기아 공통 구조를 설명해요.' },
+    acSorento: { id:'A7lngfL92hs', title:'How to change Cabin Air Filter on 2016-2020 Kia Sorento',
+      ch:'Let me review it', chShort:'Let me review it', chUrl:'https://www.youtube.com/@letmereviewit', dur:'1:47', len:107,
+      url:'https://www.youtube.com/watch?v=A7lngfL92hs', badge:'2016~2020 쏘렌토',
+      note:'영문 음성·자막 — 화면만 따라 해도 순서가 그대로 보여요.' },
+    acCarnival: { id:'2s23Juk5so0', title:'혼자하는 자가정비 KA4 카니발 4세대 에어컨 필터 교체 diy',
+      ch:'Hungry DiY', chShort:'Hungry DiY', chUrl:'https://www.youtube.com/@HungryDiY', dur:'3:19', len:199,
+      url:'https://www.youtube.com/watch?v=2s23Juk5so0', badge:'4세대 KA4 카니발',
+      note:'댐퍼 탈거부터 커버 딸깍 팁까지, 4세대 KA4 카니발 실차 영상.' },
+    acShort: { id:'8kXGTtHLH7U', title:'에어컨 필터 교체 30초만에 끝내는 법',
+      ch:'투루', chShort:'투루', chUrl:'https://www.youtube.com/@turu-official', dur:'0:30', len:30,
+      url:'https://www.youtube.com/shorts/8kXGTtHLH7U', badge:'30초 요약 (Shorts)',
+      note:'글러브박스 옆 필터함 기준 30초 요약 숏츠.' },
+    wpHyundai: { id:'SFvfoCWCXRw', title:'[취급설명서] 동영상 가이드 l 와이퍼 블레이드 교체 방법',
+      ch:'현대자동차 (hyundai korea)', chShort:'현대자동차', chUrl:'https://www.youtube.com/@hyundai_kor', dur:'2:06', len:126,
+      url:'https://www.youtube.com/watch?v=SFvfoCWCXRw', badge:'현대 공식 · 히든 T자형',
+      note:'현대자동차 공식 취급설명서 — 히든 타입 T자형 블레이드 기준.' },
+    wpKia: { id:'RgveDBOhTuM', title:'기아 하우투 필름 – 손쉬운 자동차 와이퍼 교체 방법 (기아 전 차종 대상)',
+      ch:'현대자동차그룹(HYUNDAI)', chShort:'현대자동차그룹', chUrl:'https://www.youtube.com/@HyundaiLive', dur:'1:12', len:72,
+      url:'https://www.youtube.com/watch?v=RgveDBOhTuM', badge:'기아 전 차종 공식',
+      note:'기아 전 차종 대상 공식 영상 — 와이퍼 스위치로 암 올리는 방법부터.' }
+  };
+
+  /* ---------- need labels ---------- */
+  var NEED = {
+    'ac.filter':'에어컨 필터', 'ac.light':'손전등', 'ac.hand':'맨손',
+    'wp.driver':'운전석 블레이드', 'wp.passenger':'조수석 블레이드', 'wp.towel':'유리 보호 수건', 'wp.hand':'맨손'
+  };
+
+  /* ---------- steps ---------- */
+  var AC_STEPS = [
+    { title:'글로브박스 열기 & 비우기',
+      lead:'조수석 글로브박스를 활짝 열고 안에 있는 물건을 모두 꺼내세요.',
+      warn:'꺼낸 물건은 시트 위에 정리 — 잊어버리면 문이 닫히지 않아요.',
+      need:['ac.hand'] },
+    { title:'양옆 스토퍼 풀기',
+      lead:'글로브박스 양옆의 고정 스토퍼를 돌려 풀거나(또는 양쪽을 눌러) 빼세요.',
+      warn:'차종·연식에 따라 돌리기·누르기·없음까지 제각각이에요. 무리하게 당기지 마세요.',
+      need:['ac.hand'] },
+    { title:'우측 댐퍼 분리',
+      lead:'오른쪽 옆면(또는 아래)에 있는 댐퍼를 핀·고리에서 톡 떼어내세요.',
+      warn:'살짝 당기면 빠져요. 댐퍼가 없는 차량도 있고, 연결 암을 억지로 꺾지 마세요.',
+      need:['ac.hand'] },
+    { title:'필터 커버 열기',
+      lead:'필터 커버의 양쪽 클립(또는 우측 고정 손잡이)을 꾹 누르고 몸쪽으로 당겨 덮개를 분리하세요.',
+      warn:'커버는 플라스틱 — 손으로 살살만 누르세요. 커버를 뺄 땐 안쪽 브라켓을 지켜보세요.',
+      need:['ac.light'] },
+    { title:'헌 필터 빼기',
+      lead:'헌 필터를 앞으로 잡아당겨 그대로 꺼내세요. 필터 옆면의 화살표(공기 흐름 방향)를 미리 확인해 두세요.',
+      warn:'먼지를 털지 말고 바로 빼세요! 차 안에 먼지가 날려요.',
+      need:['ac.hand'] },
+    { title:'새 필터 끼우기 & 역순 조립',
+      lead:'새 필터의 ‘AIR FLOW ↓’ 화살표를 공기 흐름 방향에 맞춰 끝까지 끼우고, 커버 → 댐퍼 → 글로브박스 순서로 다시 조립하세요.',
+      warn:'화살표는 공기 흐름 방향 — 필터에 적힌 화살표를 꼭 확인하세요. 커버는 딸깍 소리까지!',
+      need:['ac.filter'] }
+  ];
+
+  var WP_STEPS = [
+    { title:'와이퍼 암 들어 올리기',
+      lead:'시동을 끄고 와이퍼 스위치로 암을 최상단으로 올린 뒤 유리에서 90° 세우세요.',
+      warn:'유리에 수건을 먼저 깔면 암이 툭 떨어져도 유리가 안 긁혀요. 최하단에서 그냥 들면 보닛과 부딪혀요.',
+      need:['wp.towel'] },
+    { title:'가로로 꺾기(T자) & 잠금 커버 열기',
+      lead:'블레이드를 가로(90°)로 꺾어 T자 모양을 만들고, 후크 연결부의 잠금 커버를 여세요.',
+      warn:'고정 클립은 U자 후크 연결부에 있어요. 억지로 잡아당기지 마세요.',
+      need:['wp.hand'] },
+    { title:'잠금쇠 누르고 분리',
+      lead:'잠금쇠(잠금 탭)를 누르면서 블레이드를 아래로 밀어 후크에서 분리하세요.',
+      warn:'블레이드가 툭 떨어질 수 있으니 한 손으로 받으세요.',
+      need:['wp.hand'] },
+    { title:'새 블레이드 결합',
+      lead:'새 블레이드를 후크에 끼워 ‘딸깍!’ 소리가 날 때까지 위로 당기세요.',
+      warn:'끝까지 걸렸는지 잠금 탭이 올라온 것(딸깍)을 눈으로 확인하세요.',
+      need:['wp.driver','wp.passenger'] },
+    { title:'내려놓고 작동 확인',
+      lead:'와이퍼를 유리 위에 천천히 내리고 보호 수건을 치운 뒤 1회 작동해 보세요.',
+      warn:'작동 중 고무가 유리에 닿는지 확인. 떨림·소리가 나면 다시 끼워요.',
+      need:['wp.towel'] }
+  ];
+
+  /* ---------- per-video timestamps (스크립트/캡션에서 실측) ---------- */
+  var AC_TIME = {
+    acHyundai: {
+      t:[19, 26, null, 42, 56, 72],
+      tip:'아반떼 실차 교체 장면은 1:52부터 · 2:42 "필터 사이즈가 다르다" 주의 · 3:13 "보통 6개월에 한 번 교체".',
+      notes:{
+        1:'0:19 “현대기아차는 보통 오른쪽 글로브박스” — 0:26에 여는 장면이 나와요.',
+        2:'0:26 “양쪽에 동그란 게 있어요” → 0:34 “시계 반대 방향으로 돌려서 풀어요”.',
+        3:'이 영상(아이오닉·아반떼)은 댐퍼 없이 스토퍼만 풀면 커버가 열려요.',
+        4:'0:42 커버 빼기 → 0:49 “양쪽을 누르면 커버가 빠지고요”.',
+        5:'0:56 “이게 필터가 나오는데” → 1:05 “엄청 오염들이 많은 걸 볼 수 있죠”.',
+        6:'1:12 “화살표 방향 = 공기가 흐르는 방향, 위에서 아래로” → 1:28 끼우기 → 1:35 딸깍 → 1:44 시계 방향.'
+      },
+      marks:{
+        1:[['아반떼 실차 장면',112]],
+        2:[['돌려 풀기',34]],
+        4:[['양쪽 눌러 빼기',49]],
+        5:[['오염 확인',65]],
+        6:[['화살표 방향',72],['끼우기',88],['커버 딸깍',95],['시계 방향 조립',104]]
+      }
+    },
+    acSorento: {
+      t:[16, 26, 34, null, 43, 51],
+      tip:'2016~2020 쏘렌토(UM) 기준 · 영문 자막 · 0:51 “airflow is on top side”.',
+      notes:{
+        1:'0:16 “just take the glove box open”.',
+        2:'0:16~0:26 “twist it… this side twist it” — 양쪽 고정 장치를 돌려 풀어요.',
+        3:'0:34 “pull that thing off” — 옆면 고정 고리를 떼어내요. 재조립은 1:26~1:34에서 핀에 다시 끼우라고 안내해요.',
+        4:'이 영상은 커버 분리 과정을 따로 설명하지 않고 0:43에서 바로 필터가 보여요.',
+        5:'0:43 “you will see the filter so pull that filter out”.',
+        6:'0:51 “airflow is on top side” → 1:00 끼우기 → 1:09 커버 방향(뒤집으면 틀림) → 1:17 딸깍 → 1:42 조립.'
+      },
+      marks:{
+        2:[['반대쪽 돌리기',26]],
+        3:[['댐퍼 핀 다시 끼우기',86]],
+        6:[['airflow 위쪽',51],['끼우기',60],['커버 방향',69],['딸깍',77],['댐퍼 핀',86],['스토퍼 조립',102]]
+      }
+    },
+    acCarnival: {
+      t:[6, 38, 27, 55, 76, 97],
+      tip:'4세대 KA4 카니발 기준 · 2:33 커버는 우측 고정쇠부터 딸깍 · 애프터마켓 필터는 1:47.',
+      notes:{
+        1:'0:06 “조수석에 있는 글로브박스를 열면 수납함이 있는데”.',
+        2:'0:38 “양손으로 양쪽을 지긋이 눌러주며 아래로 내려주면 쉽게 빠져나옵니다” — 이전 세대와 다른 KA4 방식.',
+        3:'0:17~0:27 “우측 아래에 있는 댐퍼를… 엄지로 누르면서 검지로 댐퍼 발을 몸쪽으로 당겨”.',
+        4:'0:55 “우측에 있는 고정 손잡이를 위 아래로 눌러 잡아준 상태에서 몸쪽으로” → 1:06 “좌측 고정 브라켓을 주시하며”.',
+        5:'1:16 “바람에 방향인 화살표가 아래로 향한 것을 확인하고… 그대로 잡아당겨 제거”.',
+        6:'1:37 화살표 확인 후 끼우기 → 1:47 “애프터마켓 제품은 프레임이 반대 → 90도 돌린 방향으로” → 1:57 커버 → 2:33 우측 고정쇠 딸깍 → 2:40~3:02 재조립.'
+      },
+      marks:{
+        4:[['고정 손잡이',55],['몸쪽으로 당김',66]],
+        5:[['신품 준비',86]],
+        6:[['90° 돌려 끼우기',107],['커버 장착',117],['커버 딸깍 팁',153],['글로브박스 조립',160],['댐퍼 재장착',177],['완료',182]]
+      }
+    },
+    acShort: {
+      t:[1, 6, null, 9, 13, 14],
+      tip:'30초 쇼츠 요약 · 자막 타이밍은 캡션 오버레이 실측값(±0.5초).',
+      notes:{
+        1:'4.4초 “자동차의 에어컨 필터 직접 교체할 수 있다는 것 아시나요? 먼저 조수석…”.',
+        2:'6.8초 “조수석 글러브 박스를 열고 고정장치 해제 후”.',
+        3:'이 영상은 댐퍼가 나오지 않아요(30초 요약).',
+        4:'9.6~10.4초 “안쪽에 필터 커버를 분리하고”.',
+        5:'13.1초 “필터를 제거해 줍니다”.',
+        6:'14.9초 “새로운 필터를 끼워줄 차례” → 16.9~19초 공기 흐름 방향 → 21.2초 아래로 향하게 → 24초 커버 장착 → 26.1초 고정장치 재장착.'
+      },
+      marks:{
+        2:[['고정장치 해제',6]],
+        4:[['커버 분리',9]],
+        6:[['공기 흐름 방향',16],['아래로 향하게',21],['커버 장착',24],['고정장치 재장착',26]]
+      }
+    }
+  };
+
+  var WP_TIME = {
+    wpHyundai: {
+      t:[29, 68, 76, 93, 105],
+      tip:'현대자동차 공식 취급설명서 · 히든 타입 T자형 기준(0:18) · 0:49 최하단에서 들면 보닛에 닿아 도장 손상.',
+      notes:{
+        1:'0:29 “엔진 시동을 끄고 20초 안에 와이퍼 스위치를 미스트 위치로 2초” → 0:39 최상단으로 올라갑니다. 0:49 “최하단에서 그냥 들어올리면 보닛 간섭 → 도장 손상”.',
+        2:'1:08 “최상단에 있는 와이퍼 암을 세운 뒤 잠금 커버를 열고” → 1:16 “T자가 되도록”.',
+        3:'1:16 “블레이드의 잠금쇠를 눌러서 아래로 내리고” → 1:26 “와이퍼 암과 분리합니다”.',
+        4:'1:33 “새 블레이드를 장착할 때는 분리의 역순으로… 조심히 유리창에 내려 놓습니다”.',
+        5:'1:45 “시동을 걸고 와이퍼 스위치를 조작해서 정상 위치로 돌아가면 교체 완료!”'
+      },
+      marks:{
+        1:[['스위치 미스트 2초',29],['최상단 올라감',39],['최하단에서 들면 도장 손상',49]],
+        2:[['잠금 커버 열기',68],['T자 만들기',76]],
+        3:[['분리',86]],
+        4:[['새 블레이드 장착',93]],
+        5:[['작동 확인',105]]
+      }
+    },
+    wpKia: {
+      t:[18, 25, 34, 46, 54],
+      tip:'현대자동차그룹 공식 “기아 하우투 필름” · 챕터: 0:00 인트로 / 0:10 와이퍼 교체 방법.',
+      notes:{
+        1:'0:18 “엔진 시동을 끄고 20초 안에 와이퍼 스위치를 최상단 미스트 위치로 2초 동안” → 0:25 “와이퍼 암이 최상단으로 올라갑니다”.',
+        2:'0:25 “와이퍼 암을 세운 뒤 와이퍼 블레이드에 있는 잠금 커버를”.',
+        3:'0:34 “잠금쇠를 눌러서 아래로 내린 후 와이퍼 암의 고리에서 분리합니다”.',
+        4:'0:46 “새 블레이드는 분리의 역순으로 장착하고… 조심히 내려놓으세요”.',
+        5:'0:54 “시동을 걸고 와이퍼 스위치를 조작해” → 1:03 “정상 위치로 돌아가면 교체가 완료됩니다”.'
+      },
+      marks:{
+        1:[['스위치 미스트 2초',18],['최상단 올라감',25]],
+        3:[['고리에서 분리',34]],
+        4:[['새 블레이드 장착',46]],
+        5:[['시동 걸고 확인',54],['완료',63]]
+      }
+    }
+  };
+
+  /* ---------- per-car points ---------- */
+  var AC_POINTS = {
+    avante: [
+      ['영상 장면','1:52~ 아반떼 실차 — 오른쪽 글로브박스, 양쪽 원형 스토퍼를 시계 반대 방향으로 돌려 풀고 커버를 양쪽 눌러 분리'],
+      ['스토퍼 방식','양옆 원형 스토퍼를 돌려 풀기 — 연식·트림별 확인 필요'],
+      ['댐퍼','영상 차량은 댐퍼 없이 스토퍼만 풀면 커버가 열림 · 댐퍼가 있는 차종은 오른쪽 옆면 핀에서 분리'],
+      ['필터 규격','연식·트림별 호환표 확인 — 영상 2:42에서 “사이즈가 다르다” 사례 주의'],
+      ['차종 메모','준중형 세단 — 흔한 규격이라 선택지가 많고 가격도 착해요']
+    ],
+    sonata: [
+      ['영상 장면','현대·기아 공통 구조 — 오른쪽 글로브박스 뒤 필터함(오토그루밍)'],
+      ['스토퍼 방식','양옆 원형 스토퍼를 돌려 풀기 — 연식·트림별 확인 필요'],
+      ['댐퍼','있는 차종은 오른쪽 옆면 핀에서 분리 · 없는 차종도 있음'],
+      ['필터 규격','연식·트림별 호환표 확인'],
+      ['차종 메모','중형 세단 — 필터 교체 난이도는 가장 쉬운 편이에요']
+    ],
+    grandeur: [
+      ['영상 장면','현대·기아 공통 구조 — 오른쪽 글로브박스 뒤 필터함(오토그루밍)'],
+      ['스토퍼 방식','양옆 원형 스토퍼를 돌려 풀기 — 연식·트림별 확인 필요'],
+      ['댐퍼','있는 차종은 오른쪽 옆면 핀에서 분리 · 없는 차종도 있음'],
+      ['필터 규격','연식·트림별 호환표 확인'],
+      ['차종 메모','대형 세단 — 실내가 넓어 필터 관리 체감이 커요']
+    ],
+    sorento: [
+      ['영상 장면','0:16~1:47 — 2016~2020 쏘렌토(UM) 실차 · 글로브박스 뒤 필터 · 댐퍼는 핀에 다시 끼우기(1:26~1:34)'],
+      ['연식 주의','영상은 2016~2020년식 기준 — 2021년 이후 MQ4는 구조가 다를 수 있어요'],
+      ['필터 방향','0:51 “airflow is on top side” — 화살표가 위쪽'],
+      ['커버','1:09 “cover filter if it’s upside down that’s wrong” — 뒤집히면 틀림'],
+      ['차종 메모','SUV — 실내 먼지가 많아 6개월~1년마다 교체 권장']
+    ],
+    carnival: [
+      ['영상 장면','0:06~3:02 — 4세대 KA4 카니발 실차 · 댐퍼 → 글로브박스 → 커버 → 필터 순서'],
+      ['댐퍼','오른쪽 아래 댐퍼를 엄지로 누르며 검지로 댐퍼 발을 당겨 분리(0:27)'],
+      ['글로브박스 탈거','이전 세대와 달리 스토퍼 없이 양쪽을 지긋이 눌러 아래로(0:38)'],
+      ['애프터마켓 필터','프레임 반대면은 90° 돌려 끼우기(1:47) · 커버는 우측 고정쇠부터 딸깍(2:33)'],
+      ['차종 메모','RV(미니밴) — 실내 공간이 넓어 에어컨 필터 관리 체감이 커요']
+    ]
+  };
+
+  var WP_POINTS = {
+    avante: [
+      ['영상 장면','현대자동차 공식 취급설명서 — 히든 타입 T자형 블레이드(0:18)'],
+      ['와이퍼 구성','앞유리 2개 — 뒷유리 와이퍼 없음(세단)'],
+      ['좌우 길이','다를 수 있음 — 운전석·조수석 따로 실측 확인'],
+      ['블레이드 규격','연식·트림별 호환표 확인'],
+      ['차종 메모','흔한 규격이라 선택지가 많고 가격도 착해요']
+    ],
+    sonata: [
+      ['영상 장면','현대자동차 공식 취급설명서 — 히든 타입 T자형 블레이드(0:18)'],
+      ['와이퍼 구성','앞유리 2개 — 뒷유리 와이퍼 없음(세단)'],
+      ['좌우 길이','운전석이 조수석보다 긴 비대칭 구성이 흔해요 — 좌우 따로 실측 확인'],
+      ['블레이드 규격','연식·트림별 호환표 확인'],
+      ['차종 메모','중형 세단 — 비대칭 와이퍼가 흔해 실측이 우선']
+    ],
+    grandeur: [
+      ['영상 장면','현대자동차 공식 취급설명서 — 히든 타입 T자형 블레이드(0:18)'],
+      ['와이퍼 구성','앞유리 2개 — 뒷유리 와이퍼 없음(세단)'],
+      ['좌우 길이','다를 수 있음 — 실측 확인 · 암은 끝이 아니라 중간을 받쳐 올리기'],
+      ['블레이드 규격','길고 무거운 편 — 연식·트림별 호환표 확인'],
+      ['차종 메모','장착 후 잠금 탭이 올라왔는지(딸깍) 눈으로 확인']
+    ],
+    sorento: [
+      ['영상 장면','현대자동차그룹 “기아 하우투 필름” — 기아 전 차종 대상 공식 영상'],
+      ['와이퍼 구성','앞 2개 + 뒷유리 와이퍼 별도 — 앞·뒤 세트 구분 주문'],
+      ['좌우 길이','비대칭 가능 — 운전석·조수석 따로 실측 확인'],
+      ['블레이드 규격','앞·뒤 규격이 달라요 — 연식·트림별 호환표 확인'],
+      ['차종 메모','SUV — 뒷유리 블레이드도 잊지 마세요']
+    ],
+    carnival: [
+      ['영상 장면','현대자동차그룹 “기아 하우투 필름” — 기아 전 차종 대상 공식 영상'],
+      ['와이퍼 구성','앞 2개 + 뒷유리 와이퍼 별도 — 앞·뒤 따로 주문'],
+      ['좌우 길이','앞유리가 커서 블레이드가 긴 편 — 좌우 따로 실측 확인'],
+      ['블레이드 규격','앞·뒤 규격이 달라요 — 연식·트림별 호환표 확인'],
+      ['차종 메모','RV(미니밴) — 뒷유리 와이퍼 포함 세트인지 확인']
+    ]
+  };
+
+  /* ---------- checklists (물티슈·비닐봉지·유리 세정제 제외) ---------- */
+  var AC_CHECK = [
+    { key:'ac.filter', kind:'부품', name:'차종·연식 맞는 에어컨 필터 1개',
+      note:'{car} — 연식·트림에 따라 필터 규격이 달라요. 호환표에서 내 차 연식을 꼭 확인하세요.', q:'{car} 에어컨 필터' },
+    { key:'ac.light', kind:'공구', name:'휴대폰 손전등',
+      note:'필터함 안쪽과 새 필터의 화살표를 확인할 때 켜요. (기본 기능)' },
+    { key:'ac.hand', kind:'공구', name:'맨손 (추가 공구 없음)',
+      note:'장갑은 오히려 미끄러워요. 맨손으로 살살만 누르세요.' }
+  ];
+  var WP_CHECK = [
+    { key:'wp.driver', kind:'부품', name:'운전석 와이퍼 블레이드 1개',
+      note:'{car} 운전석 — 기존 블레이드에 적힌 길이(인치)나 자로 잰 길이를 확인해 주문하세요. 연식·트림마다 달라요.', q:'{car} 운전석 와이퍼 블레이드' },
+    { key:'wp.passenger', kind:'부품', name:'조수석 와이퍼 블레이드 1개',
+      note:'{car} 조수석 — 운전석과 길이가 다를 수 있어요. 기존 블레이드를 실측해 주문하세요.', q:'{car} 조수석 와이퍼 블레이드' },
+    { key:'wp.rear', kind:'부품', name:'뒷유리 와이퍼 블레이드 (선택)',
+      note:'{car} 뒷유리 — 앞유리와 별도 규격이에요. 앞·뒤 세트를 구분해 주문하세요.', q:'{car} 후방 와이퍼 블레이드', cars:['sorento','carnival'] },
+    { key:'wp.towel', kind:'공구', name:'유리 보호용 극세사 수건 1장',
+      note:'와이퍼 암을 세울 때 유리에 깔아 긁힘을 막아요.', q:'극세사 수건' },
+    { key:'wp.hand', kind:'공구', name:'맨손 (추가 공구 없음)',
+      note:'장갑은 오히려 미끄러워요. 맨손으로 살살만 누르세요.' }
+  ];
+
+  /* ---------- guides ---------- */
+  var GUIDES = {
+    ac: {
+      key:'ac', title:'에어컨 필터 교체', shortName:'에어컨 필터',
+      steps: AC_STEPS,
+      videoByCar: { avante:'acHyundai', sonata:'acHyundai', grandeur:'acHyundai', sorento:'acSorento', carnival:'acCarnival' },
+      altVideo: 'acShort',
+      time: AC_TIME, points: AC_POINTS, checklist: AC_CHECK
+    },
+    wp: {
+      key:'wp', title:'와이퍼 블레이드 교체', shortName:'와이퍼 블레이드',
+      steps: WP_STEPS,
+      videoByCar: { avante:'wpHyundai', sonata:'wpHyundai', grandeur:'wpHyundai', sorento:'wpKia', carnival:'wpKia' },
+      altVideo: null,
+      time: WP_TIME, points: WP_POINTS, checklist: WP_CHECK
+    }
+  };
+
+  var TITLE_DEFAULT = '차고닥터 v2 · 에어컨 필터·와이퍼 셀프 정비 YouTube 영상 가이드';
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function fmt(sec){ if (sec == null) return ''; var m = Math.floor(sec/60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function qsa(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function isDone(g, n){ return LS.get('gd2.done.' + g + '.' + n) === '1'; }
+  function isChk(k){ return LS.get('gd2.chk.' + k) === '1'; }
+
+  var CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  var WARN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>';
+  var EXT_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+  /* ---------- state ---------- */
+  var state = { car: null, guide: null, step: 0, videoKey: null };
+
+  function readCar(){ var c = LS.get('gd2.car'); return (c && CARS[c]) ? c : 'avante'; }
+  function primaryVideo(g, car){ var G = GUIDES[g]; return G.videoByCar[car] || G.videoByCar.avante; }
+  function timeData(g, vk){ var T = GUIDES[g].time[vk]; return T || { t:[], notes:{}, marks:{} }; }
+  function guideItems(g, car){ return GUIDES[g].checklist.filter(function(it){ return !it.cars || it.cars.indexOf(car) >= 0; }); }
+  function doneCount(g){ var n = 0; GUIDES[g].steps.forEach(function(_, i){ if (isDone(g, i + 1)) n++; }); return n; }
+  function firstIncomplete(g){ var L = GUIDES[g].steps.length; for (var i = 0; i < L; i++){ if (!isDone(g, i + 1)) return i; } return 0; }
+  function curTime(i){ var T = timeData(state.guide, state.videoKey); return T.t[i] == null ? null : T.t[i]; }
+
+  /* ---------- home ---------- */
+  function chipsHtml(active, small){
+    return CAR_ORDER.map(function(c){
+      return '<button class="car-chip" type="button" data-car="' + c + '" aria-pressed="' + (c === active ? 'true' : 'false') + '">' + CARS[c].name + '</button>';
+    }).join('');
+  }
+
+  function renderCarUi(){
+    $('carChips').innerHTML = chipsHtml(state.car);
+    $('guideChips').innerHTML = chipsHtml(state.car);
+    $('carTipText').textContent = CARS[state.car].tip;
+    $('carBadge').textContent = CARS[state.car].name;
+  }
+
+  function renderHome(){
+    renderCarUi();
+    ['ac','wp'].forEach(function(g){
+      var G = GUIDES[g], vk = primaryVideo(g, state.car), v = VIDEOS[vk];
+      $('thumb-' + g).src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+      $('dur-' + g).textContent = v.dur;
+      $('vid-' + g).textContent = '추천 영상 · ' + (v.chShort || v.ch) + ' ' + v.dur;
+      var done = doneCount(g), total = G.steps.length;
+      var el = $('prog-' + g);
+      el.textContent = done + ' / ' + total + ' 단계' + (done === total ? ' 완료 ✓' : '');
+      el.classList.toggle('done', done === total);
+    });
+  }
+
+  /* ---------- guide ---------- */
+  function updateGuideHeader(){
+    var G = GUIDES[state.guide];
+    $('pSub').textContent = '내 차 · ' + CARS[state.car].name + ' · ' + doneCount(state.guide) + ' / ' + G.steps.length + ' 단계';
+    $('carBadge').textContent = CARS[state.car].name;
+    $('pTitle').textContent = G.title;
+  }
+
+  function renderPlayer(vk){
+    var v = VIDEOS[vk], g = state.guide, G = GUIDES[g];
+    var T = timeData(g, vk);
+    $('vTitle').textContent = v.title; $('vTitle').href = v.url;
+    $('vCh').textContent = v.ch + ' · ' + v.dur;
+    $('vBadge').textContent = v.badge;
+    $('vLink').href = v.url;
+    $('vChLink').href = v.chUrl;
+    $('vTip').textContent = (T.tip ? T.tip + ' ' : '') + v.note;
+    var alt = G.altVideo;
+    if (alt && alt !== vk){
+      $('vSwitch').hidden = false;
+      $('vSwitchBtn').textContent = '30초 요약 영상으로 보기 (' + VIDEOS[alt].ch + ' ' + VIDEOS[alt].dur + ')';
+      $('vSwitchBtn').dataset.vk = alt;
+    } else if (alt && alt === vk){
+      $('vSwitch').hidden = false;
+      $('vSwitchBtn').textContent = '추천 정비 영상으로 돌아가기';
+      $('vSwitchBtn').dataset.vk = primaryVideo(g, state.car);
+    } else {
+      $('vSwitch').hidden = true;
+    }
+  }
+
+  function loadFrame(videoId, startSec, autoplay){
+    var wrap = $('frameWrap');
+    var q = 'rel=0&playsinline=1&enablejsapi=1';
+    if (startSec != null) q = 'start=' + startSec + '&autoplay=' + (autoplay ? 1 : 0) + '&' + q;
+    var ifr = document.createElement('iframe');
+    ifr.id = 'ytFrame'; ifr.className = 'yt-frame';
+    ifr.src = 'https://www.youtube.com/embed/' + videoId + '?' + q;
+    ifr.title = '유튜브 영상: ' + (VIDEOS[state.videoKey] ? VIDEOS[state.videoKey].title : '');
+    ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    ifr.setAttribute('allowfullscreen', '');
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    ifr.dataset.videoId = videoId;
+    ifr.dataset.start = (startSec == null ? '' : String(startSec));
+    wrap.innerHTML = '';
+    wrap.appendChild(ifr);
+    if (startSec != null){
+      $('seekStatus').textContent = '▶ ' + fmt(startSec) + ' 장면으로 이동했어요';
+    } else {
+      $('seekStatus').textContent = '';
+    }
+  }
+
+  function renderSteps(){
+    var g = state.guide, G = GUIDES[g], T = timeData(g, state.videoKey);
+    $('stepList').innerHTML = G.steps.map(function(st, i){
+      var n = i + 1, t = T.t[i], done = isDone(g, n), on = state.step === i;
+      return '<li><button type="button" class="step-btn' + (on ? ' on' : '') + (done ? ' done' : '') + (t == null ? ' no-time' : '') + '" data-step="' + i + '" aria-current="' + (on ? 'true' : 'false') + '">' +
+        '<span class="snum" aria-hidden="true">' + (done ? CHECK_SVG : n) + '</span>' +
+        '<span class="stxt"><strong>' + esc(st.title) + '</strong><small>' + (t == null ? '이 영상에선 생략' : '이 장면 ' + fmt(t)) + '</small></span>' +
+        '<span class="splay" aria-hidden="true">▶</span>' +
+      '</button></li>';
+    }).join('');
+  }
+
+  function renderDetail(){
+    var g = state.guide, G = GUIDES[g], i = state.step, st = G.steps[i];
+    var T = timeData(g, state.videoKey);
+    var t = T.t[i] == null ? null : T.t[i];
+    var n = i + 1;
+    var done = isDone(g, n);
+    var allDone = doneCount(g) === G.steps.length;
+    var marks = (T.marks && T.marks[n]) || [];
+    var vnote = (T.notes && T.notes[n]) || '';
+
+    var html = '';
+    if (allDone) html += '<div class="celebrate">' + CHECK_SVG + '<span>' + G.steps.length + '단계 모두 완료! ' + esc(G.title) + ' 끝 — 수고하셨어요.</span></div>';
+    html += '<div class="d-head">' +
+      '<span class="step-tag">' + n + ' / ' + G.steps.length + '단계</span>' +
+      (t != null
+        ? '<button type="button" class="tchip" id="dJump">▶ 이 장면 재생 <b>' + fmt(t) + '</b></button>'
+        : '<span class="tchip off">이 영상엔 없는 단계</span>') +
+      '</div>' +
+      '<h2 class="d-title">' + esc(st.title) + '</h2>' +
+      '<p class="d-lead">' + esc(st.lead) + '</p>' +
+      '<p class="d-warn">' + WARN_SVG + '<span>' + esc(st.warn) + '</span></p>' +
+      (vnote ? '<p class="d-vnote"><span>영상 속 장면</span>' + esc(vnote) + '</p>' : '') +
+      (marks.length ? '<div class="marks"><span class="marks-lbl">영상 더 보기</span>' + marks.map(function(m){
+        return '<button type="button" class="mark" data-sec="' + m[1] + '">' + esc(m[0]) + ' <b>' + fmt(m[1]) + '</b></button>';
+      }).join('') + '</div>' : '') +
+      '<div class="chips-row"><span class="chips-lbl">이 단계 필요</span>' + st.need.map(function(k){ return '<span class="chip">' + esc(NEED[k]) + '</span>'; }).join('') + '</div>' +
+      '<div class="d-ctl">' +
+        '<button type="button" class="ctl-btn" id="btnPrev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        '<button type="button" class="ctl-btn done' + (done ? ' on' : '') + '" id="btnDone" role="checkbox" aria-checked="' + done + '"><span class="box" aria-hidden="true">' + CHECK_SVG + '</span>' + (done ? '완료됨' : '이 단계 완료') + '</button>' +
+        '<button type="button" class="ctl-btn" id="btnNext"' + (i === G.steps.length - 1 ? ' disabled' : '') + '>다음 →</button>' +
+      '</div>';
+    $('detailCard').innerHTML = html;
+    updateGuideHeader();
+    renderPartsSub();
+  }
+
+  function renderPoints(){
+    var g = state.guide, car = state.car;
+    $('pointsTitle').textContent = CARS[car].name + ' 핵심 체크 포인트';
+    $('pointsRows').innerHTML = (GUIDES[g].points[car] || []).map(function(r){
+      return '<div class="pt-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+  }
+
+  function renderPartsSub(){
+    var g = state.guide;
+    if (!g) return;
+    var items = guideItems(g, state.car);
+    var n = items.filter(function(it){ return isChk(it.key); }).length;
+    $('partsSub').textContent = GUIDES[g].shortName + ' · ' + n + ' / ' + items.length + ' 준비됨';
+  }
+
+  function selectStep(i, doJump){
+    var L = GUIDES[state.guide].steps.length;
+    if (i < 0 || i >= L) return;
+    state.step = i;
+    renderSteps();
+    renderDetail();
+    if (doJump){
+      var t = curTime(i);
+      if (t != null) seekTo(t);
+    }
+    var card = $('detailCard');
+    var r = card.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0){
+      try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){ card.scrollIntoView(); }
+    }
+  }
+
+  function seekTo(sec){
+    var v = VIDEOS[state.videoKey];
+    loadFrame(v.id, sec, true);
+    var el = $('ytFrame');
+    if (el){ el.dataset.start = String(sec); el.dataset.videoId = v.id; }
+  }
+
+  function toggleDone(){
+    var g = state.guide, n = state.step + 1;
+    LS.set('gd2.done.' + g + '.' + n, isDone(g, n) ? '0' : '1');
+    renderSteps();
+    renderDetail();
+    renderHomeProgressOnly();
+  }
+
+  function renderHomeProgressOnly(){
+    ['ac','wp'].forEach(function(g){
+      var G = GUIDES[g], done = doneCount(g), total = G.steps.length, el = $('prog-' + g);
+      el.textContent = done + ' / ' + total + ' 단계' + (done === total ? ' 완료 ✓' : '');
+      el.classList.toggle('done', done === total);
+    });
+  }
+
+  function openGuide(g){
+    if (state.guide === g) return;
+    state.guide = g;
+    state.videoKey = primaryVideo(g, state.car);
+    state.step = firstIncomplete(g);
+    $('home').hidden = true;
+    $('guide').hidden = false;
+    $('guideChips').hidden = true;
+    $('carBtn').setAttribute('aria-expanded', 'false');
+    document.title = GUIDES[g].title + ' · 차고닥터 v2';
+    updateGuideHeader();
+    renderPlayer(state.videoKey);
+    loadFrame(VIDEOS[state.videoKey].id, null, false);
+    renderSteps();
+    renderDetail();
+    renderPoints();
+    renderPartsSub();
+    window.scrollTo(0, 0);
+  }
+
+  function showHome(){
+    state.guide = null;
+    $('guide').hidden = true;
+    $('home').hidden = false;
+    document.title = TITLE_DEFAULT;
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  function openGuideByHash(g){
+    if (!GUIDES[g]) return;
+    if (state.guide === g) return;
+    openGuide(g);
+  }
+
+  function route(){
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'ac' || h === 'wp') openGuideByHash(h);
+    else showHome();
+  }
+
+  function setCar(c){
+    if (!CARS[c] || state.car === c) return;
+    state.car = c;
+    LS.set('gd2.car', c);
+    renderCarUi();
+    if (state.guide){
+      state.videoKey = primaryVideo(state.guide, state.car);
+      renderPlayer(state.videoKey);
+      loadFrame(VIDEOS[state.videoKey].id, null, false);
+      renderSteps();
+      renderDetail();
+      renderPoints();
+      renderPartsSub();
+    } else {
+      renderHome();
+    }
+  }
+
+  /* ---------- sheet ---------- */
+  function renderSheet(){
+    var g = state.guide, car = state.car, G = GUIDES[g];
+    var items = guideItems(g, car);
+    $('sheetBody').innerHTML = items.map(function(it){
+      var checked = isChk(it.key);
+      var note = it.note.replace('{car}', CARS[car].name);
+      var links = '';
+      if (it.q){
+        var q = it.q.replace('{car}', CARS[car].name), enc = encodeURIComponent(q);
+        links = '<div class="links">' +
+          '<a class="buy-link" href="https://www.coupang.com/np/search?q=' + enc + '" target="_blank" rel="noopener">쿠팡 검색' + EXT_SVG + '</a>' +
+          '<a class="buy-link naver" href="https://search.shopping.naver.com/search/all?query=' + enc + '" target="_blank" rel="noopener">네이버쇼핑 검색' + EXT_SVG + '</a>' +
+        '</div>';
+      }
+      return '<div class="chk-item">' +
+        '<button class="chkbox' + (checked ? ' on' : '') + '" type="button" role="checkbox" aria-checked="' + checked + '" data-chk="' + it.key + '" aria-label="' + esc(it.name) + ' 준비 체크"><i>' + CHECK_SVG + '</i></button>' +
+        '<div class="chk-main"><div class="chk-top"><span class="kind">' + it.kind + '</span><strong>' + esc(it.name) + '</strong></div>' +
+        '<p class="chk-note">' + esc(note) + '</p>' + links + '</div></div>';
+    }).join('');
+    $('sheetSub').textContent = G.shortName + ' · ' + CARS[car].name;
+    $('affNote').hidden = true;
+  }
+
+  function openSheet(){
+    renderSheet();
+    $('sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(){
+    $('sheetWrap').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- events ---------- */
+  $('carChips').addEventListener('click', function(e){
+    var b = e.target.closest('.car-chip'); if (b) setCar(b.dataset.car);
+  });
+  $('guideChips').addEventListener('click', function(e){
+    var b = e.target.closest('.car-chip'); if (b){ setCar(b.dataset.car); $('guideChips').hidden = true; $('carBtn').setAttribute('aria-expanded', 'false'); }
+  });
+  $('carBtn').addEventListener('click', function(){
+    var hid = !$('guideChips').hidden;
+    $('guideChips').hidden = hid;
+    $('carBtn').setAttribute('aria-expanded', String(!hid));
+  });
+  $('card-ac').addEventListener('click', function(){ location.hash = 'ac'; });
+  $('card-wp').addEventListener('click', function(){ location.hash = 'wp'; });
+  $('pBack').addEventListener('click', function(){
+    if (location.hash){ try { history.replaceState(null, '', location.pathname + location.search); } catch(e){ location.hash = ''; } }
+    route();
+  });
+  $('stepList').addEventListener('click', function(e){
+    var b = e.target.closest('.step-btn'); if (!b) return;
+    selectStep(+b.dataset.step, true);
+  });
+  $('detailCard').addEventListener('click', function(e){
+    var t = e.target.closest('button'); if (!t) return;
+    var G = GUIDES[state.guide];
+    if (t.id === 'dJump'){ var sec = curTime(state.step); if (sec != null) seekTo(sec); }
+    else if (t.classList.contains('mark')){ seekTo(+t.dataset.sec); }
+    else if (t.id === 'btnPrev'){ selectStep(state.step - 1, true); }
+    else if (t.id === 'btnNext'){ selectStep(state.step + 1, true); }
+    else if (t.id === 'btnDone'){ toggleDone(); }
+  });
+  $('vSwitchBtn').addEventListener('click', function(){
+    var vk = $('vSwitchBtn').dataset.vk; if (!vk || !VIDEOS[vk]) return;
+    state.videoKey = vk;
+    renderPlayer(vk);
+    loadFrame(VIDEOS[vk].id, null, false);
+    renderSteps();
+    renderDetail();
+  });
+  $('partsBtn').addEventListener('click', openSheet);
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('sheetBackdrop').addEventListener('click', closeSheet);
+  $('sheetBody').addEventListener('click', function(e){
+    var b = e.target.closest('.chkbox'); if (!b) return;
+    var k = b.dataset.chk, on = isChk(k);
+    LS.set('gd2.chk.' + k, on ? '0' : '1');
+    b.classList.toggle('on', !on);
+    b.setAttribute('aria-checked', String(!on));
+    renderPartsSub();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('sheetWrap').hidden) closeSheet(); });
+  window.addEventListener('hashchange', route);
+
+  /* ---------- init ---------- */
+  state.car = readCar();
+  renderHome();
+  route();
+})();
+</script>
+</body>
+</html>
